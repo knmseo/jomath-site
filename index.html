@@ -30,18 +30,59 @@ input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
 <div id="app"></div>
 <template id="tpl">
 
-
-
-<header style="width: 100%; background: #FFFFFF; border-bottom: 1px solid #ECECEF">
-<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="index.html" style="font-weight: 800; font-size: 19px; letter-spacing: -0.03em; color: #0A0A0B">조경래 수학</a>
-<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px">
-<a href="index.html" style="padding: 10px 12px; border-radius: 999px; color: #0A0A0B; font-weight: 700; background: #F4F4F6" aria-current="page">홈</a><a href="curriculum.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">커리큘럼</a><a href="schedule.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">시간표</a><a href="videos.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">강의 영상</a><a href="qna.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">질의응답</a><a href="notice.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">공지</a><a href="about.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">선생님 소개</a>
-<template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="margin-left: 6px; min-height: 40px; padding: 0 16px; border: 1px solid #E2E2E6; border-radius: 999px; background: #FFFFFF; color: #0A0A0B; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="margin-left: 6px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px; background: #F4F4F6; font-size: 14px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 11px; background: #3355FF; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">박</span><strong style="font-weight: 600">{{ auth.name }}</strong><button type="button" onClick="{{ auth.logout }}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #FFFFFF; color: #6B6B73; font: inherit; font-size: 13px; cursor: pointer">로그아웃</button></span></template><a href="apply.html" style="margin-left: 10px; background: #3355FF; color: #FFFFFF; font-weight: 700; padding: 11px 20px; border-radius: 999px">수강 신청</a>
-</nav>
-</div>
-</header>
-
+<style>
+.jn{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #ECECEF}
+.jn-in{max-width:1200px;margin:0 auto;box-sizing:border-box;padding:10px 24px;display:flex;align-items:center;gap:12px}
+.jn-logo{font-weight:800;font-size:17px;letter-spacing:-0.03em;color:#0A0A0B;margin-right:auto}
+.jn-links{display:flex;align-items:center;gap:2px;font-size:14px}
+.jn-links a{padding:8px 11px;border-radius:999px;color:#6B6B73}
+.jn-links a[aria-current]{color:#0A0A0B;font-weight:700;background:#F4F4F6}
+.jn-right{display:flex;align-items:center;gap:6px}
+.jn-cta{background:#3355FF;color:#FFFFFF!important;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px}
+.jn-m{display:none;position:relative}
+.jn-m summary{list-style:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#F4F4F6}
+.jn-m summary::-webkit-details-marker{display:none}
+.jn-panel{position:absolute;right:0;top:48px;width:min(280px,calc(100vw - 32px));background:#FFFFFF;border-radius:18px;box-shadow:0 18px 48px rgba(10,10,11,0.18);padding:8px;display:flex;flex-direction:column;animation:rise .25s cubic-bezier(.2,.7,.2,1) both}
+.jn-panel a{padding:13px 14px;border-radius:12px;font-size:16px;color:#0A0A0B}
+.jn-panel a[aria-current]{background:#F4F4F6;font-weight:700}
+.jn-panel .jn-cta{margin-top:6px;text-align:center;font-size:16px;padding:14px}
+@media (max-width: 900px){
+ .jn-links,.jn-right>.jn-cta{display:none}
+ .jn-m{display:block}
+ .jn-in{padding:8px 16px}
+ .jn-right [data-name]{display:none}
+ [style*="padding: 72px 32px"],[style*="padding: 88px 32px"],[style*="padding: 96px 32px"],[style*="padding: 104px 32px"],[style*="padding: 64px 32px"]{padding:40px 18px!important}
+ [style*="padding: 40px 32px"]{padding:24px 18px 16px!important}
+ [style*="padding: 0 32px 104px"],[style*="padding: 0 32px 72px"],[style*="padding: 0 32px 96px"]{padding:0 18px 48px!important}
+ [style*="padding: 0 32px 24px"]{padding:0 18px 16px!important}
+ [style*="padding: 72px 32px 40px"],[style*="padding: 72px 32px 56px"]{padding:32px 18px 20px!important}
+ [style*="padding: 56px"],[style*="padding: 48px"]{padding:24px!important}
+ [style*="padding: 32px 32px"]{padding:20px!important}
+ [style*="gap: 64px"],[style*="gap: 72px"],[style*="gap: 56px"],[style*="gap: 48px"]:not([style*="transition"]){gap:28px!important}
+ [style*="minmax(3"],[style*="minmax(4"]{grid-template-columns:1fr!important}
+ [style*="repeat(4, minmax(0, 1fr)); gap: 8px"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ div:has(> [style*="min-width: 900px"]){display:none!important}
+ [style*="min-width: 880px"]{min-width:0!important}
+ [style*="flex: 1 1"],[style*="flex: 2 1"],[style*="flex: 3 1"]{min-width:0!important}
+ table{table-layout:fixed} td,th{padding-left:10px!important;padding-right:10px!important;font-size:14px!important;word-break:keep-all}
+ h1{font-size:clamp(30px,8.5vw,40px)!important;line-height:1.15!important}
+ h2{font-size:clamp(22px,6vw,28px)!important}
+ p{font-size:15px!important}
+ [style*="minmax(250px, 1fr)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ a[style*="min-height: 180px"]{min-height:0!important;padding:16px!important;gap:6px!important;border-radius:16px!important}
+ a[style*="min-height: 180px"]>span:nth-child(2){font-size:16px!important}
+ a[style*="min-height: 180px"]>span:nth-child(3),a[style*="min-height: 180px"]>span:nth-child(4){display:none!important}
+ a[style*="min-height: 180px"]>span:nth-child(1){font-size:12px!important}
+ a[href*="youtube"]{gap:8px!important}
+ button[aria-expanded][style*="grid-template-columns: 84px"]{grid-template-columns:auto minmax(0,1fr) 20px!important;gap:10px!important}
+ button[aria-expanded][style*="grid-template-columns: 84px"]>span:nth-child(3){display:none}
+ button[aria-expanded][style*="grid-template-columns: 72px"]{grid-template-columns:auto minmax(0,1fr) 20px!important;gap:10px!important}
+ button[aria-expanded][style*="grid-template-columns: 72px"]>span:nth-child(3){display:none}
+ [style*="padding: 0 0 24px 98px"],[style*="padding: 0 0 28px 88px"]{padding:0 0 20px!important}
+ [style*="width: 240px; max-width: 100%"]{width:100%!important}
+ footer [style*="padding: 24px 32px"],footer [style*="padding: 40px 32px"]{padding:28px 18px!important}
+}
+</style><header class="jn"><div class="jn-in"><a class="jn-logo" href="index.html">조경래 수학</a><nav class="jn-links" aria-label="주 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html">강의 영상</a><a href="qna.html">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a></nav><div class="jn-right"><template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="min-height: 38px; padding: 0 14px; border: 1px solid #E2E2E6; border-radius: 999px; background: #FFFFFF; color: #0A0A0B; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 4px 0 8px; border-radius: 999px; background: #F4F4F6; font-size: 14px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 11px; background: #3355FF; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">박</span><strong data-name style="font-weight: 600">{{ auth.name }}</strong><button type="button" onClick="{{ auth.logout }}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #FFFFFF; color: #6B6B73; font: inherit; font-size: 13px; cursor: pointer">로그아웃</button></span></template><a class="jn-cta" href="apply.html">수강 신청</a><details class="jn-m"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="jn-panel" aria-label="모바일 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html">강의 영상</a><a href="qna.html">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a><a class="jn-cta" href="apply.html">수강 신청</a></nav></details></div></div></header>
 <main class="enter">
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
 <div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px">
