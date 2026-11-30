@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>커리큘럼 · 조경래 수학</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#0A0A0B;font-family:Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;margin:0;font-family:Inter,"Noto Sans KR",sans-serif;letter-spacing:-0.035em}
+p{text-wrap:pretty;margin:0}
+a{color:#3355FF;text-decoration:none}a:hover{color:#2240E0}
+input{font:inherit}
+input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.enter>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(n+4){animation-delay:.24s}
+.stagger>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.05s}.stagger>*:nth-child(3){animation-delay:.1s}.stagger>*:nth-child(4){animation-delay:.15s}.stagger>*:nth-child(5){animation-delay:.2s}.stagger>*:nth-child(n+6){animation-delay:.25s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+
+
+<header style="width: 100%; background: #FFFFFF; border-bottom: 1px solid #ECECEF">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="font-weight: 800; font-size: 19px; letter-spacing: -0.03em; color: #0A0A0B">조경래 수학</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px">
+<a href="index.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">홈</a><a href="curriculum.html" style="padding: 10px 12px; border-radius: 999px; color: #0A0A0B; font-weight: 700; background: #F4F4F6" aria-current="page">커리큘럼</a><a href="schedule.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">시간표</a><a href="videos.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">강의 영상</a><a href="notice.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">공지</a><a href="about.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">선생님 소개</a>
+<a href="apply.html" style="margin-left: 10px; background: #3355FF; color: #FFFFFF; font-weight: 700; padding: 11px 20px; border-radius: 999px">수강 신청</a>
+</nav>
+</div>
+</header>
+
+<main class="enter"><section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 56px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; font-weight: 700; color: #3355FF">커리큘럼</span>
+<h1 style="font-size: clamp(40px, 5vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -0.045em">방학엔 앞서가고, 학기 중엔 지킵니다</h1>
+<p style="font-size: 18px; line-height: 1.7; color: #6B6B73; max-width: 620px">학년마다 1년을 네 구간으로 나눠 가르칩니다. 학년을 골라 순서를 확인하세요.</p>
+</section><section id="curriculum" style="background: #F6F6F8">
+<div style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 104px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h2 style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; font-weight: 800">학년별 1년 로드맵</h2>
+<div role="tablist" aria-label="학년 선택" style="display: flex; gap: 4px; background: #F4F4F6; border-radius: 999px; padding: 4px">
+<template data-sc="for" list="{{ grades }}" as="g" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{ g.on }}" onClick="{{ g.pick }}" style="{{ g.style }}">{{ g.label }}</button>
+</template>
+</div>
+</div>
+<div style="overflow: hidden"><div style="{{ trackStyle }}">
+<template data-sc="for" list="{{ panels }}" as="pn" hint-placeholder-count="3">
+<div aria-hidden="{{ pn.hidden }}" style="flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<template data-sc="for" list="{{ pn.road }}" as="r" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 15px; font-weight: 700; color: {{ r.labelColor }}">{{ r.season }}</span><span class="num" style="font-size: 13px; color: #6B6B73">{{ r.months }}</span></div>
+<div style="{{ r.barStyle }}"></div>
+</div>
+</template>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<template data-sc="for" list="{{ pn.road }}" as="r" hint-placeholder-count="4">
+<li style="{{ r.cardStyle }}">
+<template data-sc="if" value="{{ r.now }}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; background: #3355FF; color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px">지금 모집 중</span></template>
+<h3 style="font-size: 22px; font-weight: 800; line-height: 1.25">{{ r.title }}</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<template data-sc="for" list="{{ r.topics }}" as="t" hint-placeholder-count="3"><span style="{{ r.chipStyle }}">{{ t }}</span></template>
+</div>
+<p style="font-size: 14px; line-height: 1.6; color: {{ r.bodyColor }}">{{ r.body }}</p>
+</li>
+</template>
+</ol>
+</div>
+</template>
+</div></div>
+</div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 104px 32px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800">수업 한 번은 이렇게 흘러갑니다</h2>
+<ol class="stagger" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<template data-sc="for" list="{{ steps }}" as="st" hint-placeholder-count="4">
+<li style="background: #F6F6F8; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span class="num" style="width: 36px; height: 36px; border-radius: 18px; background: #0A0A0B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">{{ st.n }}</span>
+<h3 style="font-size: 21px; font-weight: 800">{{ st.title }}</h3>
+<p style="font-size: 15px; line-height: 1.65; color: #6B6B73">{{ st.body }}</p>
+</li>
+</template>
+</ol>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px 104px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px"><h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800">교재</h2><p style="font-size: 16px; line-height: 1.7; color: #6B6B73">학년과 반에 따라 다릅니다. 상담 때 함께 정합니다.</p></div>
+<div style="flex: 2 1 560px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-top: 1px solid #ECECEF; font-size: 17px"><span>[개념서 — 선생님 확인 후 작성]</span><span style="color: #6B6B73">전 학년</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-top: 1px solid #ECECEF; font-size: 17px"><span>[유형 문제집 — 선생님 확인 후 작성]</span><span style="color: #6B6B73">고1 · 고2</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-top: 1px solid #ECECEF; border-bottom: 1px solid #ECECEF; font-size: 17px"><span>자체 단원평가지</span><span style="color: #6B6B73">매 수업</span></div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px 104px">
+<div style="background: #F6F6F8; border-radius: 28px; padding: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<h2 style="font-size: 28px; font-weight: 800">어느 반이 맞을지 모르겠다면</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="schedule.html" style="background: #FFFFFF; color: #0A0A0B; font-weight: 600; padding: 16px 24px; border-radius: 999px">시간표 보기</a><a href="apply.html" style="background: #3355FF; color: #FFFFFF; font-weight: 600; padding: 16px 24px; border-radius: 999px">상담 신청</a></div>
+</div>
+</section>
+</main>
+
+
+<footer style="width: 100%; background: #0A0A0B; color: #8A8A93; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #FFFFFF; font-weight: 800; font-size: 17px">조경래 수학</span><span>[학원명 · 주소]</span><span>[문의 연락처]</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start"><a href="curriculum.html" style="color: #A1A1AA">커리큘럼</a><a href="schedule.html" style="color: #A1A1AA">시간표</a><a href="notice.html" style="color: #A1A1AA">공지</a><a href="apply.html" style="color: #A1A1AA">수강 신청</a><a href="index.html" style="color: #A1A1AA">개인정보처리방침</a></div>
+</div>
+</footer>
+
+</template>
+<script>
+(function(){
+  class DCLogic {
+    constructor(props){ this.props = props || {}; this.state = {}; }
+    setState(p){ Object.assign(this.state, typeof p === 'function' ? p(this.state, this.props) : p); schedule(); }
+    forceUpdate(){ schedule(); }
+  }
+  window.DCLogic = DCLogic;
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  function look(path, scope){
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1);
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+  }
+  const str = (v) => (v == null ? '' : String(v));
+  function interp(text, scope){ return text.replace(HOLE, (_, p) => str(look(p, scope))); }
+  const EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown', onfocus: 'focus', onblur: 'blur', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
+
+  /* ---- build a virtual copy of the page from the template ---- */
+  function renderChildren(src, parent, scope){ for (const n of src.childNodes) renderNode(n, parent, scope); }
+  function renderNode(n, parent, scope){
+    if (n.nodeType === 3){ parent.appendChild(document.createTextNode(interp(n.nodeValue, scope))); return; }
+    if (n.nodeType !== 1) return;
+    if (n.localName === 'template' && n.dataset.sc){
+      if (n.dataset.sc === 'for'){
+        const list = look(n.getAttribute('list').match(WHOLE)[1], scope) || [];
+        const as = n.getAttribute('as') || 'item';
+        list.forEach((item, i) => renderChildren(n.content, parent, Object.assign(Object.create(scope), { [as]: item, $index: i })));
+      } else if (look(n.getAttribute('value').match(WHOLE)[1], scope)) {
+        renderChildren(n.content, parent, scope);
+      }
+      return;
+    }
+    const el = document.createElementNS(n.namespaceURI, n.localName);
+    el.__h = {};
+    for (const a of n.attributes){
+      if (a.name.startsWith('hint-')) continue;
+      const m = a.value.match(WHOLE);
+      if (EVENTS[a.name]){ const fn = m ? look(m[1], scope) : null; if (typeof fn === 'function') el.__h[EVENTS[a.name]] = fn; continue; }
+      if (m){
+        const v = look(m[1], scope);
+        if (a.name === 'value'){ el.__val = str(v); el.setAttribute('value', str(v)); continue; }
+        if (a.name === 'disabled' || a.name === 'checked'){ if (v) el.setAttribute(a.name, ''); continue; }
+        if (v === false || v == null) continue;
+        el.setAttribute(a.name, str(v));
+      } else {
+        el.setAttribute(a.name, a.value.indexOf('{{') >= 0 ? interp(a.value, scope) : a.value);
+      }
+    }
+    renderChildren(n.localName === 'template' ? n.content : n, el, scope);
+    parent.appendChild(el);
+  }
+
+  /* ---- patch the live page in place, so nothing reloads ---- */
+  function bind(el, handlers){
+    el.__h = handlers; el.__b = el.__b || {};
+    for (const type in handlers){
+      if (!el.__b[type]){ el.__b[type] = true; el.addEventListener(type, (e) => { const f = el.__h[type]; if (f) f(e); }); }
+    }
+  }
+  function adopt(n){ // first mount of a new node: bind its handlers and value
+    if (n.nodeType !== 1) return n;
+    if (n.__h) bind(n, n.__h);
+    if (n.__val !== undefined) n.value = n.__val;
+    for (const c of n.childNodes) adopt(c);
+    return n;
+  }
+  function morph(o, n){
+    for (const a of Array.from(o.attributes)) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
+    for (const a of n.attributes) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+    bind(o, n.__h || {});
+    if (n.__val !== undefined && o.value !== n.__val && !(o === document.activeElement && composing)) o.value = n.__val;
+    morphChildren(o, n);
+  }
+  function morphChildren(op, np){
+    const oc = Array.from(op.childNodes), nc = Array.from(np.childNodes);
+    for (let i = 0; i < nc.length; i++){
+      const o = oc[i], n = nc[i];
+      if (!o){ op.appendChild(adopt(n)); continue; }
+      if (o.nodeType === n.nodeType && (o.nodeType === 3 || o.localName === n.localName)){
+        if (o.nodeType === 3){ if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; }
+        else morph(o, n);
+      } else op.replaceChild(adopt(n), o);
+    }
+    for (let i = nc.length; i < oc.length; i++) oc[i].remove();
+  }
+
+  let comp, root, tpl, queued = false, composing = false;
+  document.addEventListener('compositionstart', () => { composing = true; });
+  document.addEventListener('compositionend', (e) => { composing = false; e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+  function schedule(){ if (!queued && !composing){ queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
+  function render(){
+    const frag = document.createElement('div');
+    renderChildren(tpl.content, frag, comp.renderVals());
+    if (!root.firstChild){ while (frag.firstChild) root.appendChild(adopt(frag.firstChild)); }
+    else morphChildren(root, frag);
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    root = document.getElementById('app'); tpl = document.getElementById('tpl');
+    comp = new window.Component({});
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  });
+})();
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { grade: 'g2' }; }
+  renderVals() {
+    const s = this.state;
+    const ROAD = {
+      g1: [
+        { season: '겨울방학', months: '12–2월', title: '공통수학1 선행', topics: ['다항식', '방정식과 부등식', '경우의 수', '행렬'], body: '입학 전 1학기 범위를 한 바퀴 끝냅니다.' },
+        { season: '1학기', months: '3–7월', title: '공통수학1 내신', topics: ['학교별 기출', '서술형'], body: '시험 3주 전부터 주말 보강.' },
+        { season: '여름방학', months: '7–8월', title: '공통수학2 선행', topics: ['도형의 방정식', '집합과 명제', '함수'], body: '2학기 범위 미리 완성.' },
+        { season: '2학기', months: '9–12월', title: '공통수학2 내신', topics: ['단원평가', '전 범위 모의고사'], body: '약한 유형을 매주 다시 확인합니다.' }
+      ],
+      g2: [
+        { season: '겨울방학', months: '12–2월', title: '대수 선행', topics: ['지수와 로그', '삼각함수', '수열'], body: '수능 공통 범위의 기초를 겨울에 다집니다.' },
+        { season: '1학기', months: '3–7월', title: '대수 내신', topics: ['학교별 기출', '변형 문항'], body: '내신 1등급 목표.' },
+        { season: '여름방학', months: '7–8월', title: '미적분Ⅰ 선행', topics: ['극한과 연속', '미분', '적분'], body: '2학기 범위 미리 완성.' },
+        { season: '2학기', months: '9–12월', title: '미적분Ⅰ 내신', topics: ['내신 대비', '수능 기출 유형'], body: '내신과 수능을 함께 준비합니다.' }
+      ],
+      g3: [
+        { season: '겨울방학', months: '12–2월', title: '수능 범위 총정리', topics: ['대수', '미적분Ⅰ'], body: '빈 개념을 메우는 마지막 기회.' },
+        { season: '1학기', months: '3–7월', title: '확률과 통계 + 기출', topics: ['확률과 통계', '평가원 기출'], body: '세 과목을 모두 마치고 기출을 문항 단위로 분석.' },
+        { season: '여름방학', months: '7–8월', title: '실전 모의고사', topics: ['주간 모의고사', '오답 클리닉'], body: '실전 감각을 만듭니다.' },
+        { season: '2학기', months: '9–11월', title: '파이널', topics: ['시간 배분', '고난도 문항'], body: '수능 직전 마지막 점검.' }
+      ]
+    };
+    const LABEL = { g1: '고1', g2: '고2', g3: '고3' };
+    const keys = ['g1', 'g2', 'g3'];
+    const tab = (on) => 'min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer; ' + (on ? 'background: #FFFFFF; color: #0A0A0B; font-weight: 600; box-shadow: 0 1px 3px rgba(10,10,11,0.12)' : 'background: transparent; color: #6B6B73');
+    const grades = keys.map((k) => ({
+      label: LABEL[k], on: s.grade === k ? 'true' : 'false', style: tab(s.grade === k),
+      pick: () => {
+        if (this.state.grade === k) return;
+        this.setState({ grade: k });
+      }
+    }));
+    
+    const steps = [
+      { n: 1, title: '개념 설명', body: '오늘 단원의 핵심 개념을 왜 그런지부터 설명합니다.' },
+      { n: 2, title: '문제 풀이', body: '기본 유형에서 고난도 유형까지 순서대로 풉니다.' },
+      { n: 3, title: '단원 시험', body: '수업 끝에 짧은 시험으로 오늘 내용을 확인합니다.' },
+      { n: 4, title: '분석과 리포트', body: '문항별 결과와 다시 볼 유형을 그날 학부모님께 보냅니다.' }
+    ];
+    const deco = (r, i) => {
+        const now = i === 0;
+        return { ...r, now,
+          labelColor: now ? '#3355FF' : '#0A0A0B',
+          barStyle: 'height: 8px; border-radius: 999px; transform-origin: left; animation: grow .7s cubic-bezier(.2,.7,.2,1) ' + (0.1 + i * 0.12) + 's both; background: ' + (now ? '#3355FF' : ['#C7D0FF', '#DDE3FF', '#ECEFFF'][i - 1]),
+          cardStyle: 'display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 20px; box-sizing: border-box; ' + (now ? 'background: #0A0A0B; color: #FFFFFF' : 'background: #FFFFFF; color: #0A0A0B'),
+          chipStyle: 'font-size: 13px; padding: 5px 10px; border-radius: 999px; ' + (now ? 'background: #1F1F26; color: #D4D4D8' : 'background: #F4F4F6; color: #3F3F46'),
+          bodyColor: now ? '#A1A1AA' : '#6B6B73' };
+      };
+    const idx = keys.indexOf(s.grade);
+    return {
+      grades, steps,
+      trackStyle: 'display: flex; gap: 48px; transition: transform .5s cubic-bezier(.2,.7,.2,1); transform: translateX(calc(' + (-idx * 100) + '% - ' + (idx * 48) + 'px))',
+      panels: keys.map((k, gi) => ({ hidden: gi === idx ? 'false' : 'true', road: ROAD[k].map(deco) }))
+    };
+  }
+}
+window.Component = Component;
+</script>
+</body>
+</html>
