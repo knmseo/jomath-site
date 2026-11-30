@@ -231,7 +231,7 @@ class Component extends DCLogic {
     const f = this.state.f;
     const cols = DAYS.map((_, di) => ({ blocks: C.filter((c) => c.days.includes(di)).map((c) => {
       const [a, b] = c.time.split('–').map(toH); const dim = f !== 'all' && f !== c.g;
-      return { name: c.name, time: c.time, subject: c.subject, style: 'position: absolute; left: 6px; right: 6px; top: ' + ((a - H0) * PX + 3) + 'px; height: ' + ((b - a) * PX - 6) + 'px; border-radius: 12px; padding: 10px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; overflow: hidden; transition: opacity .3s, transform .3s; transform: scale(' + (dim ? 0.96 : 1) + '); animation: rise .5s cubic-bezier(.2,.7,.2,1) ' + (0.15 + di * 0.05) + 's both; background: ' + COL[c.g][0] + '; color: ' + COL[c.g][1] + '; opacity: ' + (dim ? 0.15 : 1) };
+      return { name: c.name, time: c.time, subject: c.subject, style: 'position: absolute; left: 6px; right: 6px; top: ' + ((a - H0) * PX + 3) + 'px; height: ' + ((b - a) * PX - 6) + 'px; border-radius: 12px; padding: 10px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; overflow: hidden; transition: opacity .3s, transform .3s; transform: scale(' + (dim ? 0.96 : 1) + '); animation: rise .5s cubic-bezier(.2,.7,.2,1) ' + (0.15 + di * 0.05) + 's backwards; background: ' + COL[c.g][0] + '; color: ' + COL[c.g][1] + '; opacity: ' + (dim ? 0.15 : 1) };
     }) }));
     const hours = Array.from({ length: 13 }, (_, i) => ({ label: String(H0 + i).padStart(2, '0') + ':00', style: 'position: absolute; right: 10px; top: ' + (i * PX - 8) + 'px; font-size: 12px; color: #9A9AA3' }));
     const F = [['all', '전체'], ['g1', '고1'], ['g2', '고2'], ['g3', '고3']];
