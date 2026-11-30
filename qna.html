@@ -31,7 +31,11 @@ input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
 <template id="tpl">
 
 <style>
-.jn{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #ECECEF}
+button,summary,input,textarea,select,.jn-cta,a[style*="border-radius"],li[style*="border-radius"],figure,figcaption,table,[style*="background: #FFFFFF"][style*="border-radius"],[style*="background: #F4F4F6"][style*="border-radius"],[style*="background: #F6F6F8"][style*="border-radius"],[style*="background: #EEF1FF"][style*="border-radius"],.jn-panel{outline:1px solid rgba(10,10,11,0.09);outline-offset:-1px}
+[style*="background: #0A0A0B"][style*="border-radius"],[style*="background: #3355FF"],[style*="background: #18181B"],.jn-cta,figcaption,li[style*="background: #0A0A0B"]{outline-color:rgba(255,255,255,0.22)}
+:focus-visible{outline:2px solid #3355FF!important;outline-offset:2px!important}
+.jn{
+position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #ECECEF}
 .jn-in{max-width:1200px;margin:0 auto;box-sizing:border-box;padding:10px 24px;display:flex;align-items:center;gap:12px}
 .jn-logo{font-weight:800;font-size:17px;letter-spacing:-0.03em;color:#0A0A0B;margin-right:auto}
 .jn-links{display:flex;align-items:center;gap:2px;font-size:14px}
