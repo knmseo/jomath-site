@@ -37,7 +37,7 @@ input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
 <a href="index.html" style="font-weight: 800; font-size: 19px; letter-spacing: -0.03em; color: #0A0A0B">조경래 수학</a>
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px">
 <a href="index.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">홈</a><a href="curriculum.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">커리큘럼</a><a href="schedule.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">시간표</a><a href="videos.html" style="padding: 10px 12px; border-radius: 999px; color: #0A0A0B; font-weight: 700; background: #F4F4F6" aria-current="page">강의 영상</a><a href="notice.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">공지</a><a href="about.html" style="padding: 10px 12px; border-radius: 999px; color: #6B6B73">선생님 소개</a>
-<a href="apply.html" style="margin-left: 10px; background: #3355FF; color: #FFFFFF; font-weight: 700; padding: 11px 20px; border-radius: 999px">수강 신청</a>
+<template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="margin-left: 6px; min-height: 40px; padding: 0 16px; border: 1px solid #E2E2E6; border-radius: 999px; background: #FFFFFF; color: #0A0A0B; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="margin-left: 6px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px; background: #F4F4F6; font-size: 14px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 11px; background: #3355FF; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">박</span><strong style="font-weight: 600">{{ auth.name }}</strong><button type="button" onClick="{{ auth.logout }}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #FFFFFF; color: #6B6B73; font: inherit; font-size: 13px; cursor: pointer">로그아웃</button></span></template><a href="apply.html" style="margin-left: 10px; background: #3355FF; color: #FFFFFF; font-weight: 700; padding: 11px 20px; border-radius: 999px">수강 신청</a>
 </nav>
 </div>
 </header>
@@ -45,7 +45,7 @@ input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
 <main class="enter">
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 620px"><span style="font-size: 14px; font-weight: 700; color: #3355FF">강의 영상</span><h1 style="font-size: clamp(40px, 5vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -0.045em">결석해도, 다시 보면 됩니다</h1><p style="font-size: 18px; line-height: 1.7; color: #6B6B73">수업마다 영상을 올립니다. 수강생 로그인 후 자기 반 영상을 볼 수 있습니다.</p></div>
-<a href="videos.html" style="background: #0A0A0B; color: #FFFFFF; font-weight: 600; padding: 15px 24px; border-radius: 999px; font-size: 15px">수강생 로그인</a>
+<template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="min-height: 50px; border: 0; background: #0A0A0B; color: #FFFFFF; font: inherit; font-weight: 600; padding: 0 24px; border-radius: 999px; font-size: 15px; cursor: pointer">수강생 로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="display: inline-flex; align-items: center; gap: 8px; background: #EEF1FF; color: #2240E0; font-weight: 600; padding: 14px 20px; border-radius: 999px; font-size: 15px">{{ auth.name }} 님 · {{ auth.cls }} 수강 중</span></template>
 </section>
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px 104px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
@@ -60,7 +60,7 @@ input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
 <template data-sc="for" list="{{ pn.list }}" as="v" hint-placeholder-count="9">
 <a href="https://www.youtube.com/watch?v=a3bfpjYywLM" onClick="{{ v.play }}" style="display: flex; flex-direction: column; gap: 12px; color: #0A0A0B">
 <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 16px; background: {{ v.thumb }}; display: flex; align-items: center; justify-content: center">
-<span style="width: 48px; height: 48px; border-radius: 24px; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A0A0B" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+<span style="width: 48px; height: 48px; border-radius: 24px; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center"><template data-sc="if" value="{{ auth.in }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A0A0B" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></template><template data-sc="if" value="{{ auth.out }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></template></span>
 <span class="num" style="position: absolute; right: 10px; bottom: 10px; background: rgba(10,10,11,0.75); color: #FFFFFF; font-size: 12px; padding: 3px 8px; border-radius: 6px">{{ v.len }}</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">{{ v.title }}</strong><span class="num" style="font-size: 14px; color: #6B6B73">{{ v.cls }} · {{ v.date }}</span></div>
@@ -71,6 +71,18 @@ input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
 </div></div>
 </section>
 </main>
+<template data-sc="if" value="{{ auth.modal }}">
+<div role="dialog" aria-modal="true" aria-labelledby="login-title" onClick="{{ auth.close }}" style="position: fixed; inset: 0; z-index: 60; background: rgba(10,10,11,0.55); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; animation: rise .3s cubic-bezier(.2,.7,.2,1) both">
+<div onClick="{{ auth.stop }}" style="width: min(420px, 100%); background: #FFFFFF; border-radius: 24px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 80px rgba(0,0,0,0.25)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 id="login-title" style="font-size: 24px; font-weight: 800">수강생 로그인</h2><template data-sc="if" value="{{ auth.hasReason }}"><span style="font-size: 14px; color: #3355FF; font-weight: 600">{{ auth.reason }}</span></template></div><button type="button" aria-label="닫기" onClick="{{ auth.close }}" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: #F4F4F6; font: inherit; font-size: 18px; cursor: pointer">×</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="login-id" style="font-size: 14px; color: #6B6B73">아이디</label><input id="login-id" autocomplete="off" value="{{ auth.id }}" onInput="{{ auth.onId }}" onKeydown="{{ auth.onKey }}" placeholder="student" style="min-height: 50px; padding: 0 16px; border: 1px solid #DDDDE3; border-radius: 12px; font: inherit; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="login-pw" style="font-size: 14px; color: #6B6B73">비밀번호</label><input id="login-pw" type="password" autocomplete="off" value="{{ auth.pw }}" onInput="{{ auth.onPw }}" onKeydown="{{ auth.onKey }}" placeholder="1234" style="min-height: 50px; padding: 0 16px; border: 1px solid #DDDDE3; border-radius: 12px; font: inherit; font-size: 16px"></div>
+<template data-sc="if" value="{{ auth.hasErr }}"><span role="alert" style="font-size: 13px; line-height: 1.5; color: #C2410C">{{ auth.err }}</span></template>
+<button type="button" onClick="{{ auth.submit }}" disabled="{{ auth.loading }}" style="min-height: 54px; border: 0; border-radius: 999px; background: #3355FF; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ auth.btnLabel }}</button>
+<p style="font-size: 13px; line-height: 1.6; color: #6B6B73; background: #F6F6F8; border-radius: 12px; padding: 12px 14px">체험용 데모입니다. 아이디 <strong style="color: #0A0A0B">student</strong>, 비밀번호 <strong style="color: #0A0A0B">1234</strong>로 로그인해 보세요. 실제 계정 정보는 입력하지 마세요.</p>
+</div>
+</div>
+</template>
 
 
 <template data-sc="if" value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
@@ -109,7 +121,7 @@ input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
   }
   const str = (v) => (v == null ? '' : String(v));
   function interp(text, scope){ return text.replace(HOLE, (_, p) => str(look(p, scope))); }
-  const EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown', onfocus: 'focus', onblur: 'blur', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
+  const EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown', onkeyup: 'keyup', onfocus: 'focus', onblur: 'blur', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
 
   /* ---- build a virtual copy of the page from the template ---- */
   function renderChildren(src, parent, scope){ for (const n of src.childNodes) renderNode(n, parent, scope); }
@@ -180,13 +192,51 @@ input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
     for (let i = nc.length; i < oc.length; i++) oc[i].remove();
   }
 
+
+  /* ---- demo login (shared across pages via localStorage) ---- */
+  const AUTH = (function(){
+    const KEY = 'jomath_demo_user';
+    let user = null; try { user = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    const st = { modal: false, id: '', pw: '', err: '', loading: false, reason: '' };
+    const save = (u) => { user = u; try { u ? localStorage.setItem(KEY, JSON.stringify(u)) : localStorage.removeItem(KEY); } catch (e) {} };
+    const set = (p) => { Object.assign(st, p); schedule(); };
+    const api = {
+      user: () => user,
+      open: (reason) => set({ modal: true, err: '', reason: reason || '', id: '', pw: '' }),
+      vals: () => ({
+        in: !!user, out: !user, name: user ? user.name : '', cls: user ? user.cls : '',
+        modal: st.modal, id: st.id, pw: st.pw, err: st.err, hasErr: !!st.err, loading: st.loading, reason: st.reason, hasReason: !!st.reason,
+        btnLabel: st.loading ? '로그인 중…' : '로그인',
+        open: () => api.open(''),
+        close: () => set({ modal: false }),
+        stop: (e) => e.stopPropagation(),
+        logout: () => { save(null); schedule(); },
+        onId: (e) => set({ id: e.target.value, err: '' }),
+        onPw: (e) => set({ pw: e.target.value, err: '' }),
+        onKey: (e) => { if (e.key === 'Enter') api.vals().submit(); },
+        submit: () => {
+          if (st.loading) return;
+          if (!st.id.trim() || !st.pw) { set({ err: '아이디와 비밀번호를 입력해 주세요.' }); return; }
+          set({ loading: true, err: '' });
+          setTimeout(() => {
+            if (st.id.trim() === 'student' && st.pw === '1234') { save({ name: '박지호', cls: '고2 A반' }); set({ loading: false, modal: false, id: '', pw: '' }); }
+            else set({ loading: false, err: '아이디 또는 비밀번호가 맞지 않아요. 체험용 계정은 student / 1234 입니다.' });
+          }, 700);
+        }
+      })
+    };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.modal) set({ modal: false }); });
+    return api;
+  })();
+  window.JoAuth = AUTH;
+
   let comp, root, tpl, queued = false, composing = false;
   document.addEventListener('compositionstart', () => { composing = true; });
   document.addEventListener('compositionend', (e) => { composing = false; e.target.dispatchEvent(new Event('input', { bubbles: true })); });
   function schedule(){ if (!queued && !composing){ queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
   function render(){
     const frag = document.createElement('div');
-    renderChildren(tpl.content, frag, comp.renderVals());
+    renderChildren(tpl.content, frag, Object.assign(Object.create(comp.renderVals()), { auth: AUTH.vals() }));
     if (!root.firstChild){ while (frag.firstChild) root.appendChild(adopt(frag.firstChild)); }
     else morphChildren(root, frag);
   }
@@ -215,7 +265,7 @@ class Component extends DCLogic {
     ];
     const TH = { g1: 'url(https://i.ytimg.com/vi/a3bfpjYywLM/hqdefault.jpg) center / cover', g2: 'url(https://i.ytimg.com/vi/a3bfpjYywLM/hqdefault.jpg) center / cover', g3: 'url(https://i.ytimg.com/vi/a3bfpjYywLM/hqdefault.jpg) center / cover' };
     const f = this.state.f;
-    const mk = (key) => V.filter((v) => key === 'all' || v[0] === key).map(([g, cls, title, date, len]) => ({ cls, title, date, len, thumb: TH[g], play: (e) => { e.preventDefault(); this.setState({ open: { title, cls, date } }); } }));
+    const mk = (key) => V.filter((v) => key === 'all' || v[0] === key).map(([g, cls, title, date, len]) => ({ cls, title, date, len, thumb: TH[g], play: (e) => { e.preventDefault(); if (!window.JoAuth.user()) { window.JoAuth.open('영상은 수강생만 볼 수 있어요.'); return; } this.setState({ open: { title, cls, date } }); } }));
     const list = mk(f);
     const F = [['all', '전체'], ['g1', '고1'], ['g2', '고2'], ['g3', '고3']];
     const filters = F.map(([k, label]) => ({ label, on: f === k ? 'true' : 'false', pick: () => this.setState({ f: k }), style: 'min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer; ' + (f === k ? 'background: #FFFFFF; color: #0A0A0B; font-weight: 600; box-shadow: 0 1px 3px rgba(10,10,11,0.12)' : 'background: transparent; color: #6B6B73') }));
