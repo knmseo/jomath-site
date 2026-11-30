@@ -43,8 +43,8 @@ input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
 </header>
 
 <main class="enter">
-<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 620px"><span style="font-size: 14px; font-weight: 700; color: #3355FF">강의 영상</span><h1 style="font-size: clamp(40px, 5vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -0.045em">결석해도, 다시 보면 됩니다</h1><p style="font-size: 18px; line-height: 1.7; color: #6B6B73">수업마다 영상을 올립니다. 수강생 로그인 후 자기 반 영상을 볼 수 있습니다.</p></div>
+<section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 40px 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<h1 style="font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em">강의 영상</h1>
 <template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="min-height: 50px; border: 0; background: #0A0A0B; color: #FFFFFF; font: inherit; font-weight: 600; padding: 0 24px; border-radius: 999px; font-size: 15px; cursor: pointer">수강생 로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="display: inline-flex; align-items: center; gap: 8px; background: #EEF1FF; color: #2240E0; font-weight: 600; padding: 14px 20px; border-radius: 999px; font-size: 15px">{{ auth.name }} 님 · {{ auth.cls }} 수강 중</span></template>
 </section>
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px 104px; display: flex; flex-direction: column; gap: 24px">
