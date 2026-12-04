@@ -6,145 +6,45 @@
 <title>조경래 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#FFFFFF;color:#0A0A0B;font-family:Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
-h1,h2,h3{text-wrap:balance;margin:0;font-family:Inter,"Noto Sans KR",sans-serif;letter-spacing:-0.035em}
-p{text-wrap:pretty;margin:0}
-a{color:#3355FF;text-decoration:none}a:hover{color:#2240E0}
-input{font:inherit}
-input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
-.num{font-variant-numeric:tabular-nums}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{opacity:.5}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.enter>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
-.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(n+4){animation-delay:.24s}
-.stagger>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
-.stagger>*:nth-child(2){animation-delay:.05s}.stagger>*:nth-child(3){animation-delay:.1s}.stagger>*:nth-child(4){animation-delay:.15s}.stagger>*:nth-child(5){animation-delay:.2s}.stagger>*:nth-child(n+6){animation-delay:.25s}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/style.css?v=1">
+<script defer src="js/site.js?v=1"></script>
+<script defer src="js/runtime.js?v=1"></script>
+<script defer src="js/index.js?v=1"></script>
 </head>
-<body>
+<body class="p-index">
 <div id="app"></div>
 <template id="tpl">
 
-<style>
-button,summary,input,textarea,select,.jn-cta,a[style*="border-radius"],li[style*="border-radius"],figure,figcaption,table,[style*="background: #FFFFFF"][style*="border-radius"],[style*="background: #F4F4F6"][style*="border-radius"],[style*="background: #F6F6F8"][style*="border-radius"],[style*="background: #EEF1FF"][style*="border-radius"],.jn-panel{outline:1px solid rgba(10,10,11,0.09);outline-offset:-1px}
-[style*="background: #0A0A0B"][style*="border-radius"],[style*="background: #3355FF"],[style*="background: #18181B"],.jn-cta,figcaption,li[style*="background: #0A0A0B"]{outline-color:rgba(255,255,255,0.22)}
-[role="tab"],[role="tablist"]{outline:none!important}
-button[aria-expanded][style*="padding: 16px 0"],button[aria-expanded][style*="padding: 18px 0"]{padding-left:20px!important;padding-right:20px!important}
-[style*="padding: 0 0 24px 98px"]{padding:0 20px 24px 118px!important}
-[style*="padding: 0 0 28px 88px"]{padding:0 20px 28px 108px!important}
-[style*="flex: 1 1"],[style*="flex: 2 1"],[style*="flex: 3 1"]{min-width:0}
-li[style*="border-radius: 20px"]{outline:none!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.85)}
-li[style*="border-radius: 20px"][style*="background: #0A0A0B"]{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.12)}
-:focus-visible{outline:2px solid #3355FF!important;outline-offset:2px!important}
-.jn{
-position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #ECECEF}
-.jn-in{max-width:1200px;margin:0 auto;box-sizing:border-box;padding:10px 24px;display:flex;align-items:center;gap:12px}
-.jn-logo{font-weight:800;font-size:17px;letter-spacing:-0.03em;color:#0A0A0B;margin-right:auto}
-.jn-links{display:flex;align-items:center;gap:2px;font-size:14px}
-.jn-links a{padding:8px 11px;border-radius:999px;color:#6B6B73}
-.jn-links a[aria-current]{color:#0A0A0B;font-weight:700;background:#F4F4F6}
-.jn-right{display:flex;align-items:center;gap:6px}
-.jn-cta{background:#3355FF;color:#FFFFFF!important;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px}
-.jn-m{display:none;position:relative}
-.cm-season{display:none}
-@keyframes growy{from{transform:scaleY(0)}}
-.jn-m summary{list-style:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#F4F4F6}
-.jn-m summary::-webkit-details-marker{display:none}
-.jn-panel{position:absolute;right:0;top:48px;width:min(280px,calc(100vw - 32px));background:#FFFFFF;border-radius:18px;box-shadow:0 18px 48px rgba(10,10,11,0.18);padding:8px;display:flex;flex-direction:column;animation:rise .25s cubic-bezier(.2,.7,.2,1) both}
-.jn-panel a{padding:13px 14px;border-radius:12px;font-size:16px;color:#0A0A0B}
-.jn-panel a[aria-current]{background:#F4F4F6;font-weight:700}
-.jn-panel .jn-cta{margin-top:6px;text-align:center;font-size:16px;padding:14px}
-@media (max-width: 900px){
- .jn-links,.jn-right>.jn-cta{display:none}
- .jn-m{display:block}
- .jn-in{padding:8px 16px}
- .jn-right [data-name]{display:none}
- [style*="padding: 72px 32px"],[style*="padding: 88px 32px"],[style*="padding: 96px 32px"],[style*="padding: 104px 32px"],[style*="padding: 64px 32px"]{padding:40px 18px!important}
- [style*="padding: 40px 32px"]{padding:24px 18px 16px!important}
- [style*="padding: 0 32px 104px"],[style*="padding: 0 32px 72px"],[style*="padding: 0 32px 96px"]{padding:0 18px 48px!important}
- [style*="padding: 0 32px 24px"]{padding:0 18px 16px!important}
- [style*="padding: 72px 32px 40px"],[style*="padding: 72px 32px 56px"]{padding:32px 18px 20px!important}
- [style*="padding: 56px"],[style*="padding: 48px"]{padding:24px!important}
- [style*="padding: 32px 32px"]{padding:20px!important}
- [style*="gap: 64px"],[style*="gap: 72px"],[style*="gap: 56px"],[style*="gap: 48px"]:not([style*="transition"]){gap:28px!important}
- [style*="minmax(3"],[style*="minmax(4"]{grid-template-columns:1fr!important}
- [style*="repeat(4, minmax(0, 1fr)); gap: 8px"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- div:has(> [style*="min-width: 900px"]){display:none!important}
- [style*="min-width: 880px"]{min-width:0!important}
- [style*="flex: 1 1"],[style*="flex: 2 1"],[style*="flex: 3 1"]{min-width:0!important}
- table{table-layout:fixed} td,th{padding-left:10px!important;padding-right:10px!important;font-size:14px!important;word-break:keep-all}
- h1{font-size:clamp(30px,8.5vw,40px)!important;line-height:1.15!important}
- h2{font-size:clamp(22px,6vw,28px)!important}
- p{font-size:15px!important}
- [style*="minmax(250px, 1fr)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
- a[style*="min-height: 180px"]{min-height:0!important;padding:16px!important;gap:6px!important;border-radius:16px!important}
- a[style*="min-height: 180px"]>span:nth-child(2){font-size:16px!important}
- a[style*="min-height: 180px"]>span:nth-child(3),a[style*="min-height: 180px"]>span:nth-child(4){display:none!important}
- a[style*="min-height: 180px"]>span:nth-child(1){font-size:12px!important}
- a[href*="youtube"]{gap:8px!important}
- button[aria-expanded][style*="grid-template-columns: 84px"]{grid-template-columns:auto minmax(0,1fr) 20px!important;gap:10px!important}
- button[aria-expanded][style*="grid-template-columns: 84px"]>span:nth-child(3){display:none}
- button[aria-expanded][style*="grid-template-columns: 72px"]{grid-template-columns:auto minmax(0,1fr) 20px!important;gap:10px!important}
- button[aria-expanded][style*="grid-template-columns: 72px"]>span:nth-child(3){display:none}
- [style*="padding: 0 0 24px 98px"],[style*="padding: 0 0 28px 88px"]{padding:0 16px 20px!important}
- button[aria-expanded][style*="padding: 16px 0"],button[aria-expanded][style*="padding: 18px 0"]{padding-left:16px!important;padding-right:16px!important}
- [style*="width: 240px; max-width: 100%"]{width:100%!important}
- footer [style*="padding: 24px 32px"],footer [style*="padding: 40px 32px"]{padding:28px 18px!important}
- .cm-panel{display:grid!important;grid-template-columns:6px minmax(0,1fr);grid-template-rows:repeat(4,auto);column-gap:12px!important;row-gap:8px!important}
- .cm-bars{grid-column:1;grid-row:1 / 5;display:grid!important;grid-template-rows:subgrid;grid-template-columns:1fr!important}
- .cm-bars>div{display:flex!important;gap:0!important}
- .cm-bars>div>div:first-child{display:none!important}
- .cm-bars>div>div:last-child{flex:1;width:6px;height:auto!important;transform-origin:top!important;animation-name:growy!important}
- .cm-cards{grid-column:2;grid-row:1 / 5;display:grid!important;grid-template-rows:subgrid;grid-template-columns:1fr!important}
- .cm-cards>li{position:relative;padding:14px 16px!important;gap:8px!important;border-radius:14px!important}
- .cm-cards>li>p{display:none}
- .cm-cards>li>h3{font-size:17px!important;padding-right:84px}
- .cm-cards>li>h3 br{display:none}
- .cm-cards>li>span:not(.cm-season){position:absolute;top:12px;right:12px;font-size:11px!important;padding:4px 8px!important}
- .cm-season{display:flex;gap:6px;align-items:baseline;font-size:12px;font-weight:700;opacity:.6}
- .cm-season>span{font-weight:500}
- .cm-cards>li>div span{font-size:12px!important;padding:4px 9px!important}
-}
-</style><header class="jn"><div class="jn-in"><a class="jn-logo" href="index.html">조경래 수학</a><nav class="jn-links" aria-label="주 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html">강의 영상</a><a href="qna.html">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a></nav><div class="jn-right"><template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="min-height: 38px; padding: 0 14px; border: 1px solid #E2E2E6; border-radius: 999px; background: #FFFFFF; color: #0A0A0B; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 4px 0 8px; border-radius: 999px; background: #F4F4F6; font-size: 14px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 11px; background: #3355FF; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">박</span><strong data-name style="font-weight: 600">{{ auth.name }}</strong><button type="button" onClick="{{ auth.logout }}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #FFFFFF; color: #6B6B73; font: inherit; font-size: 13px; cursor: pointer">로그아웃</button></span></template><a class="jn-cta" href="apply.html">수강 신청</a><details class="jn-m"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="jn-panel" aria-label="모바일 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html">강의 영상</a><a href="qna.html">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a><a class="jn-cta" href="apply.html">수강 신청</a></nav></details></div></div></header>
+<header class="jn"><div class="jn-in"><a class="jn-logo" href="index.html">조경래 수학</a><nav class="jn-links" aria-label="주 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html">강의 영상</a><a href="qna.html">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a></nav><div class="jn-right"><template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="min-height: 38px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 4px 0 8px; border-radius: 999px; background: var(--panel); font-size: 14px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 11px; background: var(--acc); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">박</span><strong data-name style="font-weight: 600">{{ auth.name }}</strong><button type="button" onClick="{{ auth.logout }}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--bg); color: var(--mute); font: inherit; font-size: 13px; cursor: pointer">로그아웃</button></span></template><a class="jn-cta" href="apply.html">수강 신청</a><details class="jn-m"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="jn-panel" aria-label="모바일 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html">강의 영상</a><a href="qna.html">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a><a class="jn-cta" href="apply.html">수강 신청</a></nav></details></div></div></header>
 <main class="enter">
-<style>
-html,body{overflow-x:clip}
-.jo-hero{position:relative;isolation:isolate}
-.jo-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:url("images/hero-grid.png") 0 0/720px 720px repeat;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent);animation:glyphIn 1s ease backwards}
-@keyframes glyphIn{from{opacity:0}}
-</style><section class="jo-hero" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+<section class="jo-hero" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
 <div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px">
 <h1 style="font-size: clamp(44px, 6vw, 76px); line-height: 1.08; font-weight: 800; letter-spacing: -0.045em">개념부터 킬러 문항까지, 고등 수학을 한 흐름으로</h1>
-<p style="font-size: 18px; line-height: 1.7; color: #6B6B73; max-width: 520px">매 수업 끝에 시험을 보고, 문항별로 분석해 학생마다 약한 유형을 먼저 잡습니다. 결과는 그날 학부모님께 전달됩니다.</p>
+<p style="font-size: 18px; line-height: 1.7; color: var(--mute); max-width: 520px">매 수업 끝에 시험을 보고, 문항별로 분석해 학생마다 약한 유형을 먼저 잡습니다. 결과는 그날 학부모님께 전달됩니다.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 8px">
-<a href="apply.html" style="background: #3355FF; color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 18px 32px; border-radius: 999px; box-shadow: 0 6px 20px rgba(51,85,255,0.32)">겨울방학 특강 신청</a>
-<a href="schedule.html" style="font-size: 16px; font-weight: 500; color: #0A0A0B; padding: 18px 4px">시간표 보기 →</a>
+<a href="apply.html" style="background: var(--acc); color: var(--bg); font-size: 17px; font-weight: 600; padding: 18px 32px; border-radius: 999px; box-shadow: 0 6px 20px var(--acc-a32)">겨울방학 특강 신청</a>
+<a href="schedule.html" style="font-size: 16px; font-weight: 500; color: var(--ink); padding: 18px 4px">시간표 보기 →</a>
 </div>
 </div>
 <figure style="flex: 1 1 460px; margin: 0; position: relative">
-<div style="aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #A9B2BC"><img src="images/teacher.png" alt="조경래 선생님" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block"></div>
-<figcaption style="position: absolute; left: 20px; right: 20px; bottom: 20px; background: #0A0A0B; color: #FFFFFF; border-radius: 16px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
-<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 800">조경래</span><span style="font-size: 14px; color: #A1A1AA">고등 수학 · 내신 · 수능</span></span>
-<a href="about.html" style="font-size: 14px; color: #FFFFFF">선생님 소개 →</a>
+<div style="aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: var(--slate)"><img src="images/teacher.png" alt="조경래 선생님" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block"></div>
+<figcaption style="position: absolute; left: 20px; right: 20px; bottom: 20px; background: var(--ink); color: var(--bg); border-radius: 16px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 800">조경래</span><span style="font-size: 14px; color: var(--faint)">고등 수학 · 내신 · 수능</span></span>
+<a href="about.html" style="font-size: 14px; color: var(--bg)">선생님 소개 →</a>
 </figcaption>
 </figure>
 </section>
 
-<section style="background: #F6F6F8">
+<section style="background: var(--panel-2)">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
 <h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800">필요한 것부터 바로</h2>
 <div class="stagger" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px">
 <template data-sc="for" list="{{ quick }}" as="q" hint-placeholder-count="4">
-<a href="{{ q.href }}" style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px; color: #0A0A0B; min-height: 180px; box-sizing: border-box">
-<span style="font-size: 14px; font-weight: 600; color: #3355FF">{{ q.kicker }}</span>
+<a href="{{ q.href }}" style="background: var(--bg); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px; color: var(--ink); min-height: 180px; box-sizing: border-box">
+<span style="font-size: 14px; font-weight: 600; color: var(--acc)">{{ q.kicker }}</span>
 <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.03em">{{ q.title }}</span>
-<span style="font-size: 15px; line-height: 1.6; color: #6B6B73; flex: 1">{{ q.body }}</span>
-<span style="display: flex; justify-content: flex-end; color: #0A0A0B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<span style="font-size: 15px; line-height: 1.6; color: var(--mute); flex: 1">{{ q.body }}</span>
+<span style="display: flex; justify-content: flex-end; color: var(--ink)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a>
 </template>
 </div>
@@ -154,205 +54,38 @@ html,body{overflow-x:clip}
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px"><h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800">최근 공지</h2><a href="notice.html" style="font-size: 15px; font-weight: 600">전체 공지 보기 →</a></div>
 <div style="flex: 2 1 560px; display: flex; flex-direction: column">
-<template data-sc="for" list="{{ notices }}" as="n" hint-placeholder-count="3"><a href="notice.html" style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-top: 1px solid #ECECEF; color: #0A0A0B; font-size: 17px"><span>{{ n.title }}</span><span class="num" style="color: #6B6B73; font-size: 15px; flex-shrink: 0">{{ n.date }}</span></a></template>
+<template data-sc="for" list="{{ notices }}" as="n" hint-placeholder-count="3"><a href="notice.html" style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); color: var(--ink); font-size: 17px"><span>{{ n.title }}</span><span class="num" style="color: var(--mute); font-size: 15px; flex-shrink: 0">{{ n.date }}</span></a></template>
 </div>
 </section>
 
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px 96px">
-<div style="background: #0A0A0B; color: #FFFFFF; border-radius: 28px; padding: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 10px"><h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800">겨울방학 특강, 12월 22일 개강</h2><p style="font-size: 16px; color: #A1A1AA">신청하시면 상담 후 실력에 맞는 반을 배정해 드립니다.</p></div>
-<a href="apply.html" style="background: #3355FF; color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 18px 32px; border-radius: 999px">수강 신청하기</a>
+<div style="background: var(--ink); color: var(--bg); border-radius: 28px; padding: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px"><h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800">겨울방학 특강, 12월 22일 개강</h2><p style="font-size: 16px; color: var(--faint)">신청하시면 상담 후 실력에 맞는 반을 배정해 드립니다.</p></div>
+<a href="apply.html" style="background: var(--acc); color: var(--bg); font-size: 17px; font-weight: 600; padding: 18px 32px; border-radius: 999px">수강 신청하기</a>
 </div>
 </section>
 </main>
 <template data-sc="if" value="{{ auth.modal }}">
-<div role="dialog" aria-modal="true" aria-labelledby="login-title" onClick="{{ auth.close }}" style="position: fixed; inset: 0; z-index: 60; background: rgba(10,10,11,0.55); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; animation: rise .3s cubic-bezier(.2,.7,.2,1) both">
-<div onClick="{{ auth.stop }}" style="width: min(420px, 100%); background: #FFFFFF; border-radius: 24px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 80px rgba(0,0,0,0.25)">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 id="login-title" style="font-size: 24px; font-weight: 800">수강생 로그인</h2><template data-sc="if" value="{{ auth.hasReason }}"><span style="font-size: 14px; color: #3355FF; font-weight: 600">{{ auth.reason }}</span></template></div><button type="button" aria-label="닫기" onClick="{{ auth.close }}" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: #F4F4F6; font: inherit; font-size: 18px; cursor: pointer">×</button></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><label for="login-id" style="font-size: 14px; color: #6B6B73">아이디</label><input id="login-id" autocomplete="off" value="{{ auth.id }}" onInput="{{ auth.onId }}" onKeydown="{{ auth.onKey }}" placeholder="student" style="min-height: 50px; padding: 0 16px; border: 1px solid #DDDDE3; border-radius: 12px; font: inherit; font-size: 16px"></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><label for="login-pw" style="font-size: 14px; color: #6B6B73">비밀번호</label><input id="login-pw" type="password" autocomplete="off" value="{{ auth.pw }}" onInput="{{ auth.onPw }}" onKeydown="{{ auth.onKey }}" placeholder="1234" style="min-height: 50px; padding: 0 16px; border: 1px solid #DDDDE3; border-radius: 12px; font: inherit; font-size: 16px"></div>
-<template data-sc="if" value="{{ auth.hasErr }}"><span role="alert" style="font-size: 13px; line-height: 1.5; color: #C2410C">{{ auth.err }}</span></template>
-<button type="button" onClick="{{ auth.submit }}" disabled="{{ auth.loading }}" style="min-height: 54px; border: 0; border-radius: 999px; background: #3355FF; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ auth.btnLabel }}</button>
-<p style="font-size: 13px; line-height: 1.6; color: #6B6B73; background: #F6F6F8; border-radius: 12px; padding: 12px 14px">체험용 데모입니다. 아이디 <strong style="color: #0A0A0B">student</strong>, 비밀번호 <strong style="color: #0A0A0B">1234</strong>로 로그인해 보세요. 실제 계정 정보는 입력하지 마세요.</p>
+<div role="dialog" aria-modal="true" aria-labelledby="login-title" onClick="{{ auth.close }}" style="position: fixed; inset: 0; z-index: 60; background: var(--ink-a55); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; animation: rise .3s cubic-bezier(.2,.7,.2,1) both">
+<div onClick="{{ auth.stop }}" style="width: min(420px, 100%); background: var(--bg); border-radius: 24px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 80px var(--black-a25)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 id="login-title" style="font-size: 24px; font-weight: 800">수강생 로그인</h2><template data-sc="if" value="{{ auth.hasReason }}"><span style="font-size: 14px; color: var(--acc); font-weight: 600">{{ auth.reason }}</span></template></div><button type="button" aria-label="닫기" onClick="{{ auth.close }}" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: var(--panel); font: inherit; font-size: 18px; cursor: pointer">×</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="login-id" style="font-size: 14px; color: var(--mute)">아이디</label><input id="login-id" autocomplete="off" value="{{ auth.id }}" onInput="{{ auth.onId }}" onKeydown="{{ auth.onKey }}" placeholder="student" style="min-height: 50px; padding: 0 16px; border: 1px solid var(--line-3); border-radius: 12px; font: inherit; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="login-pw" style="font-size: 14px; color: var(--mute)">비밀번호</label><input id="login-pw" type="password" autocomplete="off" value="{{ auth.pw }}" onInput="{{ auth.onPw }}" onKeydown="{{ auth.onKey }}" placeholder="1234" style="min-height: 50px; padding: 0 16px; border: 1px solid var(--line-3); border-radius: 12px; font: inherit; font-size: 16px"></div>
+<template data-sc="if" value="{{ auth.hasErr }}"><span role="alert" style="font-size: 13px; line-height: 1.5; color: var(--warn)">{{ auth.err }}</span></template>
+<button type="button" onClick="{{ auth.submit }}" disabled="{{ auth.loading }}" style="min-height: 54px; border: 0; border-radius: 999px; background: var(--acc); color: var(--bg); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ auth.btnLabel }}</button>
+<p style="font-size: 13px; line-height: 1.6; color: var(--mute); background: var(--panel-2); border-radius: 12px; padding: 12px 14px">체험용 데모입니다. 아이디 <strong style="color: var(--ink)">student</strong>, 비밀번호 <strong style="color: var(--ink)">1234</strong>로 로그인해 보세요. 실제 계정 정보는 입력하지 마세요.</p>
 </div>
 </div>
 </template>
 
 
-<footer style="width: 100%; background: #0A0A0B; color: #8A8A93; font-size: 14px">
+<footer style="width: 100%; background: var(--ink); color: var(--mute-2); font-size: 14px">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #FFFFFF; font-weight: 800; font-size: 17px">조경래 수학</span><span>[학원명 · 주소]</span><span>[문의 연락처]</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start"><a href="curriculum.html" style="color: #A1A1AA">커리큘럼</a><a href="schedule.html" style="color: #A1A1AA">시간표</a><a href="notice.html" style="color: #A1A1AA">공지</a><a href="apply.html" style="color: #A1A1AA">수강 신청</a><a href="index.html" style="color: #A1A1AA">개인정보처리방침</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: var(--bg); font-weight: 800; font-size: 17px">조경래 수학</span><span>{{ site.address }}</span><span>{{ site.contact }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start"><a href="curriculum.html" style="color: var(--faint)">커리큘럼</a><a href="schedule.html" style="color: var(--faint)">시간표</a><a href="notice.html" style="color: var(--faint)">공지</a><a href="apply.html" style="color: var(--faint)">수강 신청</a><a href="index.html" style="color: var(--faint)">개인정보처리방침</a></div>
 </div>
 </footer>
 
 </template>
-<script>
-(function(){
-  class DCLogic {
-    constructor(props){ this.props = props || {}; this.state = {}; }
-    setState(p){ Object.assign(this.state, typeof p === 'function' ? p(this.state, this.props) : p); schedule(); }
-    forceUpdate(){ schedule(); }
-  }
-  window.DCLogic = DCLogic;
-  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
-  const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
-  function look(path, scope){
-    if (path === 'true') return true;
-    if (path === 'false') return false;
-    if (path === 'null') return null;
-    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
-    if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1);
-    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
-  }
-  const str = (v) => (v == null ? '' : String(v));
-  function interp(text, scope){ return text.replace(HOLE, (_, p) => str(look(p, scope))); }
-  const EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown', onkeyup: 'keyup', onfocus: 'focus', onblur: 'blur', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
-
-  /* ---- build a virtual copy of the page from the template ---- */
-  function renderChildren(src, parent, scope){ for (const n of src.childNodes) renderNode(n, parent, scope); }
-  function renderNode(n, parent, scope){
-    if (n.nodeType === 3){ parent.appendChild(document.createTextNode(interp(n.nodeValue, scope))); return; }
-    if (n.nodeType !== 1) return;
-    if (n.localName === 'template' && n.dataset.sc){
-      if (n.dataset.sc === 'for'){
-        const list = look(n.getAttribute('list').match(WHOLE)[1], scope) || [];
-        const as = n.getAttribute('as') || 'item';
-        list.forEach((item, i) => renderChildren(n.content, parent, Object.assign(Object.create(scope), { [as]: item, $index: i })));
-      } else if (look(n.getAttribute('value').match(WHOLE)[1], scope)) {
-        renderChildren(n.content, parent, scope);
-      }
-      return;
-    }
-    const el = document.createElementNS(n.namespaceURI, n.localName);
-    el.__h = {};
-    for (const a of n.attributes){
-      if (a.name.startsWith('hint-')) continue;
-      const m = a.value.match(WHOLE);
-      if (EVENTS[a.name]){ const fn = m ? look(m[1], scope) : null; if (typeof fn === 'function') el.__h[EVENTS[a.name]] = fn; continue; }
-      if (m){
-        const v = look(m[1], scope);
-        if (a.name === 'value'){ el.__val = str(v); el.setAttribute('value', str(v)); continue; }
-        if (a.name === 'disabled' || a.name === 'checked'){ if (v) el.setAttribute(a.name, ''); continue; }
-        if (v === false || v == null) continue;
-        el.setAttribute(a.name, str(v));
-      } else {
-        el.setAttribute(a.name, a.value.indexOf('{{') >= 0 ? interp(a.value, scope) : a.value);
-      }
-    }
-    renderChildren(n.localName === 'template' ? n.content : n, el, scope);
-    parent.appendChild(el);
-  }
-
-  /* ---- patch the live page in place, so nothing reloads ---- */
-  function bind(el, handlers){
-    el.__h = handlers; el.__b = el.__b || {};
-    for (const type in handlers){
-      if (!el.__b[type]){ el.__b[type] = true; el.addEventListener(type, (e) => { const f = el.__h[type]; if (f) f(e); }); }
-    }
-  }
-  function adopt(n){ // first mount of a new node: bind its handlers and value
-    if (n.nodeType !== 1) return n;
-    if (n.__h) bind(n, n.__h);
-    if (n.__val !== undefined) n.value = n.__val;
-    for (const c of n.childNodes) adopt(c);
-    return n;
-  }
-  function morph(o, n){
-    for (const a of Array.from(o.attributes)) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
-    for (const a of n.attributes) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
-    bind(o, n.__h || {});
-    if (n.__val !== undefined && o.value !== n.__val && !(o === document.activeElement && composing)) o.value = n.__val;
-    morphChildren(o, n);
-  }
-  function morphChildren(op, np){
-    const oc = Array.from(op.childNodes), nc = Array.from(np.childNodes);
-    for (let i = 0; i < nc.length; i++){
-      const o = oc[i], n = nc[i];
-      if (!o){ op.appendChild(adopt(n)); continue; }
-      if (o.nodeType === n.nodeType && (o.nodeType === 3 || o.localName === n.localName)){
-        if (o.nodeType === 3){ if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; }
-        else morph(o, n);
-      } else op.replaceChild(adopt(n), o);
-    }
-    for (let i = nc.length; i < oc.length; i++) oc[i].remove();
-  }
-
-
-  /* ---- demo login (shared across pages via localStorage) ---- */
-  const AUTH = (function(){
-    const KEY = 'jomath_demo_user';
-    let user = null; try { user = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-    const st = { modal: false, id: '', pw: '', err: '', loading: false, reason: '' };
-    const save = (u) => { user = u; try { u ? localStorage.setItem(KEY, JSON.stringify(u)) : localStorage.removeItem(KEY); } catch (e) {} };
-    const set = (p) => { Object.assign(st, p); schedule(); };
-    const api = {
-      user: () => user,
-      open: (reason) => set({ modal: true, err: '', reason: reason || '', id: '', pw: '' }),
-      vals: () => ({
-        in: !!user, out: !user, name: user ? user.name : '', cls: user ? user.cls : '',
-        modal: st.modal, id: st.id, pw: st.pw, err: st.err, hasErr: !!st.err, loading: st.loading, reason: st.reason, hasReason: !!st.reason,
-        btnLabel: st.loading ? '로그인 중…' : '로그인',
-        open: () => api.open(''),
-        close: () => set({ modal: false }),
-        stop: (e) => e.stopPropagation(),
-        logout: () => { save(null); schedule(); },
-        onId: (e) => set({ id: e.target.value, err: '' }),
-        onPw: (e) => set({ pw: e.target.value, err: '' }),
-        onKey: (e) => { if (e.key === 'Enter') api.vals().submit(); },
-        submit: () => {
-          if (st.loading) return;
-          if (!st.id.trim() || !st.pw) { set({ err: '아이디와 비밀번호를 입력해 주세요.' }); return; }
-          set({ loading: true, err: '' });
-          setTimeout(() => {
-            if (st.id.trim() === 'student' && st.pw === '1234') { save({ name: '박지호', cls: '고2 A반' }); set({ loading: false, modal: false, id: '', pw: '' }); }
-            else set({ loading: false, err: '아이디 또는 비밀번호가 맞지 않아요. 체험용 계정은 student / 1234 입니다.' });
-          }, 700);
-        }
-      })
-    };
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.modal) set({ modal: false }); });
-    return api;
-  })();
-  window.JoAuth = AUTH;
-
-  let comp, root, tpl, queued = false, composing = false;
-  document.addEventListener('compositionstart', () => { composing = true; });
-  document.addEventListener('compositionend', (e) => { composing = false; e.target.dispatchEvent(new Event('input', { bubbles: true })); });
-  function schedule(){ if (!queued && !composing){ queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
-  function render(){
-    const frag = document.createElement('div');
-    renderChildren(tpl.content, frag, Object.assign(Object.create(comp.renderVals()), { auth: AUTH.vals() }));
-    if (!root.firstChild){ while (frag.firstChild) root.appendChild(adopt(frag.firstChild)); }
-    else morphChildren(root, frag);
-  }
-  window.addEventListener('DOMContentLoaded', () => {
-    root = document.getElementById('app'); tpl = document.getElementById('tpl');
-    comp = new window.Component({});
-    render();
-    if (comp.componentDidMount) comp.componentDidMount();
-  });
-})();
-</script>
-<script>
-class Component extends DCLogic {
-  renderVals() {
-    return {
-      quick: [
-        { kicker: '커리큘럼', title: '학년별 1년 로드맵', body: '방학엔 다음 학기를, 학기 중엔 내신을. 고1·고2·고3 순서를 한눈에.', href: 'curriculum.html' },
-        { kicker: '시간표', title: '겨울방학 반과 시간', body: '요일별 수업 시간과 반 구성을 주간 시간표로 확인하세요.', href: 'schedule.html' },
-        { kicker: '강의 영상', title: '결석해도 다시 보기', body: '수강생은 지난 수업 영상을 반별로 다시 볼 수 있습니다.', href: 'videos.html' },
-        { kicker: '수강 신청', title: '상담 후 반 배정', body: '신청하시면 학부모님 번호로 상담 일정을 안내드립니다.', href: 'apply.html' }
-      ],
-      notices: [
-        { title: '12월 시간표 변경 안내', date: '11.27' },
-        { title: '겨울방학 특강 신청 시작', date: '11.20' },
-        { title: '기말고사 대비 주말 보강 일정', date: '11.13' }
-      ]
-    };
-  }
-}
-window.Component = Component;
-</script>
 </body>
 </html>

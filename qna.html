@@ -6,111 +6,16 @@
 <title>질의응답 · 조경래 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#FFFFFF;color:#0A0A0B;font-family:Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
-h1,h2,h3{text-wrap:balance;margin:0;font-family:Inter,"Noto Sans KR",sans-serif;letter-spacing:-0.035em}
-p{text-wrap:pretty;margin:0}
-a{color:#3355FF;text-decoration:none}a:hover{color:#2240E0}
-input{font:inherit}
-input:focus,button:focus-visible{outline:2px solid #3355FF;outline-offset:2px}
-.num{font-variant-numeric:tabular-nums}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{opacity:.5}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.enter>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
-.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(n+4){animation-delay:.24s}
-.stagger>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
-.stagger>*:nth-child(2){animation-delay:.05s}.stagger>*:nth-child(3){animation-delay:.1s}.stagger>*:nth-child(4){animation-delay:.15s}.stagger>*:nth-child(5){animation-delay:.2s}.stagger>*:nth-child(n+6){animation-delay:.25s}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/style.css?v=1">
+<script defer src="js/site.js?v=1"></script>
+<script defer src="js/runtime.js?v=1"></script>
+<script defer src="js/qna.js?v=1"></script>
 </head>
 <body>
 <div id="app"></div>
 <template id="tpl">
 
-<style>
-button,summary,input,textarea,select,.jn-cta,a[style*="border-radius"],li[style*="border-radius"],figure,figcaption,table,[style*="background: #FFFFFF"][style*="border-radius"],[style*="background: #F4F4F6"][style*="border-radius"],[style*="background: #F6F6F8"][style*="border-radius"],[style*="background: #EEF1FF"][style*="border-radius"],.jn-panel{outline:1px solid rgba(10,10,11,0.09);outline-offset:-1px}
-[style*="background: #0A0A0B"][style*="border-radius"],[style*="background: #3355FF"],[style*="background: #18181B"],.jn-cta,figcaption,li[style*="background: #0A0A0B"]{outline-color:rgba(255,255,255,0.22)}
-[role="tab"],[role="tablist"]{outline:none!important}
-button[aria-expanded][style*="padding: 16px 0"],button[aria-expanded][style*="padding: 18px 0"]{padding-left:20px!important;padding-right:20px!important}
-[style*="padding: 0 0 24px 98px"]{padding:0 20px 24px 118px!important}
-[style*="padding: 0 0 28px 88px"]{padding:0 20px 28px 108px!important}
-[style*="flex: 1 1"],[style*="flex: 2 1"],[style*="flex: 3 1"]{min-width:0}
-li[style*="border-radius: 20px"]{outline:none!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.85)}
-li[style*="border-radius: 20px"][style*="background: #0A0A0B"]{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.12)}
-:focus-visible{outline:2px solid #3355FF!important;outline-offset:2px!important}
-.jn{
-position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #ECECEF}
-.jn-in{max-width:1200px;margin:0 auto;box-sizing:border-box;padding:10px 24px;display:flex;align-items:center;gap:12px}
-.jn-logo{font-weight:800;font-size:17px;letter-spacing:-0.03em;color:#0A0A0B;margin-right:auto}
-.jn-links{display:flex;align-items:center;gap:2px;font-size:14px}
-.jn-links a{padding:8px 11px;border-radius:999px;color:#6B6B73}
-.jn-links a[aria-current]{color:#0A0A0B;font-weight:700;background:#F4F4F6}
-.jn-right{display:flex;align-items:center;gap:6px}
-.jn-cta{background:#3355FF;color:#FFFFFF!important;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px}
-.jn-m{display:none;position:relative}
-.cm-season{display:none}
-@keyframes growy{from{transform:scaleY(0)}}
-.jn-m summary{list-style:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#F4F4F6}
-.jn-m summary::-webkit-details-marker{display:none}
-.jn-panel{position:absolute;right:0;top:48px;width:min(280px,calc(100vw - 32px));background:#FFFFFF;border-radius:18px;box-shadow:0 18px 48px rgba(10,10,11,0.18);padding:8px;display:flex;flex-direction:column;animation:rise .25s cubic-bezier(.2,.7,.2,1) both}
-.jn-panel a{padding:13px 14px;border-radius:12px;font-size:16px;color:#0A0A0B}
-.jn-panel a[aria-current]{background:#F4F4F6;font-weight:700}
-.jn-panel .jn-cta{margin-top:6px;text-align:center;font-size:16px;padding:14px}
-@media (max-width: 900px){
- .jn-links,.jn-right>.jn-cta{display:none}
- .jn-m{display:block}
- .jn-in{padding:8px 16px}
- .jn-right [data-name]{display:none}
- [style*="padding: 72px 32px"],[style*="padding: 88px 32px"],[style*="padding: 96px 32px"],[style*="padding: 104px 32px"],[style*="padding: 64px 32px"]{padding:40px 18px!important}
- [style*="padding: 40px 32px"]{padding:24px 18px 16px!important}
- [style*="padding: 0 32px 104px"],[style*="padding: 0 32px 72px"],[style*="padding: 0 32px 96px"]{padding:0 18px 48px!important}
- [style*="padding: 0 32px 24px"]{padding:0 18px 16px!important}
- [style*="padding: 72px 32px 40px"],[style*="padding: 72px 32px 56px"]{padding:32px 18px 20px!important}
- [style*="padding: 56px"],[style*="padding: 48px"]{padding:24px!important}
- [style*="padding: 32px 32px"]{padding:20px!important}
- [style*="gap: 64px"],[style*="gap: 72px"],[style*="gap: 56px"],[style*="gap: 48px"]:not([style*="transition"]){gap:28px!important}
- [style*="minmax(3"],[style*="minmax(4"]{grid-template-columns:1fr!important}
- [style*="repeat(4, minmax(0, 1fr)); gap: 8px"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- div:has(> [style*="min-width: 900px"]){display:none!important}
- [style*="min-width: 880px"]{min-width:0!important}
- [style*="flex: 1 1"],[style*="flex: 2 1"],[style*="flex: 3 1"]{min-width:0!important}
- table{table-layout:fixed} td,th{padding-left:10px!important;padding-right:10px!important;font-size:14px!important;word-break:keep-all}
- h1{font-size:clamp(30px,8.5vw,40px)!important;line-height:1.15!important}
- h2{font-size:clamp(22px,6vw,28px)!important}
- p{font-size:15px!important}
- [style*="minmax(250px, 1fr)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
- a[style*="min-height: 180px"]{min-height:0!important;padding:16px!important;gap:6px!important;border-radius:16px!important}
- a[style*="min-height: 180px"]>span:nth-child(2){font-size:16px!important}
- a[style*="min-height: 180px"]>span:nth-child(3),a[style*="min-height: 180px"]>span:nth-child(4){display:none!important}
- a[style*="min-height: 180px"]>span:nth-child(1){font-size:12px!important}
- a[href*="youtube"]{gap:8px!important}
- button[aria-expanded][style*="grid-template-columns: 84px"]{grid-template-columns:auto minmax(0,1fr) 20px!important;gap:10px!important}
- button[aria-expanded][style*="grid-template-columns: 84px"]>span:nth-child(3){display:none}
- button[aria-expanded][style*="grid-template-columns: 72px"]{grid-template-columns:auto minmax(0,1fr) 20px!important;gap:10px!important}
- button[aria-expanded][style*="grid-template-columns: 72px"]>span:nth-child(3){display:none}
- [style*="padding: 0 0 24px 98px"],[style*="padding: 0 0 28px 88px"]{padding:0 16px 20px!important}
- button[aria-expanded][style*="padding: 16px 0"],button[aria-expanded][style*="padding: 18px 0"]{padding-left:16px!important;padding-right:16px!important}
- [style*="width: 240px; max-width: 100%"]{width:100%!important}
- footer [style*="padding: 24px 32px"],footer [style*="padding: 40px 32px"]{padding:28px 18px!important}
- .cm-panel{display:grid!important;grid-template-columns:6px minmax(0,1fr);grid-template-rows:repeat(4,auto);column-gap:12px!important;row-gap:8px!important}
- .cm-bars{grid-column:1;grid-row:1 / 5;display:grid!important;grid-template-rows:subgrid;grid-template-columns:1fr!important}
- .cm-bars>div{display:flex!important;gap:0!important}
- .cm-bars>div>div:first-child{display:none!important}
- .cm-bars>div>div:last-child{flex:1;width:6px;height:auto!important;transform-origin:top!important;animation-name:growy!important}
- .cm-cards{grid-column:2;grid-row:1 / 5;display:grid!important;grid-template-rows:subgrid;grid-template-columns:1fr!important}
- .cm-cards>li{position:relative;padding:14px 16px!important;gap:8px!important;border-radius:14px!important}
- .cm-cards>li>p{display:none}
- .cm-cards>li>h3{font-size:17px!important;padding-right:84px}
- .cm-cards>li>h3 br{display:none}
- .cm-cards>li>span:not(.cm-season){position:absolute;top:12px;right:12px;font-size:11px!important;padding:4px 8px!important}
- .cm-season{display:flex;gap:6px;align-items:baseline;font-size:12px;font-weight:700;opacity:.6}
- .cm-season>span{font-weight:500}
- .cm-cards>li>div span{font-size:12px!important;padding:4px 9px!important}
-}
-</style><header class="jn"><div class="jn-in"><a class="jn-logo" href="index.html">조경래 수학</a><nav class="jn-links" aria-label="주 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html">강의 영상</a><a href="qna.html" aria-current="page">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a></nav><div class="jn-right"><template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="min-height: 38px; padding: 0 14px; border: 1px solid #E2E2E6; border-radius: 999px; background: #FFFFFF; color: #0A0A0B; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 4px 0 8px; border-radius: 999px; background: #F4F4F6; font-size: 14px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 11px; background: #3355FF; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">박</span><strong data-name style="font-weight: 600">{{ auth.name }}</strong><button type="button" onClick="{{ auth.logout }}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #FFFFFF; color: #6B6B73; font: inherit; font-size: 13px; cursor: pointer">로그아웃</button></span></template><a class="jn-cta" href="apply.html">수강 신청</a><details class="jn-m"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="jn-panel" aria-label="모바일 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html">강의 영상</a><a href="qna.html" aria-current="page">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a><a class="jn-cta" href="apply.html">수강 신청</a></nav></details></div></div></header>
+<header class="jn"><div class="jn-in"><a class="jn-logo" href="index.html">조경래 수학</a><nav class="jn-links" aria-label="주 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html">강의 영상</a><a href="qna.html" aria-current="page">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a></nav><div class="jn-right"><template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="min-height: 38px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 4px 0 8px; border-radius: 999px; background: var(--panel); font-size: 14px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 11px; background: var(--acc); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">박</span><strong data-name style="font-weight: 600">{{ auth.name }}</strong><button type="button" onClick="{{ auth.logout }}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--bg); color: var(--mute); font: inherit; font-size: 13px; cursor: pointer">로그아웃</button></span></template><a class="jn-cta" href="apply.html">수강 신청</a><details class="jn-m"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="jn-panel" aria-label="모바일 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html">강의 영상</a><a href="qna.html" aria-current="page">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a><a class="jn-cta" href="apply.html">수강 신청</a></nav></details></div></div></header>
 <main class="enter">
 <section style="max-width: 960px; margin: 0 auto; box-sizing: border-box; padding: 40px 32px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
 <h1 style="font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em">질의응답</h1>
@@ -119,7 +24,7 @@ position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filt
 
 <template data-sc="if" value="{{ composing }}" hint-placeholder-val="{{ false }}">
 <section style="max-width: 960px; margin: 0 auto; box-sizing: border-box; padding: 0 32px 24px">
-<div style="background: #F6F6F8; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; animation: drop .3s cubic-bezier(.2,.7,.2,1) both">
+<div style="background: var(--panel-2); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; animation: drop .3s cubic-bezier(.2,.7,.2,1) both">
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <template data-sc="for" list="{{ classOpts }}" as="c" hint-placeholder-count="5"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></template>
 </div>
@@ -127,11 +32,11 @@ position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filt
 <input id="q-title" maxlength="60" value="{{ title }}" onChange="{{ onTitle }}" placeholder="어떤 문제가 궁금한가요? (예: 3번 문항 점근선)" style="{{ titleStyle }}">
 <label for="q-body" style="position: absolute; left: -9999px">질문 내용</label>
 <textarea id="q-body" rows="4" maxlength="800" onChange="{{ onBody }}" placeholder="막힌 부분과 내가 풀어 본 과정을 적어 주세요." style="{{ bodyStyle }}">{{ body }}</textarea>
-<template data-sc="if" value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #C2410C">{{ err }}</span></template>
+<template data-sc="if" value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: var(--warn)">{{ err }}</span></template>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
-<span class="num" style="font-size: 13px; color: #6B6B73">{{ bodyCount }} / 800</span>
-<button type="button" onClick="{{ submit }}" disabled="{{ sending }}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: #3355FF; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
-<template data-sc="if" value="{{ sending }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 7px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #FFFFFF; animation: spin 0.8s linear infinite; box-sizing: border-box"></span></template>{{ submitLabel }}</button>
+<span class="num" style="font-size: 13px; color: var(--mute)">{{ bodyCount }} / 800</span>
+<button type="button" onClick="{{ submit }}" disabled="{{ sending }}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--acc); color: var(--bg); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+<template data-sc="if" value="{{ sending }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 7px; border: 2px solid var(--white-a40); border-top-color: var(--bg); animation: spin 0.8s linear infinite; box-sizing: border-box"></span></template>{{ submitLabel }}</button>
 </div>
 </div>
 </section>
@@ -139,32 +44,32 @@ position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filt
 
 <section style="max-width: 960px; margin: 0 auto; box-sizing: border-box; padding: 0 32px 104px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
-<div role="tablist" aria-label="답변 상태" style="display: flex; gap: 4px; background: #F4F4F6; border-radius: 999px; padding: 4px">
+<div role="tablist" aria-label="답변 상태" style="display: flex; gap: 4px; background: var(--panel); border-radius: 999px; padding: 4px">
 <template data-sc="for" list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></template>
 </div>
 <label for="q-search" style="position: absolute; left: -9999px">질문 검색</label>
-<input id="q-search" value="{{ q }}" onChange="{{ onQ }}" placeholder="질문 검색" style="min-height: 44px; width: 240px; max-width: 100%; box-sizing: border-box; padding: 0 16px; border: 1px solid #E2E2E6; border-radius: 999px; font: inherit; font-size: 15px">
+<input id="q-search" value="{{ q }}" onChange="{{ onQ }}" placeholder="질문 검색" style="min-height: 44px; width: 240px; max-width: 100%; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 999px; font: inherit; font-size: 15px">
 </div>
-<template data-sc="if" value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="padding: 48px 0; text-align: center; font-size: 15px; color: #6B6B73">조건에 맞는 질문이 없어요.</p></template>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #ECECEF">
+<template data-sc="if" value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="padding: 48px 0; text-align: center; font-size: 15px; color: var(--mute)">조건에 맞는 질문이 없어요.</p></template>
+<div style="display: flex; flex-direction: column; border-top: 1px solid var(--line)">
 <template data-sc="for" list="{{ items }}" as="n" hint-placeholder-count="6">
-<div style="border-bottom: 1px solid #ECECEF">
-<button type="button" onClick="{{ n.toggle }}" aria-expanded="{{ n.open }}" style="width: 100%; min-height: 76px; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto 24px; align-items: center; gap: 14px; padding: 16px 0; border: 0; background: none; font: inherit; color: #0A0A0B; text-align: left; cursor: pointer">
+<div style="border-bottom: 1px solid var(--line)">
+<button type="button" onClick="{{ n.toggle }}" aria-expanded="{{ n.open }}" style="width: 100%; min-height: 76px; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto 24px; align-items: center; gap: 14px; padding: 16px 0; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer">
 <span style="{{ n.badge }}">{{ n.status }}</span>
-<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ n.title }}</span><span class="num" style="font-size: 13px; color: #6B6B73">{{ n.cls }} · {{ n.date }}</span></span>
-<span class="num" style="font-size: 13px; color: #6B6B73">{{ n.who }}</span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ n.title }}</span><span class="num" style="font-size: 13px; color: var(--mute)">{{ n.cls }} · {{ n.date }}</span></span>
+<span class="num" style="font-size: 13px; color: var(--mute)">{{ n.who }}</span>
 <span style="{{ n.chev }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
 </button>
 <template data-sc="if" value="{{ n.isOpen }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 0 0 24px 98px; display: flex; flex-direction: column; gap: 14px; animation: drop .3s cubic-bezier(.2,.7,.2,1) both">
-<p style="font-size: 15px; line-height: 1.75; color: #3F3F46; white-space: pre-line">{{ n.body }}</p>
+<p style="font-size: 15px; line-height: 1.75; color: var(--ink-6); white-space: pre-line">{{ n.body }}</p>
 <template data-sc="if" value="{{ n.answered }}" hint-placeholder-val="{{ true }}">
-<div style="background: #EEF1FF; border-radius: 16px; padding: 16px 18px; display: flex; gap: 12px">
-<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 16px; background: #3355FF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0">조</span>
-<span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 14px">조경래 선생님</strong><span style="font-size: 15px; line-height: 1.75; color: #1F2A5C; white-space: pre-line">{{ n.answer }}</span></span>
+<div style="background: var(--acc-soft); border-radius: 16px; padding: 16px 18px; display: flex; gap: 12px">
+<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 16px; background: var(--acc); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0">조</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 14px">조경래 선생님</strong><span style="font-size: 15px; line-height: 1.75; color: var(--acc-night); white-space: pre-line">{{ n.answer }}</span></span>
 </div>
 </template>
-<template data-sc="if" value="{{ n.waiting }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #6B6B73">선생님 답변을 기다리고 있어요. 답변이 달리면 문자로 알려드려요.</span></template>
+<template data-sc="if" value="{{ n.waiting }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: var(--mute)">선생님 답변을 기다리고 있어요. 답변이 달리면 문자로 알려드려요.</span></template>
 </div>
 </template>
 </div>
@@ -173,228 +78,26 @@ position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filt
 </section>
 </main>
 <template data-sc="if" value="{{ auth.modal }}">
-<div role="dialog" aria-modal="true" aria-labelledby="login-title" onClick="{{ auth.close }}" style="position: fixed; inset: 0; z-index: 60; background: rgba(10,10,11,0.55); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; animation: rise .3s cubic-bezier(.2,.7,.2,1) both">
-<div onClick="{{ auth.stop }}" style="width: min(420px, 100%); background: #FFFFFF; border-radius: 24px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 80px rgba(0,0,0,0.25)">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 id="login-title" style="font-size: 24px; font-weight: 800">수강생 로그인</h2><template data-sc="if" value="{{ auth.hasReason }}"><span style="font-size: 14px; color: #3355FF; font-weight: 600">{{ auth.reason }}</span></template></div><button type="button" aria-label="닫기" onClick="{{ auth.close }}" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: #F4F4F6; font: inherit; font-size: 18px; cursor: pointer">×</button></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><label for="login-id" style="font-size: 14px; color: #6B6B73">아이디</label><input id="login-id" autocomplete="off" value="{{ auth.id }}" onInput="{{ auth.onId }}" onKeydown="{{ auth.onKey }}" placeholder="student" style="min-height: 50px; padding: 0 16px; border: 1px solid #DDDDE3; border-radius: 12px; font: inherit; font-size: 16px"></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><label for="login-pw" style="font-size: 14px; color: #6B6B73">비밀번호</label><input id="login-pw" type="password" autocomplete="off" value="{{ auth.pw }}" onInput="{{ auth.onPw }}" onKeydown="{{ auth.onKey }}" placeholder="1234" style="min-height: 50px; padding: 0 16px; border: 1px solid #DDDDE3; border-radius: 12px; font: inherit; font-size: 16px"></div>
-<template data-sc="if" value="{{ auth.hasErr }}"><span role="alert" style="font-size: 13px; line-height: 1.5; color: #C2410C">{{ auth.err }}</span></template>
-<button type="button" onClick="{{ auth.submit }}" disabled="{{ auth.loading }}" style="min-height: 54px; border: 0; border-radius: 999px; background: #3355FF; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ auth.btnLabel }}</button>
-<p style="font-size: 13px; line-height: 1.6; color: #6B6B73; background: #F6F6F8; border-radius: 12px; padding: 12px 14px">체험용 데모입니다. 아이디 <strong style="color: #0A0A0B">student</strong>, 비밀번호 <strong style="color: #0A0A0B">1234</strong>로 로그인해 보세요. 실제 계정 정보는 입력하지 마세요.</p>
+<div role="dialog" aria-modal="true" aria-labelledby="login-title" onClick="{{ auth.close }}" style="position: fixed; inset: 0; z-index: 60; background: var(--ink-a55); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; animation: rise .3s cubic-bezier(.2,.7,.2,1) both">
+<div onClick="{{ auth.stop }}" style="width: min(420px, 100%); background: var(--bg); border-radius: 24px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 80px var(--black-a25)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 id="login-title" style="font-size: 24px; font-weight: 800">수강생 로그인</h2><template data-sc="if" value="{{ auth.hasReason }}"><span style="font-size: 14px; color: var(--acc); font-weight: 600">{{ auth.reason }}</span></template></div><button type="button" aria-label="닫기" onClick="{{ auth.close }}" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: var(--panel); font: inherit; font-size: 18px; cursor: pointer">×</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="login-id" style="font-size: 14px; color: var(--mute)">아이디</label><input id="login-id" autocomplete="off" value="{{ auth.id }}" onInput="{{ auth.onId }}" onKeydown="{{ auth.onKey }}" placeholder="student" style="min-height: 50px; padding: 0 16px; border: 1px solid var(--line-3); border-radius: 12px; font: inherit; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="login-pw" style="font-size: 14px; color: var(--mute)">비밀번호</label><input id="login-pw" type="password" autocomplete="off" value="{{ auth.pw }}" onInput="{{ auth.onPw }}" onKeydown="{{ auth.onKey }}" placeholder="1234" style="min-height: 50px; padding: 0 16px; border: 1px solid var(--line-3); border-radius: 12px; font: inherit; font-size: 16px"></div>
+<template data-sc="if" value="{{ auth.hasErr }}"><span role="alert" style="font-size: 13px; line-height: 1.5; color: var(--warn)">{{ auth.err }}</span></template>
+<button type="button" onClick="{{ auth.submit }}" disabled="{{ auth.loading }}" style="min-height: 54px; border: 0; border-radius: 999px; background: var(--acc); color: var(--bg); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ auth.btnLabel }}</button>
+<p style="font-size: 13px; line-height: 1.6; color: var(--mute); background: var(--panel-2); border-radius: 12px; padding: 12px 14px">체험용 데모입니다. 아이디 <strong style="color: var(--ink)">student</strong>, 비밀번호 <strong style="color: var(--ink)">1234</strong>로 로그인해 보세요. 실제 계정 정보는 입력하지 마세요.</p>
 </div>
 </div>
 </template>
 
 
-<footer style="width: 100%; background: #0A0A0B; color: #8A8A93; font-size: 14px">
+<footer style="width: 100%; background: var(--ink); color: var(--mute-2); font-size: 14px">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #FFFFFF; font-weight: 800; font-size: 17px">조경래 수학</span><span>[학원명 · 주소]</span><span>[문의 연락처]</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start"><a href="curriculum.html" style="color: #A1A1AA">커리큘럼</a><a href="schedule.html" style="color: #A1A1AA">시간표</a><a href="notice.html" style="color: #A1A1AA">공지</a><a href="apply.html" style="color: #A1A1AA">수강 신청</a><a href="index.html" style="color: #A1A1AA">개인정보처리방침</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: var(--bg); font-weight: 800; font-size: 17px">조경래 수학</span><span>{{ site.address }}</span><span>{{ site.contact }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start"><a href="curriculum.html" style="color: var(--faint)">커리큘럼</a><a href="schedule.html" style="color: var(--faint)">시간표</a><a href="notice.html" style="color: var(--faint)">공지</a><a href="apply.html" style="color: var(--faint)">수강 신청</a><a href="index.html" style="color: var(--faint)">개인정보처리방침</a></div>
 </div>
 </footer>
 
 </template>
-<script>
-(function(){
-  class DCLogic {
-    constructor(props){ this.props = props || {}; this.state = {}; }
-    setState(p){ Object.assign(this.state, typeof p === 'function' ? p(this.state, this.props) : p); schedule(); }
-    forceUpdate(){ schedule(); }
-  }
-  window.DCLogic = DCLogic;
-  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
-  const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
-  function look(path, scope){
-    if (path === 'true') return true;
-    if (path === 'false') return false;
-    if (path === 'null') return null;
-    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
-    if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1);
-    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
-  }
-  const str = (v) => (v == null ? '' : String(v));
-  function interp(text, scope){ return text.replace(HOLE, (_, p) => str(look(p, scope))); }
-  const EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit', onkeydown: 'keydown', onkeyup: 'keyup', onfocus: 'focus', onblur: 'blur', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave' };
-
-  /* ---- build a virtual copy of the page from the template ---- */
-  function renderChildren(src, parent, scope){ for (const n of src.childNodes) renderNode(n, parent, scope); }
-  function renderNode(n, parent, scope){
-    if (n.nodeType === 3){ parent.appendChild(document.createTextNode(interp(n.nodeValue, scope))); return; }
-    if (n.nodeType !== 1) return;
-    if (n.localName === 'template' && n.dataset.sc){
-      if (n.dataset.sc === 'for'){
-        const list = look(n.getAttribute('list').match(WHOLE)[1], scope) || [];
-        const as = n.getAttribute('as') || 'item';
-        list.forEach((item, i) => renderChildren(n.content, parent, Object.assign(Object.create(scope), { [as]: item, $index: i })));
-      } else if (look(n.getAttribute('value').match(WHOLE)[1], scope)) {
-        renderChildren(n.content, parent, scope);
-      }
-      return;
-    }
-    const el = document.createElementNS(n.namespaceURI, n.localName);
-    el.__h = {};
-    for (const a of n.attributes){
-      if (a.name.startsWith('hint-')) continue;
-      const m = a.value.match(WHOLE);
-      if (EVENTS[a.name]){ const fn = m ? look(m[1], scope) : null; if (typeof fn === 'function') el.__h[EVENTS[a.name]] = fn; continue; }
-      if (m){
-        const v = look(m[1], scope);
-        if (a.name === 'value'){ el.__val = str(v); el.setAttribute('value', str(v)); continue; }
-        if (a.name === 'disabled' || a.name === 'checked'){ if (v) el.setAttribute(a.name, ''); continue; }
-        if (v === false || v == null) continue;
-        el.setAttribute(a.name, str(v));
-      } else {
-        el.setAttribute(a.name, a.value.indexOf('{{') >= 0 ? interp(a.value, scope) : a.value);
-      }
-    }
-    renderChildren(n.localName === 'template' ? n.content : n, el, scope);
-    parent.appendChild(el);
-  }
-
-  /* ---- patch the live page in place, so nothing reloads ---- */
-  function bind(el, handlers){
-    el.__h = handlers; el.__b = el.__b || {};
-    for (const type in handlers){
-      if (!el.__b[type]){ el.__b[type] = true; el.addEventListener(type, (e) => { const f = el.__h[type]; if (f) f(e); }); }
-    }
-  }
-  function adopt(n){ // first mount of a new node: bind its handlers and value
-    if (n.nodeType !== 1) return n;
-    if (n.__h) bind(n, n.__h);
-    if (n.__val !== undefined) n.value = n.__val;
-    for (const c of n.childNodes) adopt(c);
-    return n;
-  }
-  function morph(o, n){
-    for (const a of Array.from(o.attributes)) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
-    for (const a of n.attributes) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
-    bind(o, n.__h || {});
-    if (n.__val !== undefined && o.value !== n.__val && !(o === document.activeElement && composing)) o.value = n.__val;
-    morphChildren(o, n);
-  }
-  function morphChildren(op, np){
-    const oc = Array.from(op.childNodes), nc = Array.from(np.childNodes);
-    for (let i = 0; i < nc.length; i++){
-      const o = oc[i], n = nc[i];
-      if (!o){ op.appendChild(adopt(n)); continue; }
-      if (o.nodeType === n.nodeType && (o.nodeType === 3 || o.localName === n.localName)){
-        if (o.nodeType === 3){ if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; }
-        else morph(o, n);
-      } else op.replaceChild(adopt(n), o);
-    }
-    for (let i = nc.length; i < oc.length; i++) oc[i].remove();
-  }
-
-
-  /* ---- demo login (shared across pages via localStorage) ---- */
-  const AUTH = (function(){
-    const KEY = 'jomath_demo_user';
-    let user = null; try { user = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-    const st = { modal: false, id: '', pw: '', err: '', loading: false, reason: '' };
-    const save = (u) => { user = u; try { u ? localStorage.setItem(KEY, JSON.stringify(u)) : localStorage.removeItem(KEY); } catch (e) {} };
-    const set = (p) => { Object.assign(st, p); schedule(); };
-    const api = {
-      user: () => user,
-      open: (reason) => set({ modal: true, err: '', reason: reason || '', id: '', pw: '' }),
-      vals: () => ({
-        in: !!user, out: !user, name: user ? user.name : '', cls: user ? user.cls : '',
-        modal: st.modal, id: st.id, pw: st.pw, err: st.err, hasErr: !!st.err, loading: st.loading, reason: st.reason, hasReason: !!st.reason,
-        btnLabel: st.loading ? '로그인 중…' : '로그인',
-        open: () => api.open(''),
-        close: () => set({ modal: false }),
-        stop: (e) => e.stopPropagation(),
-        logout: () => { save(null); schedule(); },
-        onId: (e) => set({ id: e.target.value, err: '' }),
-        onPw: (e) => set({ pw: e.target.value, err: '' }),
-        onKey: (e) => { if (e.key === 'Enter') api.vals().submit(); },
-        submit: () => {
-          if (st.loading) return;
-          if (!st.id.trim() || !st.pw) { set({ err: '아이디와 비밀번호를 입력해 주세요.' }); return; }
-          set({ loading: true, err: '' });
-          setTimeout(() => {
-            if (st.id.trim() === 'student' && st.pw === '1234') { save({ name: '박지호', cls: '고2 A반' }); set({ loading: false, modal: false, id: '', pw: '' }); }
-            else set({ loading: false, err: '아이디 또는 비밀번호가 맞지 않아요. 체험용 계정은 student / 1234 입니다.' });
-          }, 700);
-        }
-      })
-    };
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.modal) set({ modal: false }); });
-    return api;
-  })();
-  window.JoAuth = AUTH;
-
-  let comp, root, tpl, queued = false, composing = false;
-  document.addEventListener('compositionstart', () => { composing = true; });
-  document.addEventListener('compositionend', (e) => { composing = false; e.target.dispatchEvent(new Event('input', { bubbles: true })); });
-  function schedule(){ if (!queued && !composing){ queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
-  function render(){
-    const frag = document.createElement('div');
-    renderChildren(tpl.content, frag, Object.assign(Object.create(comp.renderVals()), { auth: AUTH.vals() }));
-    if (!root.firstChild){ while (frag.firstChild) root.appendChild(adopt(frag.firstChild)); }
-    else morphChildren(root, frag);
-  }
-  window.addEventListener('DOMContentLoaded', () => {
-    root = document.getElementById('app'); tpl = document.getElementById('tpl');
-    comp = new window.Component({});
-    render();
-    if (comp.componentDidMount) comp.componentDidMount();
-  });
-})();
-</script>
-<script>
-class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { tab: 'all', q: '', open: 0, composing: false, cls: '고2 A반', title: '', body: '', err: '', sending: false, mine: (() => { try { return JSON.parse(localStorage.getItem('jomath_demo_qna') || '[]'); } catch (e) { return []; } })() };
-  }
-  renderVals() {
-    const s = this.state;
-    const BASE = [
-      { title: 'y = log₂(x − 1) + 3 의 점근선이 헷갈려요', cls: '고2 A반', date: '11.26', who: '박**', body: '그래프를 그리면 점근선이 x = 0 인지 x = 1 인지 모르겠어요.', answer: 'x축 방향으로 1만큼 평행이동했으니 점근선도 x = 0 에서 x = 1 로 옮겨져요.\ny축 방향으로 +3 이동한 건 세로선인 점근선에는 영향이 없어요.' },
-      { title: '4ˣ − 3·2ˣ + 2 = 0 치환할 때 범위를 꼭 써야 하나요?', cls: '고2 A반', date: '11.25', who: '김**', body: '2ˣ = t 로 놓고 풀었는데 해설에 t > 0 조건이 있어서요.', answer: '' },
-      { title: '나머지정리에서 왜 f(1)을 넣나요?', cls: '고1 A반', date: '11.24', who: '이**', body: 'x − 1 로 나눈 나머지를 구할 때 f(1)을 계산하는 이유가 궁금해요.', answer: 'f(x) = (x − 1)Q(x) + R 에 x = 1 을 넣으면 (x − 1)Q(x) 가 0 이 되어서 f(1) = R 만 남기 때문이에요.' },
-      { title: '1 + 3 + 5 + … + (2n − 1) = n² 유도 과정', cls: '고3 수능반', date: '11.22', who: '최**', body: '공식은 외웠는데 왜 n² 이 되는지 모르겠어요.', answer: 'Σ(2k − 1) = 2·Σk − Σ1 = 2 · n(n + 1)/2 − n = n² 이에요.\n홀수를 n개 더하면 항상 n² 이 됩니다.' },
-      { title: '인수분해할 때 공통인수부터 묶는 이유', cls: '고1 B반', date: '11.20', who: '정**', body: '바로 공식에 넣으면 안 되나요?', answer: '공통인수를 먼저 묶으면 남은 식의 차수가 낮아져 공식을 쓰기 쉬워지고, 빠뜨리는 인수도 없어요.' },
-      { title: '로그의 밑 변환 공식은 언제 쓰나요?', cls: '고2 B반', date: '11.19', who: '윤**', body: '밑이 다른 로그끼리 계산할 때만 쓰는 건가요?', answer: '' }
-    ];
-    const all = s.mine.concat(BASE);
-    const q = (s.q || '').trim();
-    const list = all.filter((x) => (s.tab === 'all' || (s.tab === 'done' ? !!x.answer : !x.answer)) && (!q || (x.title + x.body).indexOf(q) >= 0));
-    const tabStyle = (on) => 'min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; ' + (on ? 'background: #FFFFFF; color: #0A0A0B; font-weight: 700; box-shadow: 0 1px 3px rgba(10,10,11,0.12)' : 'background: transparent; color: #6B6B73');
-    const waitingN = all.filter((x) => !x.answer).length;
-    const tabs = [['all', '전체 ' + all.length], ['wait', '답변 대기 ' + waitingN], ['done', '답변 완료 ' + (all.length - waitingN)]].map(([k, label]) => ({ label, on: s.tab === k ? 'true' : 'false', style: tabStyle(s.tab === k), pick: () => this.setState({ tab: k, open: -1 }) }));
-    const items = list.map((x, i) => ({ ...x, answered: !!x.answer, waiting: !x.answer, status: x.answer ? '답변 완료' : '답변 대기',
-      isOpen: s.open === i, open: s.open === i ? 'true' : 'false', toggle: () => this.setState({ open: this.state.open === i ? -1 : i }),
-      badge: 'justify-self: start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; ' + (x.answer ? 'background: #EEF1FF; color: #2240E0' : 'background: #FFF1E8; color: #B4441C'),
-      chev: 'display: flex; justify-content: center; transition: transform .3s cubic-bezier(.2,.7,.2,1); transform: rotate(' + (s.open === i ? 180 : 0) + 'deg)' }));
-    const field = (err) => 'width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 12px; background: #FFFFFF; font: inherit; font-size: 15px; border: 1px solid ' + (err ? '#C2410C' : '#E2E2E6');
-    const opt = (on) => 'min-height: 38px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; ' + (on ? 'background: #0A0A0B; color: #FFFFFF; font-weight: 700; border: 1px solid #0A0A0B' : 'background: #FFFFFF; color: #3F3F46; border: 1px solid #E2E2E6');
-    const submit = () => {
-      if (this.state.sending) return;
-      const t = (this.state.title || '').trim(), b = (this.state.body || '').trim();
-      if (!t || !b) { this.setState({ err: !t ? '질문 제목을 적어 주세요.' : '질문 내용을 적어 주세요.' }); return; }
-      this.setState({ sending: true, err: '' });
-      setTimeout(() => {
-        const d = new Date(); const date = String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
-        this.setState({ sending: false, composing: false, title: '', body: '', tab: 'all', q: '', open: 0, mine: [{ title: t, cls: this.state.cls, date, who: '나', body: b, answer: '' }].concat(this.state.mine) }); try { localStorage.setItem('jomath_demo_qna', JSON.stringify(this.state.mine)); } catch (e) {}
-      }, 800);
-    };
-    return {
-      tabs, items, empty: items.length === 0, q: s.q, onQ: (e) => this.setState({ q: e.target.value, open: -1 }),
-      composing: s.composing,
-      toggleAsk: () => { if (!this.state.composing && !window.JoAuth.user()) { window.JoAuth.open('질문은 수강생만 남길 수 있어요.'); return; } this.setState({ composing: !this.state.composing, err: '' }); },
-      askBtnLabel: s.composing ? '취소' : '질문하기',
-      askBtnStyle: 'min-height: 48px; padding: 0 22px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (s.composing ? 'background: #FFFFFF; color: #0A0A0B; border: 1px solid #E2E2E6' : 'background: #0A0A0B; color: #FFFFFF; border: 1px solid #0A0A0B'),
-      classOpts: ['고1 A반', '고1 B반', '고2 A반', '고2 B반', '고3 수능반'].map((c) => ({ label: c, on: s.cls === c ? 'true' : 'false', style: opt(s.cls === c), pick: () => this.setState({ cls: c }) })),
-      title: s.title, body: s.body, bodyCount: (s.body || '').length,
-      onTitle: (e) => this.setState({ title: e.target.value, err: '' }),
-      onBody: (e) => this.setState({ body: e.target.value, err: '' }),
-      titleStyle: field(s.err && !(s.title || '').trim()), bodyStyle: field(s.err && (s.title || '').trim() && !(s.body || '').trim()) + '; resize: vertical; line-height: 1.6',
-      hasErr: !!s.err, err: s.err, submit, sending: s.sending, submitLabel: s.sending ? '등록하는 중…' : '질문 등록'
-    };
-  }
-}
-window.Component = Component;
-</script>
 </body>
 </html>
