@@ -45,7 +45,7 @@ class Component extends DCLogic {
         const now = i === 0;
         return { ...r, now,
           labelColor: now ? 'var(--acc)' : 'var(--ink)',
-          barStyle: 'position: relative; height: 8px; border-radius: var(--r); transform-origin: left; animation: grow .2s linear ' + (0.15 + i * 0.2).toFixed(2) + 's backwards, ' + (i < 3 ? 'flowsplit' : 'flowend') + ' .55s cubic-bezier(.2,.7,.2,1) 1.2s backwards; background: ' + (now ? 'var(--acc)' : ['var(--acc-light-2)', 'var(--acc-soft-2)', 'var(--acc-soft-4)'][i - 1]),
+          barStyle: 'position: relative; height: 8px; border-radius: var(--r); transform-origin: left; animation: grow .45s cubic-bezier(.2,.7,.2,1) ' + (0.75 + i * 0.12).toFixed(2) + 's backwards; background: ' + (now ? 'var(--acc)' : ['var(--acc-light-2)', 'var(--acc-soft-2)', 'var(--acc-soft-4)'][i - 1]),
           cardStyle: 'display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: var(--r-lg); box-sizing: border-box; ' + (now ? 'background: var(--block); color: var(--on-block)' : 'background: var(--block-soft); color: var(--ink)'),
           chipStyle: 'font-size: 13px; padding: 5px 10px; border-radius: var(--r); ' + (now ? 'background: var(--white-a22); color: var(--on-block)' : 'background: var(--bg); color: var(--ink-6)'),
           bodyColor: now ? 'var(--white-a85)' : 'var(--ink-6)' };
