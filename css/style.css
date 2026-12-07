@@ -1,8 +1,9 @@
 /*
   조경래 수학 — 스타일
   색: 아래 :root 변수만 바꾸면 사이트 전체에 적용됩니다.
-    ink(글자 검정) · bg(흰 배경) · acc(포인트 코발트 #3D56AD, 버튼·링크) · sand(히어로의 모래색 줄무늬 바탕)
-    로고 마크: 코발트 사각형 안에 수학 기호를 단순화한 흰 도형(≡ 막대, 지붕, 고리, 반원) · warn(주의 주황, 마감·오류 표시)
+    ink(글자 검정) · bg(흰 배경) · acc(포인트 코발트 #3D56AD, 버튼·링크)
+    로고 마크: 코발트 사각형 안에 수학 기호를 단순화한 흰 도형(≡ 막대, 지붕, 고리, 반원)
+    블록 규칙: 모든 상자·버튼·칩은 작은 모서리(--r-sm/--r/--r-md/--r-lg)의 평평한 블록. 그림자 없음(팝업 제외). · warn(주의 주황, 마감·오류 표시)
     -a숫자 변수는 같은 색의 투명도 버전입니다 (예: ink-a09 = 글자색 9%, 카드 테두리).
   글꼴: Inter + Noto Sans KR (구글 폰트, html 파일 <head>에서 불러옴)
   규칙: 파랑(acc)은 버튼·링크·선택 표시에만 씁니다. 회색 단계(mute, faint)는 보조 글자용입니다.
@@ -21,13 +22,13 @@
   --faint: #A1A1AA;
   --slate: #A9B2BC;
   --bg: #FFFFFF;
-  --panel: #F2EFE9;
-  --panel-2: #F5F3EE;
-  --panel-3: #EFECE5;
-  --line: #E9E5DD;
-  --line-2: #DFDAD0;
-  --line-3: #D9D3C8;
-  --line-4: #CFC8BB;
+  --panel: #F4F4F6;
+  --panel-2: #F6F6F8;
+  --panel-3: #F1F1F4;
+  --line: #ECECEF;
+  --line-2: #E2E2E6;
+  --line-3: #DDDDE3;
+  --line-4: #D4D4D8;
   --acc: #3D56AD;
   --acc-dark: #324893;
   --acc-deep: #283B78;
@@ -61,10 +62,12 @@
   --white-a92: rgba(255,255,255,0.92);
   --white-a94: rgba(255,255,255,0.94);
   --acc-a32: rgba(61,86,173,0.32);
-  /* 모래색 줄무늬 바탕 (히어로) */
-  --sand: #DCD4C5;
-  --sand-line: rgba(84,66,36,0.13);
-  --mark-ink: #F2F0EA;
+  --mark-ink: #FFFFFF;
+  /* 블록 모서리: 작게, 평평하게 (로고 마크와 같은 블록 언어) */
+  --r-sm: 4px;
+  --r: 6px;
+  --r-md: 8px;
+  --r-lg: 12px
 }
 
 /* ===== 기본: 글자, 링크, 입력칸, 등장 애니메이션 ===== */
@@ -93,8 +96,8 @@ button[aria-expanded][style*="padding: 16px 0"],button[aria-expanded][style*="pa
 [style*="padding: 0 0 24px 98px"]{padding:0 20px 24px 118px!important}
 [style*="padding: 0 0 28px 88px"]{padding:0 20px 28px 108px!important}
 [style*="flex: 1 1"],[style*="flex: 2 1"]{min-width:0}
-li[style*="border-radius: 20px"]{outline:none!important;box-shadow:inset 0 0 0 1.5px var(--white-a85)}
-li[style*="border-radius: 20px"][style*="background: var(--ink)"]{box-shadow:inset 0 0 0 1.5px var(--white-a12)}
+li[style*="border-radius: var(--r-lg)"]{outline:none!important;box-shadow:inset 0 0 0 1.5px var(--white-a85)}
+li[style*="border-radius: var(--r-lg)"][style*="background: var(--ink)"]{box-shadow:inset 0 0 0 1.5px var(--white-a12)}
 :focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px!important}
 
 /* ----- 상단 메뉴 ----- */
@@ -105,19 +108,19 @@ position:sticky;top:0;z-index:40;background:var(--white-a94);backdrop-filter:sat
 .jn-logo:hover{color:var(--ink)}
 .jo-mark{width:28px;height:28px;border-radius:4px;background:var(--acc);display:grid;place-items:center;flex:none}
 .jo-mark svg{width:72%;height:72%;display:block}
-.jo-mark-lg{width:72px;height:72px;border-radius:6px}
+.jo-mark-lg{width:72px;height:72px;border-radius:var(--r-md)}
 .jn-links{display:flex;align-items:center;gap:2px;font-size:14px}
-.jn-links a{padding:8px 11px;border-radius:999px;color:var(--mute)}
+.jn-links a{padding:8px 11px;border-radius:var(--r);color:var(--mute)}
 .jn-links a[aria-current]{color:var(--ink);font-weight:700;background:var(--panel)}
 .jn-right{display:flex;align-items:center;gap:6px}
-.jn-cta{background:var(--acc);color:var(--bg)!important;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px}
+.jn-cta{background:var(--acc);color:var(--bg)!important;font-weight:700;font-size:14px;padding:9px 16px;border-radius:var(--r)}
 .jn-m{display:none;position:relative}
 .cm-season{display:none}
 @keyframes growy{from{transform:scaleY(0)}}
-.jn-m summary{list-style:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--panel)}
+.jn-m summary{list-style:none;width:40px;height:40px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--panel)}
 .jn-m summary::-webkit-details-marker{display:none}
-.jn-panel{position:absolute;right:0;top:48px;width:min(280px,calc(100vw - 32px));background:var(--bg);border-radius:18px;box-shadow:0 18px 48px var(--ink-a18);padding:8px;display:flex;flex-direction:column;animation:rise .25s cubic-bezier(.2,.7,.2,1) both}
-.jn-panel a{padding:13px 14px;border-radius:12px;font-size:16px;color:var(--ink)}
+.jn-panel{position:absolute;right:0;top:48px;width:min(280px,calc(100vw - 32px));background:var(--bg);border-radius:var(--r-md);box-shadow:0 18px 48px var(--ink-a18);padding:8px;display:flex;flex-direction:column;animation:rise .25s cubic-bezier(.2,.7,.2,1) both}
+.jn-panel a{padding:13px 14px;border-radius:var(--r-md);font-size:16px;color:var(--ink)}
 .jn-panel a[aria-current]{background:var(--panel);font-weight:700}
 .jn-panel .jn-cta{margin-top:6px;text-align:center;font-size:16px;padding:14px}
 
@@ -142,7 +145,7 @@ position:sticky;top:0;z-index:40;background:var(--white-a94);backdrop-filter:sat
  h2{font-size:clamp(22px,6vw,28px)!important}
  p{font-size:15px!important}
  [style*="minmax(250px, 1fr)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
- a[style*="min-height: 180px"]{min-height:0!important;padding:16px!important;gap:6px!important;border-radius:16px!important}
+ a[style*="min-height: 180px"]{min-height:0!important;padding:16px!important;gap:6px!important;border-radius:var(--r-md)!important}
  a[style*="min-height: 180px"]>span:nth-child(2){font-size:16px!important}
  a[style*="min-height: 180px"]>span:nth-child(3),a[style*="min-height: 180px"]>span:nth-child(4){display:none!important}
  a[style*="min-height: 180px"]>span:nth-child(1){font-size:12px!important}
@@ -161,7 +164,7 @@ position:sticky;top:0;z-index:40;background:var(--white-a94);backdrop-filter:sat
  .cm-bars>div>div:first-child{display:none!important}
  .cm-bars>div>div:last-child{flex:1;width:6px;height:auto!important;transform-origin:top!important;animation-name:growy!important}
  .cm-cards{grid-column:2;grid-row:1 / 5;display:grid!important;grid-template-rows:subgrid;grid-template-columns:1fr!important}
- .cm-cards>li{position:relative;padding:14px 16px!important;gap:8px!important;border-radius:14px!important}
+ .cm-cards>li{position:relative;padding:14px 16px!important;gap:8px!important;border-radius:var(--r-md)!important}
  .cm-cards>li>p{display:none}
  .cm-cards>li>h3{font-size:17px!important;padding-right:84px}
  .cm-cards>li>h3 br{display:none}
@@ -174,5 +177,14 @@ position:sticky;top:0;z-index:40;background:var(--white-a94);backdrop-filter:sat
 /* ===== 홈(index.html) 전용: 히어로 배경 격자 ===== */
 html:has(> body.p-index),body.p-index{overflow-x:clip}
 .jo-hero{position:relative;isolation:isolate}
-.jo-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:repeating-linear-gradient(90deg,transparent 0 10px,var(--sand-line) 10px 11px),var(--sand);animation:glyphIn 1s ease backwards}
+.jo-hero::before{content:none}
 @keyframes glyphIn{from{opacity:0}}
+
+/* 수강생 바로가기 (홈 히어로, 사진 아래): 코발트 블록 + 흰 블록 버튼 */
+.jo-quick{background:var(--acc);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:12px}
+.jo-quick strong{color:var(--bg);font-size:15px;font-weight:700;padding:0 4px}
+.jo-quick div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jo-quick a{display:flex;align-items:center;gap:10px;background:var(--bg);color:var(--ink);border-radius:var(--r);padding:14px;font-size:15px;font-weight:600;outline:none!important;transition:background-color .15s}
+.jo-quick a span:last-child{margin-left:auto;color:var(--mute)}
+.jo-quick a:hover{background:var(--acc-soft);color:var(--ink)}
+.jo-quick a:focus-visible{outline:2px solid var(--bg)!important;outline-offset:2px!important}

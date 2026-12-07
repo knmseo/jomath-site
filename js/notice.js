@@ -14,7 +14,7 @@ class Component extends DCLogic {
     const o = this.state.open;
     const items = N.map(([tag, title, date, body], i) => ({ tag, title, date, body, isOpen: o === i, open: o === i ? 'true' : 'false', chev: 'display: flex; justify-content: center; transition: transform .3s cubic-bezier(.2,.7,.2,1); transform: rotate(' + (o === i ? 180 : 0) + 'deg)',
       toggle: () => this.setState({ open: this.state.open === i ? -1 : i }),
-      tagStyle: 'justify-self: start; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: ' + TAG[tag][0] + '; color: ' + TAG[tag][1] }));
+      tagStyle: 'justify-self: start; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: var(--r); background: ' + TAG[tag][0] + '; color: ' + TAG[tag][1] }));
     return { items };
   }
 }

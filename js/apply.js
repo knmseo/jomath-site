@@ -9,9 +9,9 @@ class Component extends DCLogic {
     const s = this.state;
     const LABEL = { g1: '고1', g2: '고2', g3: '고3' };
     const keys = ['g1', 'g2', 'g3'];
-    const pill = (on) => 'flex: 1; min-height: 48px; border-radius: 10px; font: inherit; font-size: 16px; cursor: pointer; ' + (on ? 'background: var(--bg); color: var(--ink); font-weight: 600; border: 1px solid var(--bg)' : 'background: transparent; color: var(--line-4); border: 1px solid var(--ink-5)');
+    const pill = (on) => 'flex: 1; min-height: 48px; border-radius: var(--r); font: inherit; font-size: 16px; cursor: pointer; ' + (on ? 'background: var(--bg); color: var(--ink); font-weight: 600; border: 1px solid var(--bg)' : 'background: transparent; color: var(--line-4); border: 1px solid var(--ink-5)');
     const formGrades = keys.map((k) => ({ label: LABEL[k], on: s.fgrade === k ? 'true' : 'false', style: pill(s.fgrade === k), pick: () => this.setState({ fgrade: k }) }));
-    const field = (err) => 'min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 16px; border: 1px solid ' + (err ? 'var(--warn-light)' : 'var(--ink-5)');
+    const field = (err) => 'min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: var(--r); background: var(--ink); color: var(--bg); font-size: 16px; border: 1px solid ' + (err ? 'var(--warn-light)' : 'var(--ink-5)');
 
     const submit = () => {
       if (this.state.form !== 'idle') return;

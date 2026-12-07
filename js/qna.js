@@ -18,15 +18,15 @@ class Component extends DCLogic {
     const all = s.mine.concat(BASE);
     const q = (s.q || '').trim();
     const list = all.filter((x) => (s.tab === 'all' || (s.tab === 'done' ? !!x.answer : !x.answer)) && (!q || (x.title + x.body).indexOf(q) >= 0));
-    const tabStyle = (on) => 'min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; ' + (on ? 'background: var(--bg); color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px var(--ink-a12)' : 'background: transparent; color: var(--mute)');
+    const tabStyle = (on) => 'min-height: 40px; padding: 0 18px; border: 0; border-radius: var(--r); font: inherit; font-size: 14px; cursor: pointer; ' + (on ? 'background: var(--bg); color: var(--ink); font-weight: 700' : 'background: transparent; color: var(--mute)');
     const waitingN = all.filter((x) => !x.answer).length;
     const tabs = [['all', '전체 ' + all.length], ['wait', '답변 대기 ' + waitingN], ['done', '답변 완료 ' + (all.length - waitingN)]].map(([k, label]) => ({ label, on: s.tab === k ? 'true' : 'false', style: tabStyle(s.tab === k), pick: () => this.setState({ tab: k, open: -1 }) }));
     const items = list.map((x, i) => ({ ...x, answered: !!x.answer, waiting: !x.answer, status: x.answer ? '답변 완료' : '답변 대기',
       isOpen: s.open === i, open: s.open === i ? 'true' : 'false', toggle: () => this.setState({ open: this.state.open === i ? -1 : i }),
-      badge: 'justify-self: start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; ' + (x.answer ? 'background: var(--acc-soft); color: var(--acc-dark)' : 'background: var(--warn-soft-2); color: var(--warn-dark)'),
+      badge: 'justify-self: start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: var(--r); ' + (x.answer ? 'background: var(--acc-soft); color: var(--acc-dark)' : 'background: var(--warn-soft-2); color: var(--warn-dark)'),
       chev: 'display: flex; justify-content: center; transition: transform .3s cubic-bezier(.2,.7,.2,1); transform: rotate(' + (s.open === i ? 180 : 0) + 'deg)' }));
-    const field = (err) => 'width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 12px; background: var(--bg); font: inherit; font-size: 15px; border: 1px solid ' + (err ? 'var(--warn)' : 'var(--line-2)');
-    const opt = (on) => 'min-height: 38px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; ' + (on ? 'background: var(--ink); color: var(--bg); font-weight: 700; border: 1px solid var(--ink)' : 'background: var(--bg); color: var(--ink-6); border: 1px solid var(--line-2)');
+    const field = (err) => 'width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); font: inherit; font-size: 15px; border: 1px solid ' + (err ? 'var(--warn)' : 'var(--line-2)');
+    const opt = (on) => 'min-height: 38px; padding: 0 14px; border-radius: var(--r); font: inherit; font-size: 13px; cursor: pointer; ' + (on ? 'background: var(--ink); color: var(--bg); font-weight: 700; border: 1px solid var(--ink)' : 'background: var(--bg); color: var(--ink-6); border: 1px solid var(--line-2)');
     const submit = () => {
       if (this.state.sending) return;
       const t = (this.state.title || '').trim(), b = (this.state.body || '').trim();
@@ -42,7 +42,7 @@ class Component extends DCLogic {
       composing: s.composing,
       toggleAsk: () => { if (!this.state.composing && !window.JoAuth.user()) { window.JoAuth.open('질문은 수강생만 남길 수 있어요.'); return; } this.setState({ composing: !this.state.composing, err: '' }); },
       askBtnLabel: s.composing ? '취소' : '질문하기',
-      askBtnStyle: 'min-height: 48px; padding: 0 22px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (s.composing ? 'background: var(--bg); color: var(--ink); border: 1px solid var(--line-2)' : 'background: var(--ink); color: var(--bg); border: 1px solid var(--ink)'),
+      askBtnStyle: 'min-height: 48px; padding: 0 22px; border-radius: var(--r); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (s.composing ? 'background: var(--bg); color: var(--ink); border: 1px solid var(--line-2)' : 'background: var(--ink); color: var(--bg); border: 1px solid var(--ink)'),
       classOpts: ['고1 A반', '고1 B반', '고2 A반', '고2 B반', '고3 수능반'].map((c) => ({ label: c, on: s.cls === c ? 'true' : 'false', style: opt(s.cls === c), pick: () => this.setState({ cls: c }) })),
       title: s.title, body: s.body, bodyCount: (s.body || '').length,
       onTitle: (e) => this.setState({ title: e.target.value, err: '' }),

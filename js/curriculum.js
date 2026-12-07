@@ -26,7 +26,7 @@ class Component extends DCLogic {
     };
     const LABEL = { g1: '고1', g2: '고2', g3: '고3' };
     const keys = ['g1', 'g2', 'g3'];
-    const tab = (on) => 'min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer; ' + (on ? 'background: var(--bg); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px var(--ink-a12)' : 'background: transparent; color: var(--mute)');
+    const tab = (on) => 'min-height: 44px; padding: 0 22px; border: 0; border-radius: var(--r); font: inherit; font-size: 15px; cursor: pointer; ' + (on ? 'background: var(--bg); color: var(--ink); font-weight: 600' : 'background: transparent; color: var(--mute)');
     const grades = keys.map((k) => ({
       label: LABEL[k], on: s.grade === k ? 'true' : 'false', style: tab(s.grade === k),
       pick: () => {
@@ -45,9 +45,9 @@ class Component extends DCLogic {
         const now = i === 0;
         return { ...r, now,
           labelColor: now ? 'var(--acc)' : 'var(--ink)',
-          barStyle: 'height: 8px; border-radius: 999px; transform-origin: left; animation: grow .7s cubic-bezier(.2,.7,.2,1) ' + (0.1 + i * 0.12) + 's both; background: ' + (now ? 'var(--acc)' : ['var(--acc-light-2)', 'var(--acc-soft-2)', 'var(--acc-soft-4)'][i - 1]),
-          cardStyle: 'display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 20px; box-sizing: border-box; ' + (now ? 'background: var(--ink); color: var(--bg)' : 'background: var(--bg); color: var(--ink)'),
-          chipStyle: 'font-size: 13px; padding: 5px 10px; border-radius: 999px; ' + (now ? 'background: var(--ink-4); color: var(--line-4)' : 'background: var(--panel); color: var(--ink-6)'),
+          barStyle: 'height: 8px; border-radius: var(--r); transform-origin: left; animation: grow .7s cubic-bezier(.2,.7,.2,1) ' + (0.1 + i * 0.12) + 's both; background: ' + (now ? 'var(--acc)' : ['var(--acc-light-2)', 'var(--acc-soft-2)', 'var(--acc-soft-4)'][i - 1]),
+          cardStyle: 'display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: var(--r-lg); box-sizing: border-box; ' + (now ? 'background: var(--ink); color: var(--bg)' : 'background: var(--bg); color: var(--ink)'),
+          chipStyle: 'font-size: 13px; padding: 5px 10px; border-radius: var(--r); ' + (now ? 'background: var(--ink-4); color: var(--line-4)' : 'background: var(--panel); color: var(--ink-6)'),
           bodyColor: now ? 'var(--faint)' : 'var(--mute)' };
       };
     const idx = keys.indexOf(s.grade);
