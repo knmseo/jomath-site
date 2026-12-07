@@ -215,9 +215,10 @@ html:has(> body.p-index),body.p-index{overflow-x:clip}
 /* 히어로 '조망하다' → 마우스를 올리면 파란 '조경래'. 두 글자를 한 칸에 겹쳐 두어 크기와 줄 간격이 바뀌지 않습니다. */
 .jo-swap{display:inline-grid;vertical-align:top}
 .jo-swap>span{grid-area:1/1;transition:opacity .6s cubic-bezier(.4,0,.2,1),filter .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);will-change:opacity,filter,transform}
-.jo-swap>span:last-child{color:var(--acc-text);opacity:0;filter:blur(8px);transform:translateY(.08em)}
+.jo-swap>span:last-child{opacity:0;filter:blur(8px);transform:translateY(.08em)}
 .jo-swap:hover>span:first-child{opacity:0;filter:blur(8px);transform:translateY(-.08em)}
 .jo-swap:hover>span:last-child{opacity:1;filter:blur(0);transform:none}
+.jo-swap-name{color:var(--acc-text)}
 
 /* 히어로 사진 위 이름 블록: 블록 전체가 선생님 소개로 가는 링크 */
 .jo-name{display:block;padding:10px 16px;border-radius:inherit;color:var(--bg)!important;font-size:16px;font-weight:800;outline:none!important;transition:background-color .15s}
@@ -310,12 +311,18 @@ body:has(.jo-quick){padding-bottom:64px}
  --inv:#111111;--inv-2:#1C1C1C;--inv-line:#333333;
  --red:#EB4F4B;--flow:#EB4F4B;--grid-ink:#EB4F4B
 }
-:root[data-theme="signal"] .jo-swap>span:last-child{color:#EB4F4B}
+:root[data-theme="signal"] .jo-swap-name{color:#EB4F4B}
+/* 레드 시그널: 행동(신청) 버튼과 수강생 바로가기는 통째로 빨강 */
+:root[data-theme="signal"] .jo-hero a[href="apply.html"],:root[data-theme="signal"] .jn-cta,:root[data-theme="signal"] main a[href="apply.html"][style*="padding"],:root[data-theme="signal"] #apply button[style*="background: var(--acc)"]{background:#EB4F4B!important;color:#FFFFFF!important}
+:root[data-theme="signal"] .jo-hero a[href="apply.html"]:hover,:root[data-theme="signal"] .jn-cta:hover,:root[data-theme="signal"] main a[href="apply.html"][style*="padding"]:hover{background:#D93A36!important}
+:root[data-theme="signal"] .jo-quick{background:#EB4F4B}
+:root[data-theme="signal"] .jo-quick strong{color:#FFFFFF}
+:root[data-theme="signal"] .jo-quick svg [fill="var(--acc)"]{fill:#EB4F4B}
 :root[data-theme="signal"] .jo-notice-tag{background:#EB4F4B;color:#FFFFFF}
 :root[data-theme="signal"] .cm-bars::before{height:2px}
 /* 버튼 속 빨간 원 화살표 (참고 이미지의 'Start a project' 버튼) */
 :root[data-theme="signal"] .jo-hero a[href="apply.html"],:root[data-theme="signal"] .jn-cta{display:inline-flex;align-items:center;gap:12px;border-radius:999px!important}
-:root[data-theme="signal"] .jo-hero a[href="apply.html"]::after,:root[data-theme="signal"] .jn-cta::after{content:"↗";display:grid;place-items:center;width:30px;height:30px;margin-right:-14px;border-radius:50%;background:#EB4F4B;color:#FFFFFF;font-size:15px;font-weight:700}
+:root[data-theme="signal"] .jo-hero a[href="apply.html"]::after,:root[data-theme="signal"] .jn-cta::after{content:"↗";display:grid;place-items:center;width:30px;height:30px;margin-right:-14px;border-radius:50%;background:#FFFFFF;color:#EB4F4B;font-size:15px;font-weight:700}
 :root[data-theme="signal"] .jn-cta::after{width:22px;height:22px;margin-right:-8px;font-size:12px}
 /* 민트: 흰 바탕 + 민트 블록(블록 위 글자는 검정). 글자로 쓰는 포인트는 진한 청록 */
 :root[data-theme="mint"]{
