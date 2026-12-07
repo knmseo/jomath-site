@@ -183,7 +183,7 @@ position:sticky;top:0;z-index:40;background:var(--white-a94);backdrop-filter:sat
 /* ===== 홈(index.html) 전용: 히어로 배경 격자 ===== */
 html:has(> body.p-index),body.p-index{overflow-x:clip}
 .jo-hero{position:relative;isolation:isolate}
-.jo-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:url("../images/hero-grid.png") 0 0/720px 720px repeat;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent);animation:glyphIn 1s ease backwards}
+.jo-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:url("../images/hero-grid.png?v=2") 0 0/720px 720px repeat;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent);animation:glyphIn 1s ease backwards}
 @keyframes glyphIn{from{opacity:0}}
 
 /* 수강생 바로가기 (홈 히어로, 사진 아래): 코발트 블록 + 흰 블록 버튼 */
