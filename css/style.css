@@ -211,7 +211,7 @@ html:has(> body.p-index),body.p-index{overflow-x:clip}
 @media (min-width: 960px){ .jo-hero>div:last-child{order:-1} }
 
 /* 수강생 바로가기: 스크롤을 따라다닙니다.
-   1440px 이상: 화면 오른쪽 여백에 세로로 고정. 처음에는 사진·문구와 윗선이 맞습니다(메뉴 59px + 히어로 위 여백 64px).
+   1280px 이상: 화면 오른쪽에 떠 있는 세로 상자. 처음에는 사진·문구와 윗선이 맞습니다(메뉴 59px + 히어로 위 여백 64px).
    그보다 좁은 화면: 화면 아래 고정 막대. */
 .jo-quick{position:fixed;z-index:35;bottom:0;left:0;right:0;border-radius:0;flex-direction:row;align-items:center;padding:10px max(12px,calc((100vw - 1200px) / 2 + 32px)) calc(10px + env(safe-area-inset-bottom))}
 .jo-quick strong{flex:none;font-size:13px}
@@ -219,10 +219,10 @@ html:has(> body.p-index),body.p-index{overflow-x:clip}
 .jo-quick a{padding:10px 12px}
 .jo-quick a span:last-child{display:none}
 body:has(.jo-quick){padding-bottom:64px}
-@media (min-width: 1440px){
- .jo-quick{left:auto;right:16px;bottom:auto;top:123px;width:72px;padding:10px;border-radius:var(--r-lg);flex-direction:column;align-items:stretch;gap:8px}
- .jo-quick strong{font-size:12px;line-height:1.35;padding:0;text-align:center}
+@media (min-width: 1280px){
+ .jo-quick{left:auto;right:20px;bottom:auto;top:123px;width:124px;padding:12px;border-radius:var(--r-lg);flex-direction:column;align-items:stretch;gap:10px;box-shadow:0 10px 30px var(--ink-a12)}
+ .jo-quick strong{font-size:13px;line-height:1.35;padding:0 2px}
  .jo-quick div{grid-template-columns:1fr;max-width:none}
- .jo-quick a{flex-direction:column;align-items:center;gap:6px;padding:10px 4px;font-size:12px;text-align:center}
+ .jo-quick a{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;font-size:14px}
  body:has(.jo-quick){padding-bottom:0}
 }
