@@ -197,7 +197,7 @@ html:has(> body.p-index),body.p-index{overflow-x:clip}
 
 /* 히어로 '조망하다' → 마우스를 올리면 파란 '조경래'. 두 글자를 한 칸에 겹쳐 두어 크기와 줄 간격이 바뀌지 않습니다. */
 .jo-swap{display:inline-grid;vertical-align:top}
-.jo-swap>span{grid-area:1/1;transition:opacity .2s ease}
-.jo-swap>span:last-child{color:var(--acc);opacity:0}
-.jo-swap:hover>span:first-child{opacity:0}
-.jo-swap:hover>span:last-child{opacity:1}
+.jo-swap>span{grid-area:1/1;transition:opacity .6s cubic-bezier(.4,0,.2,1),filter .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);will-change:opacity,filter,transform}
+.jo-swap>span:last-child{color:var(--acc);opacity:0;filter:blur(8px);transform:translateY(.08em)}
+.jo-swap:hover>span:first-child{opacity:0;filter:blur(8px);transform:translateY(-.08em)}
+.jo-swap:hover>span:last-child{opacity:1;filter:blur(0);transform:none}
