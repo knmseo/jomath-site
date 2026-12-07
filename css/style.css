@@ -201,3 +201,8 @@ html:has(> body.p-index),body.p-index{overflow-x:clip}
 .jo-swap>span:last-child{color:var(--acc);opacity:0;filter:blur(8px);transform:translateY(.08em)}
 .jo-swap:hover>span:first-child{opacity:0;filter:blur(8px);transform:translateY(-.08em)}
 .jo-swap:hover>span:last-child{opacity:1;filter:blur(0);transform:none}
+
+/* 히어로 사진 위 이름 블록: 블록 전체가 선생님 소개로 가는 링크 */
+.jo-name{display:block;padding:18px 20px;border-radius:inherit;color:var(--bg)!important;font-size:18px;font-weight:800;outline:none!important;transition:background-color .15s}
+.jo-name:hover{background:var(--ink-4)}
+.jo-name:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px!important}
