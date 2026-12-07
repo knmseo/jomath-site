@@ -298,6 +298,25 @@ body:has(.jo-quick){padding-bottom:64px}
 /* ===== 테마 =====
    각 테마는 아래 블록의 색 값만 바꾸면 됩니다. acc = 포인트 색(버튼·선택·색 블록), on-acc = 포인트 색 위 글자,
    acc-soft… = 옅은 포인트 색 단계, block-soft = 옅은 색 블록, inv = 진한 바탕, flow = 흐름 선, grid-ink = 히어로 기호 색 */
+/* 레드 시그널 (참고: 밝은 회색 바탕 + 검정 + 신호 빨강).
+   검정 = 버튼·색 블록·선택, 빨강 = 아껴 쓰는 신호(글자 포인트, 흐름 선, 기호, 버튼 속 빨간 원) */
+:root[data-theme="signal"]{
+ --bg:#F2F2F0;--panel:#E9E9E6;--panel-2:#ECECE9;--panel-3:#E6E6E3;
+ --line:#E0E0DC;--line-2:#D6D6D2;--line-3:#CCCCC7;--line-4:#BEBEB8;
+ --ink:#111111;--mute:#5F5F5C;--mute-2:#7C7C78;--faint:#9A9A96;--slate:#D4D4D0;
+ --acc:#141414;--acc-text:#D93A36;--acc-dark:#2A2A2A;--acc-deep:#B8302D;--acc-night:#000000;
+ --acc-light:#A9A9A4;--acc-light-2:#CFCFCA;--acc-soft-2:#DCDCD8;--acc-soft-3:#E3E3E0;--acc-soft-4:#E8E8E5;--acc-soft:#EDEDEA;
+ --block-soft:#E6E6E3;--block-soft-2:#ECECE9;
+ --inv:#111111;--inv-2:#1C1C1C;--inv-line:#333333;
+ --red:#EB4F4B;--flow:#EB4F4B;--grid-ink:#EB4F4B
+}
+:root[data-theme="signal"] .jo-swap>span:last-child{color:#EB4F4B}
+:root[data-theme="signal"] .jo-notice-tag{background:#EB4F4B;color:#FFFFFF}
+:root[data-theme="signal"] .cm-bars::before{height:2px}
+/* 버튼 속 빨간 원 화살표 (참고 이미지의 'Start a project' 버튼) */
+:root[data-theme="signal"] .jo-hero a[href="apply.html"],:root[data-theme="signal"] .jn-cta{display:inline-flex;align-items:center;gap:12px;border-radius:999px!important}
+:root[data-theme="signal"] .jo-hero a[href="apply.html"]::after,:root[data-theme="signal"] .jn-cta::after{content:"↗";display:grid;place-items:center;width:30px;height:30px;margin-right:-14px;border-radius:50%;background:#EB4F4B;color:#FFFFFF;font-size:15px;font-weight:700}
+:root[data-theme="signal"] .jn-cta::after{width:22px;height:22px;margin-right:-8px;font-size:12px}
 /* 민트: 흰 바탕 + 민트 블록(블록 위 글자는 검정). 글자로 쓰는 포인트는 진한 청록 */
 :root[data-theme="mint"]{
  --acc:#2DD4BF;--acc-text:#0F766E;--acc-dark:#22B8A5;--acc-deep:#0F766E;--acc-night:#134E4A;--acc-light:#8DE6DA;--acc-light-2:#C2F2EB;

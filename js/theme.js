@@ -2,6 +2,7 @@
 // <head>에서 바로(defer 없이) 불러와야 페이지가 처음부터 고른 색으로 그려집니다.
 (function () {
   var THEMES = [
+    ['signal', '레드 시그널', '#F2F2F0', '#EB4F4B'],
     ['cobalt', '코발트', '#FFFFFF', '#3D56AD'],
     ['mint', '민트', '#FFFFFF', '#2DD4BF'],
     ['amber', '앰버', '#FFFFFF', '#FF8A1F'],
@@ -10,7 +11,7 @@
     ['bordeaux', '버건디', '#F5F5F3', '#7A1F3D'],
     ['violet', '바이올렛', '#FFFFFF', '#7C3AED']
   ];
-  var KEY = 'jomath_theme', root = document.documentElement, cur = 'cobalt';
+  var KEY = 'jomath_theme2', root = document.documentElement, cur = 'signal';
   try { var saved = localStorage.getItem(KEY); if (THEMES.some(function (t) { return t[0] === saved; })) cur = saved; } catch (e) {}
   root.setAttribute('data-theme', cur);
 
