@@ -211,7 +211,7 @@ html:has(> body.p-index),body.p-index{overflow-x:clip}
 @media (min-width: 960px){ .jo-hero>div:last-child{order:-1} }
 
 /* 수강생 바로가기: 스크롤을 따라다닙니다.
-   1280px 이상: 화면 오른쪽에 떠 있는 세로 상자. 처음에는 사진·문구와 윗선이 맞습니다(메뉴 59px + 히어로 위 여백 64px).
+   1280px 이상: 화면 오른쪽에 떠 있는 세로 상자. 처음에는 사진·문구와 윗선이 맞습니다(메뉴 59px + 공지 줄 46px + 히어로 위 여백 104px).
    그보다 좁은 화면: 화면 아래 고정 막대. */
 .jo-quick{position:fixed;z-index:35;bottom:0;left:0;right:0;border-radius:0;flex-direction:row;align-items:center;padding:10px max(12px,calc((100vw - 1200px) / 2 + 32px)) calc(10px + env(safe-area-inset-bottom))}
 .jo-quick strong{flex:none;font-size:13px}
@@ -220,9 +220,20 @@ html:has(> body.p-index),body.p-index{overflow-x:clip}
 .jo-quick a span:last-child{display:none}
 body:has(.jo-quick){padding-bottom:64px}
 @media (min-width: 1280px){
- .jo-quick{left:auto;right:20px;bottom:auto;top:123px;width:124px;padding:12px;border-radius:var(--r-lg);flex-direction:column;align-items:stretch;gap:10px;box-shadow:0 10px 30px var(--ink-a12)}
+ .jo-quick{left:auto;right:20px;bottom:auto;top:209px;width:124px;padding:12px;border-radius:var(--r-lg);flex-direction:column;align-items:stretch;gap:10px;box-shadow:0 10px 30px var(--ink-a12)}
  .jo-quick strong{font-size:13px;line-height:1.35;padding:0 2px}
  .jo-quick div{grid-template-columns:1fr;max-width:none}
  .jo-quick a{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;font-size:14px}
  body:has(.jo-quick){padding-bottom:0}
 }
+
+/* 홈: 메뉴 바로 아래 최신 공지 한 줄 (공지 페이지로 이동) */
+.jo-notice{display:block;background:var(--panel);border-bottom:1px solid var(--line);color:var(--ink)!important;outline:none!important;transition:background-color .15s}
+.jo-notice:hover{background:var(--acc-soft)}
+.jo-notice:focus-visible{outline:2px solid var(--acc)!important;outline-offset:-2px!important}
+.jo-notice-in{max-width:1200px;margin:0 auto;box-sizing:border-box;padding:11px 24px;display:flex;align-items:center;gap:12px;font-size:14px}
+.jo-notice-tag{flex:none;background:var(--acc);color:var(--bg);font-size:12px;font-weight:700;padding:3px 8px;border-radius:var(--r-sm)}
+.jo-notice-title{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jo-notice-date{flex:none;color:var(--mute-2);font-size:13px}
+.jo-notice-more{flex:none;margin-left:auto;color:var(--mute);font-size:13px}
+@media (max-width: 900px){ .jo-notice-in{padding:10px 16px} .jo-notice-date{display:none} }
