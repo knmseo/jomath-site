@@ -6,12 +6,16 @@ window.SITE = {
 };
 
 // 새로고침하면 항상 맨 위에서 시작합니다 (페이지가 그려진 뒤 아래로 튀는 현상 방지).
-// 뒤로 가기로 돌아올 때는 브라우저가 원래 위치를 그대로 기억합니다.
+// 뒤로 가기로 돌아올 때만 보던 위치로 돌려 놓습니다.
 {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const key = 'scroll:' + location.pathname;
   const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-  if (nav && nav.type === 'reload' && 'scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-    addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; });
-  }
+  const back = nav && nav.type === 'back_forward';
+  addEventListener('pagehide', () => { try { sessionStorage.setItem(key, String(scrollY)); } catch (e) {} });
+  addEventListener('load', () => {
+    let y = 0;
+    if (back) { try { y = Number(sessionStorage.getItem(key)) || 0; } catch (e) {} }
+    requestAnimationFrame(() => window.scrollTo(0, y));
+  });
 }
