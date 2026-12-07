@@ -11,7 +11,7 @@ class Component extends DCLogic {
       { g: 'g2', name: '고2 B반', days: [6], time: '10:00–14:00', subject: '대수' },
       { g: 'g3', name: '고3 수능반', days: [1, 3], time: '15:00–18:00', subject: '대수 · 미적분Ⅰ 총정리' }
     ];
-    const COL = { g1: ['var(--acc-soft-2)', 'var(--acc-deep)'], g2: ['var(--acc)', 'var(--bg)'], g3: ['var(--ink)', 'var(--bg)'] };
+    const COL = { g1: ['var(--acc-soft-2)', 'var(--acc-deep)'], g2: ['var(--acc)', 'var(--bg)'], g3: ['var(--inv)', 'var(--on-inv)'] };
     const H0 = 10, PX = 60;
     const toH = (t) => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
     const f = this.state.f;

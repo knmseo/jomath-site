@@ -6,16 +6,17 @@
 <title>강의 영상 · 조경래 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=24">
-<script defer src="js/site.js?v=24"></script>
-<script defer src="js/runtime.js?v=24"></script>
-<script defer src="js/videos.js?v=24"></script>
+<link rel="stylesheet" href="css/style.css?v=26">
+<script src="js/theme.js?v=1"></script>
+<script defer src="js/site.js?v=26"></script>
+<script defer src="js/runtime.js?v=26"></script>
+<script defer src="js/videos.js?v=26"></script>
 </head>
 <body>
 <div id="app"></div>
 <template id="tpl">
 
-<header class="jn"><div class="jn-in"><a class="jn-logo" href="index.html">조경래 수학</a><nav class="jn-links" aria-label="주 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html" aria-current="page">강의 영상</a><a href="qna.html">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a></nav><div class="jn-right"><template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="min-height: 38px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 4px 0 8px; border-radius: var(--r); background: var(--panel); font-size: 14px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: var(--r-md); background: var(--acc); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">박</span><strong data-name style="font-weight: 600">{{ auth.name }}</strong><button type="button" onClick="{{ auth.logout }}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: var(--r); background: var(--bg); color: var(--mute); font: inherit; font-size: 13px; cursor: pointer">로그아웃</button></span></template><a class="jn-cta" href="apply.html">수강 신청</a><details class="jn-m"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="jn-panel" aria-label="모바일 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html" aria-current="page">강의 영상</a><a href="qna.html">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a><a class="jn-cta" href="apply.html">수강 신청</a></nav></details></div></div></header>
+<header class="jn"><div class="jn-in"><a class="jn-logo" href="index.html">조경래 수학</a><nav class="jn-links" aria-label="주 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html" aria-current="page">강의 영상</a><a href="qna.html">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a></nav><div class="jn-right"><template data-sc="if" value="{{ auth.out }}"><button type="button" onClick="{{ auth.open }}" style="min-height: 38px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">로그인</button></template><template data-sc="if" value="{{ auth.in }}"><span style="display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 4px 0 8px; border-radius: var(--r); background: var(--panel); font-size: 14px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: var(--r-md); background: var(--acc); color: var(--on-acc); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">박</span><strong data-name style="font-weight: 600">{{ auth.name }}</strong><button type="button" onClick="{{ auth.logout }}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: var(--r); background: var(--bg); color: var(--mute); font: inherit; font-size: 13px; cursor: pointer">로그아웃</button></span></template><a class="jn-cta" href="apply.html">수강 신청</a><details class="jn-m"><summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="jn-panel" aria-label="모바일 메뉴"><a href="curriculum.html">커리큘럼</a><a href="schedule.html">시간표</a><a href="videos.html" aria-current="page">강의 영상</a><a href="qna.html">질의응답</a><a href="notice.html">공지</a><a href="about.html">소개</a><a class="jn-cta" href="apply.html">수강 신청</a></nav></details></div></div></header>
 <main class="enter">
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 40px 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
 <h1 style="font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em">강의 영상</h1>
@@ -52,7 +53,7 @@
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="login-id" style="font-size: 14px; color: var(--mute)">아이디</label><input id="login-id" autocomplete="off" value="{{ auth.id }}" onInput="{{ auth.onId }}" onKeydown="{{ auth.onKey }}" placeholder="student" style="min-height: 50px; padding: 0 16px; border: 1px solid var(--line-3); border-radius: var(--r-md); font: inherit; font-size: 16px"></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="login-pw" style="font-size: 14px; color: var(--mute)">비밀번호</label><input id="login-pw" type="password" autocomplete="off" value="{{ auth.pw }}" onInput="{{ auth.onPw }}" onKeydown="{{ auth.onKey }}" placeholder="1234" style="min-height: 50px; padding: 0 16px; border: 1px solid var(--line-3); border-radius: var(--r-md); font: inherit; font-size: 16px"></div>
 <template data-sc="if" value="{{ auth.hasErr }}"><span role="alert" style="font-size: 13px; line-height: 1.5; color: var(--warn)">{{ auth.err }}</span></template>
-<button type="button" onClick="{{ auth.submit }}" disabled="{{ auth.loading }}" style="min-height: 54px; border: 0; border-radius: var(--r); background: var(--acc); color: var(--bg); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ auth.btnLabel }}</button>
+<button type="button" onClick="{{ auth.submit }}" disabled="{{ auth.loading }}" style="min-height: 54px; border: 0; border-radius: var(--r); background: var(--acc); color: var(--on-acc); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ auth.btnLabel }}</button>
 <p style="font-size: 13px; line-height: 1.6; color: var(--mute); background: var(--panel-2); border-radius: var(--r-md); padding: 12px 14px">체험용 데모입니다. 아이디 <strong style="color: var(--ink)">student</strong>, 비밀번호 <strong style="color: var(--ink)">1234</strong>로 로그인해 보세요. 실제 계정 정보는 입력하지 마세요.</p>
 </div>
 </div>
@@ -67,7 +68,7 @@
 </div>
 </div>
 </template>
-<footer style="width: 100%; background: var(--ink); color: var(--mute-2); font-size: 14px">
+<footer class="inv" style="width: 100%; background: var(--ink); color: var(--mute-2); font-size: 14px">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="color: var(--bg); font-weight: 800; font-size: 17px">조경래 수학</span><span>{{ site.address }}</span><span>{{ site.contact }}</span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start"><a href="curriculum.html" style="color: var(--faint)">커리큘럼</a><a href="schedule.html" style="color: var(--faint)">시간표</a><a href="notice.html" style="color: var(--faint)">공지</a><a href="apply.html" style="color: var(--faint)">수강 신청</a><a href="index.html" style="color: var(--faint)">개인정보처리방침</a></div>
