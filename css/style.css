@@ -294,66 +294,91 @@ body:has(.jo-quick){padding-bottom:64px}
 }
 @media (min-width: 901px) and (max-width: 1279px){ body:has(.jo-quick) .th-bar{bottom:76px} }
 
-/* ===== 테마 ===== */
-/* ① 미드나잇: 깊은 남색 바탕 + 전기 파랑, 흐름 선은 시안 */
-:root[data-theme="midnight"]{
+/* ===== 테마 =====
+   각 테마는 아래 블록의 색 값만 바꾸면 됩니다. acc = 포인트 색(버튼·선택·색 블록), on-acc = 포인트 색 위 글자,
+   acc-soft… = 옅은 포인트 색 단계, block-soft = 옅은 색 블록, inv = 진한 바탕, flow = 흐름 선, grid-ink = 히어로 기호 색 */
+/* 미드나잇 민트: 깊은 남색 + 민트. 하이테크, 흐름 선도 민트 */
+:root[data-theme="mint"]{
  --bg:#0B1530;--panel:#121E3F;--panel-2:#142247;--panel-3:#101B3A;
  --line:#22305A;--line-2:#2A3967;--line-3:#34447A;--line-4:#43548C;
  --ink:#F2F4FA;--ink-3:#E6E9F2;--ink-4:#D5DAE8;--ink-5:#C2C8DA;--ink-6:#B7BED3;
  --mute:#9AA4C0;--mute-2:#8590AD;--mute-3:#76809C;--faint:#6E7894;--slate:#1E2C55;
- --acc:#4C7DFF;--acc-dark:#7097FF;--acc-deep:#9DB8FF;--acc-night:#D0DCFF;--acc-light:#3B5FC4;--acc-light-2:#2C4794;
- --acc-soft-2:#22397A;--acc-soft-3:#1C306A;--acc-soft-4:#192A5E;--acc-soft:#172756;
- --block-soft:#172756;--block-soft-2:#132149;
- --warn:#FF8A65;--warn-dark:#FF9C7A;--warn-dark-2:#FFB199;--warn-light:#FF8A65;--warn-soft:#3A2220;--warn-soft-2:#33201F;
  --ink-a08:rgba(242,244,250,0.08);--ink-a09:rgba(242,244,250,0.10);--ink-a12:rgba(0,0,0,0.35);--ink-a18:rgba(242,244,250,0.2);
  --ink-a55:rgba(2,6,18,0.7);--ink-a72:rgba(2,6,18,0.8);--ink-a75:rgba(2,6,18,0.8);
- --inv:#060D22;--inv-2:#101A38;--inv-line:#24325C;--on-inv:#F2F4FA;--on-inv-2:#8792B0;--on-inv-3:#4A5680;
- --flow:#5EE6FF;--grid-ink:#5EE6FF;--white-a85:rgba(255,255,255,0.12)
+ --inv:#060D22;--inv-2:#101A38;--inv-line:#24325C;--on-inv:#F2F4FA;--on-inv-2:#8792B0;--on-inv-3:#4A5680;--white-a85:rgba(255,255,255,0.12);
+ --warn:#FF8A65;--warn-dark:#FF9C7A;--warn-dark-2:#FFB199;--warn-light:#FF8A65;--warn-soft:#3A2220;--warn-soft-2:#33201F;
+ --acc:#2DD4BF;--acc-dark:#5EEAD4;--acc-deep:#99F6E4;--acc-night:#CCFBF1;--acc-light:#1F8F83;--acc-light-2:#176B63;
+ --acc-soft-2:#124E4A;--acc-soft-3:#10433F;--acc-soft-4:#0E3A37;--acc-soft:#0D3330;
+ --block-soft:#0F2A3A;--block-soft-2:#0D2236;--on-acc:#0B0D10;--on-acc-2:rgba(11,13,16,0.68);--on-acc-fill:rgba(11,13,16,0.12);
+ --flow:#2DD4BF;--grid-ink:#2DD4BF
 }
-/* ② 그래파이트: 거의 검정 + 회색 단계, 색은 신호색 하나 */
-:root[data-theme="graphite"]{
+/* 그래파이트 앰버: 거의 검정 + 앰버 주황. 고급 오디오·카메라 같은 정밀한 느낌 */
+:root[data-theme="amber"]{
  --bg:#0E0F12;--panel:#17191E;--panel-2:#1B1D23;--panel-3:#15171B;
  --line:#24272E;--line-2:#2C3038;--line-3:#353A43;--line-4:#454B56;
  --ink:#EDEEF0;--ink-3:#E2E3E6;--ink-4:#D1D3D8;--ink-5:#BFC2C8;--ink-6:#B0B3BA;
  --mute:#8B8F98;--mute-2:#787C85;--mute-3:#6A6E77;--faint:#62666F;--slate:#23262D;
- --acc:#5B6CF0;--acc-dark:#7B89F4;--acc-deep:#A3ADF8;--acc-night:#D6DAFC;--acc-light:#3D4799;--acc-light-2:#2E3570;
- --acc-soft-2:#252A52;--acc-soft-3:#20244A;--acc-soft-4:#1D2040;--acc-soft:#1B1E3A;
- --block-soft:#1B1D23;--block-soft-2:#16181D;
- --warn:#FF8A65;--warn-dark:#FF9C7A;--warn-dark-2:#FFB199;--warn-light:#FF8A65;--warn-soft:#33221F;--warn-soft-2:#2E201E;
  --ink-a08:rgba(237,238,240,0.08);--ink-a09:rgba(237,238,240,0.10);--ink-a12:rgba(0,0,0,0.4);--ink-a18:rgba(237,238,240,0.2);
  --ink-a55:rgba(0,0,0,0.7);--ink-a72:rgba(0,0,0,0.8);--ink-a75:rgba(0,0,0,0.8);
- --inv:#08090B;--inv-2:#131418;--inv-line:#2A2D34;--on-inv:#EDEEF0;--on-inv-2:#7D818A;--on-inv-3:#4A4E57;
- --flow:var(--acc);--grid-ink:#8B8F98;--white-a85:rgba(255,255,255,0.08)
+ --inv:#08090B;--inv-2:#131418;--inv-line:#2A2D34;--on-inv:#EDEEF0;--on-inv-2:#7D818A;--on-inv-3:#4A4E57;--white-a85:rgba(255,255,255,0.08);
+ --acc:#FF8A1F;--acc-dark:#FFA552;--acc-deep:#FFC48A;--acc-night:#FFE3C7;--acc-light:#9A5418;--acc-light-2:#6B3B12;
+ --acc-soft-2:#4A2A0E;--acc-soft-3:#3D230C;--acc-soft-4:#331E0B;--acc-soft:#2B1A0A;
+ --block-soft:#201B16;--block-soft-2:#1A1714;--on-acc:#0B0D10;--on-acc-2:rgba(11,13,16,0.68);--on-acc-fill:rgba(11,13,16,0.12);
+ --warn:#FF5C5C;--warn-dark:#FF7A7A;--warn-dark-2:#FF9999;--warn-light:#FF5C5C;--warn-soft:#3A1C1C;--warn-soft-2:#331A1A;
+ --flow:var(--acc);--grid-ink:#8B8F98
 }
-/* ③ 아이보리: 밝은 종이(노란기 없음) + 잉크 + 진한 코발트, 흐름 선은 코발트→보라 */
-:root[data-theme="ivory"]{
- --bg:#F6F6F4;--panel:#ECECE8;--panel-2:#EFEFEB;--panel-3:#E9E9E5;
- --line:#E0E0DB;--line-2:#D5D5CF;--line-3:#CBCBC4;--line-4:#BDBDB5;
+/* 카본 라임: 검정 + 형광 라임. 가장 하이테크, 포인트는 아주 아껴서 */
+:root[data-theme="lime"]{
+ --bg:#0E0F12;--panel:#17191E;--panel-2:#1B1D23;--panel-3:#15171B;
+ --line:#24272E;--line-2:#2C3038;--line-3:#353A43;--line-4:#454B56;
+ --ink:#EDEEF0;--ink-3:#E2E3E6;--ink-4:#D1D3D8;--ink-5:#BFC2C8;--ink-6:#B0B3BA;
+ --mute:#8B8F98;--mute-2:#787C85;--mute-3:#6A6E77;--faint:#62666F;--slate:#23262D;
+ --ink-a08:rgba(237,238,240,0.08);--ink-a09:rgba(237,238,240,0.10);--ink-a12:rgba(0,0,0,0.4);--ink-a18:rgba(237,238,240,0.2);
+ --ink-a55:rgba(0,0,0,0.7);--ink-a72:rgba(0,0,0,0.8);--ink-a75:rgba(0,0,0,0.8);
+ --inv:#08090B;--inv-2:#131418;--inv-line:#2A2D34;--on-inv:#EDEEF0;--on-inv-2:#7D818A;--on-inv-3:#4A4E57;--white-a85:rgba(255,255,255,0.08);
+ --bg:#0A0A0A;--panel:#141414;--panel-2:#171717;--panel-3:#121212;--line:#222222;--line-2:#2A2A2A;--line-3:#333333;--line-4:#444444;
+ --acc:#C6F432;--acc-dark:#D4F76A;--acc-deep:#E2FA9C;--acc-night:#F0FDCE;--acc-light:#6E8A1B;--acc-light-2:#4A5D13;
+ --acc-soft-2:#2E3A0C;--acc-soft-3:#26300B;--acc-soft-4:#20280A;--acc-soft:#1B2209;
+ --block-soft:#171A11;--block-soft-2:#13150F;--on-acc:#0B0D10;--on-acc-2:rgba(11,13,16,0.68);--on-acc-fill:rgba(11,13,16,0.12);
+ --flow:var(--acc);--grid-ink:#C6F432
+}
+/* 에메랄드: 밝은 종이 + 깊은 초록. 차분하고 고급스러움, 흐름 선은 초록→민트 */
+:root[data-theme="emerald"]{
+ --bg:#F5F5F3;--panel:#ECECE9;--panel-2:#EFEFEC;--panel-3:#E9E9E6;
+ --line:#E0E0DC;--line-2:#D5D5D0;--line-3:#CBCBC5;--line-4:#BDBDB6;
  --ink:#111318;--mute:#62656D;--mute-2:#7E818A;--faint:#9A9DA5;
- --acc:#2C47A8;--acc-dark:#233A8C;--acc-deep:#1C2F72;--acc-light:#8091CC;--acc-light-2:#BFC8E6;
- --acc-soft-2:#D5DCF0;--acc-soft-3:#DEE3F3;--acc-soft-4:#E5E9F5;--acc-soft:#E9ECF6;
- --block-soft:#E2E6F3;--block-soft-2:#ECEEF6;
- --inv:#111318;--inv-2:#1C1F26;--inv-line:#2E323B;
- --flow:linear-gradient(90deg,#2C47A8,#7A5CFA);--grid-ink:#2C47A8
+ --acc:#0F6E56;--acc-dark:#0B5845;--acc-deep:#084335;--acc-night:#06352A;--acc-light:#6FB09E;--acc-light-2:#B9DDD3;
+ --acc-soft-2:#D3EAE3;--acc-soft-3:#DDEFEA;--acc-soft-4:#E5F3EF;--acc-soft:#EAF5F2;
+ --block-soft:#DFEEE9;--block-soft-2:#EBF5F1;
+ --inv:#0D2620;--inv-2:#143A31;--inv-line:#24514A;
+ --flow:linear-gradient(90deg,#0F6E56,#2DD4BF);--grid-ink:#0F6E56
 }
-/* ④ 인디고: 히어로가 남색→파랑 그라데이션, 나머지는 흰 바탕. 흐름 선도 같은 그라데이션 */
-:root[data-theme="indigo"]{
- --acc:#3550D8;--acc-dark:#2A41B5;--acc-deep:#22358F;--acc-light:#8C9CEB;--acc-light-2:#C3CCF5;
- --acc-soft-2:#D8DEF8;--acc-soft-3:#E1E6FA;--acc-soft-4:#E8ECFB;--acc-soft:#ECEFFC;
- --block-soft:#E3E8FA;--block-soft-2:#EEF1FC;
- --inv:#1A1F4D;--inv-2:#232A63;--inv-line:#343D7E;
- --flow:linear-gradient(90deg,#1A1F4D,#2B3FA0 50%,#4C7DFF);
- --hero-bg:linear-gradient(120deg,#1A1F4D 0%,#2B3FA0 55%,#4C7DFF 100%);--grid-ink:#FFFFFF
+/* 버건디: 밝은 종이 + 버건디. 가장 고급스럽고 클래식 */
+:root[data-theme="bordeaux"]{
+ --bg:#F5F5F3;--panel:#ECECE9;--panel-2:#EFEFEC;--panel-3:#E9E9E6;
+ --line:#E0E0DC;--line-2:#D5D5D0;--line-3:#CBCBC5;--line-4:#BDBDB6;
+ --ink:#111318;--mute:#62656D;--mute-2:#7E818A;--faint:#9A9DA5;
+ --acc:#7A1F3D;--acc-dark:#651833;--acc-deep:#511328;--acc-night:#3A0D1D;--acc-light:#C08A9C;--acc-light-2:#E5CBD4;
+ --acc-soft-2:#EFDCE2;--acc-soft-3:#F3E5EA;--acc-soft-4:#F6ECEF;--acc-soft:#F8F0F3;
+ --block-soft:#F1E3E8;--block-soft-2:#F6EDF0;
+ --inv:#2A0F18;--inv-2:#3A1623;--inv-line:#562437;
+ --flow:var(--acc);--grid-ink:#7A1F3D
 }
-:root[data-theme="indigo"] .jo-hero{color:#FFFFFF}
-:root[data-theme="indigo"] .jo-hero [style*="color: var(--mute)"]{color:rgba(255,255,255,0.78)!important}
-:root[data-theme="indigo"] .jo-hero a[href="schedule.html"]{color:#FFFFFF!important}
-:root[data-theme="indigo"] .jo-hero a[href="apply.html"]{background:#FFFFFF!important;color:var(--acc)!important}
-:root[data-theme="indigo"] .jo-swap>span:last-child{color:#8FB0FF}
-:root[data-theme="indigo"] .jo-hero::after{opacity:.55}
-/* 어두운 테마: 사진 이름표·로그인 버튼 등 밝은 글자 블록 유지 */
-:root[data-theme="midnight"] .jo-notice-tag,:root[data-theme="graphite"] .jo-notice-tag{color:var(--on-acc)}
-
+/* 바이올렛: 히어로가 보라 그라데이션, 나머지는 흰 바탕. 흐름 선도 같은 그라데이션 */
+:root[data-theme="violet"]{
+ --acc:#7C3AED;--acc-dark:#6D28D9;--acc-deep:#5B21B6;--acc-night:#3B0F7A;--acc-light:#B9A1F5;--acc-light-2:#DDD0FB;
+ --acc-soft-2:#E9E0FD;--acc-soft-3:#EEE7FE;--acc-soft-4:#F2EDFE;--acc-soft:#F5F1FF;
+ --block-soft:#EFE8FE;--block-soft-2:#F5F1FF;
+ --inv:#1E1240;--inv-2:#2A1A58;--inv-line:#3E2A78;
+ --flow:linear-gradient(90deg,#4C1D95,#8B5CF6 60%,#EC4899);
+ --hero-bg:linear-gradient(120deg,#1E1240 0%,#4C1D95 55%,#8B5CF6 100%);--grid-ink:#FFFFFF
+}
+:root[data-theme="violet"] .jo-hero{color:#FFFFFF}
+:root[data-theme="violet"] .jo-hero [style*="color: var(--mute)"]{color:rgba(255,255,255,0.78)!important}
+:root[data-theme="violet"] .jo-hero a[href="schedule.html"]{color:#FFFFFF!important}
+:root[data-theme="violet"] .jo-hero a[href="apply.html"]{background:#FFFFFF!important;color:var(--acc)!important}
+:root[data-theme="violet"] .jo-swap>span:last-child{color:#F0ABFC}
+:root[data-theme="violet"] .jo-hero::after{opacity:.5}
 /* 색 블록 링크: 마우스를 올리면 조금 진해집니다 (움직임 없음) */
 .blk-link{transition:filter .15s}
 .blk-link:hover{filter:brightness(0.92);color:var(--on-block)}

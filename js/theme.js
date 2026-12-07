@@ -3,10 +3,12 @@
 (function () {
   var THEMES = [
     ['cobalt', '코발트', '#FFFFFF', '#3D56AD'],
-    ['midnight', '미드나잇', '#0B1530', '#4C7DFF'],
-    ['graphite', '그래파이트', '#0E0F12', '#5B6CF0'],
-    ['ivory', '아이보리', '#F6F6F4', '#2C47A8'],
-    ['indigo', '인디고', '#2B3FA0', '#4C7DFF']
+    ['mint', '미드나잇 민트', '#0B1530', '#2DD4BF'],
+    ['amber', '그래파이트 앰버', '#0E0F12', '#FF8A1F'],
+    ['lime', '카본 라임', '#0A0A0A', '#C6F432'],
+    ['emerald', '에메랄드', '#F5F5F3', '#0F6E56'],
+    ['bordeaux', '버건디', '#F5F5F3', '#7A1F3D'],
+    ['violet', '바이올렛', '#4C1D95', '#8B5CF6']
   ];
   var KEY = 'jomath_theme', root = document.documentElement, cur = 'cobalt';
   try { var saved = localStorage.getItem(KEY); if (THEMES.some(function (t) { return t[0] === saved; })) cur = saved; } catch (e) {}
