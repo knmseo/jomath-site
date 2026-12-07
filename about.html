@@ -6,11 +6,11 @@
 <title>선생님 소개 · 조경래 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=28">
-<script src="js/theme.js?v=2"></script>
-<script defer src="js/site.js?v=28"></script>
-<script defer src="js/runtime.js?v=28"></script>
-<script defer src="js/about.js?v=28"></script>
+<link rel="stylesheet" href="css/style.css?v=29">
+<script src="js/theme.js?v=3"></script>
+<script defer src="js/site.js?v=29"></script>
+<script defer src="js/runtime.js?v=29"></script>
+<script defer src="js/about.js?v=29"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -21,7 +21,7 @@
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
 <div style="flex: 1 1 400px; aspect-ratio: 4 / 5; max-width: 480px; border-radius: var(--r-lg); overflow: hidden; background: var(--slate)"><img src="images/teacher.png" alt="조경래 선생님" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block"></div>
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px">
-<span style="font-size: 14px; font-weight: 700; color: var(--acc)">선생님 소개</span>
+<span style="font-size: 14px; font-weight: 700; color: var(--acc-text)">선생님 소개</span>
 <h1 style="font-size: clamp(40px, 5vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -0.045em">조경래</h1>
 <p style="font-size: 19px; line-height: 1.7">[수업 철학 한두 문장 — 선생님 인터뷰 후 작성]</p>
 <dl style="margin: 8px 0 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); row-gap: 14px; font-size: 16px">
@@ -56,7 +56,7 @@
 <template data-sc="if" value="{{ auth.modal }}">
 <div role="dialog" aria-modal="true" aria-labelledby="login-title" onClick="{{ auth.close }}" style="position: fixed; inset: 0; z-index: 60; background: var(--ink-a55); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; animation: rise .3s cubic-bezier(.2,.7,.2,1) both">
 <div onClick="{{ auth.stop }}" style="width: min(420px, 100%); background: var(--bg); border-radius: var(--r-lg); padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 80px var(--black-a25)">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 id="login-title" style="font-size: 24px; font-weight: 800">수강생 로그인</h2><template data-sc="if" value="{{ auth.hasReason }}"><span style="font-size: 14px; color: var(--acc); font-weight: 600">{{ auth.reason }}</span></template></div><button type="button" aria-label="닫기" onClick="{{ auth.close }}" style="width: 40px; height: 40px; border: 0; border-radius: var(--r-lg); background: var(--panel); font: inherit; font-size: 18px; cursor: pointer">×</button></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 id="login-title" style="font-size: 24px; font-weight: 800">수강생 로그인</h2><template data-sc="if" value="{{ auth.hasReason }}"><span style="font-size: 14px; color: var(--acc-text); font-weight: 600">{{ auth.reason }}</span></template></div><button type="button" aria-label="닫기" onClick="{{ auth.close }}" style="width: 40px; height: 40px; border: 0; border-radius: var(--r-lg); background: var(--panel); font: inherit; font-size: 18px; cursor: pointer">×</button></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="login-id" style="font-size: 14px; color: var(--mute)">아이디</label><input id="login-id" autocomplete="off" value="{{ auth.id }}" onInput="{{ auth.onId }}" onKeydown="{{ auth.onKey }}" placeholder="student" style="min-height: 50px; padding: 0 16px; border: 1px solid var(--line-3); border-radius: var(--r-md); font: inherit; font-size: 16px"></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="login-pw" style="font-size: 14px; color: var(--mute)">비밀번호</label><input id="login-pw" type="password" autocomplete="off" value="{{ auth.pw }}" onInput="{{ auth.onPw }}" onKeydown="{{ auth.onKey }}" placeholder="1234" style="min-height: 50px; padding: 0 16px; border: 1px solid var(--line-3); border-radius: var(--r-md); font: inherit; font-size: 16px"></div>
 <template data-sc="if" value="{{ auth.hasErr }}"><span role="alert" style="font-size: 13px; line-height: 1.5; color: var(--warn)">{{ auth.err }}</span></template>

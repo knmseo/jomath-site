@@ -63,6 +63,7 @@
   --acc-a32: rgba(61,86,173,0.32);
   /* 색 블록: 진한 블록 = 코발트(글자 흰색), 옅은 블록 = 연한 코발트 */
   --on-acc: #FFFFFF;
+  --acc-text: var(--acc);
   --on-acc-2: rgba(255,255,255,0.78);
   --on-acc-fill: rgba(255,255,255,0.16);
   /* 진한 바탕(푸터, 신청서, 사진 이름표): 남색. class="inv" 안에서는 ink/bg가 이 값으로 바뀝니다 */
@@ -91,7 +92,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
 h1,h2,h3{text-wrap:balance;margin:0;font-family:Inter,"Noto Sans KR",sans-serif;letter-spacing:-0.035em}
 p{text-wrap:pretty;margin:0}
-a{color:var(--acc);text-decoration:none}a:hover{color:var(--acc-dark)}
+a{color:var(--acc-text);text-decoration:none}a:hover{color:var(--acc-deep)}
 input{font:inherit}
 input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
@@ -214,7 +215,7 @@ html:has(> body.p-index),body.p-index{overflow-x:clip}
 /* 히어로 '조망하다' → 마우스를 올리면 파란 '조경래'. 두 글자를 한 칸에 겹쳐 두어 크기와 줄 간격이 바뀌지 않습니다. */
 .jo-swap{display:inline-grid;vertical-align:top}
 .jo-swap>span{grid-area:1/1;transition:opacity .6s cubic-bezier(.4,0,.2,1),filter .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);will-change:opacity,filter,transform}
-.jo-swap>span:last-child{color:var(--acc);opacity:0;filter:blur(8px);transform:translateY(.08em)}
+.jo-swap>span:last-child{color:var(--acc-text);opacity:0;filter:blur(8px);transform:translateY(.08em)}
 .jo-swap:hover>span:first-child{opacity:0;filter:blur(8px);transform:translateY(-.08em)}
 .jo-swap:hover>span:last-child{opacity:1;filter:blur(0);transform:none}
 
@@ -297,50 +298,30 @@ body:has(.jo-quick){padding-bottom:64px}
 /* ===== 테마 =====
    각 테마는 아래 블록의 색 값만 바꾸면 됩니다. acc = 포인트 색(버튼·선택·색 블록), on-acc = 포인트 색 위 글자,
    acc-soft… = 옅은 포인트 색 단계, block-soft = 옅은 색 블록, inv = 진한 바탕, flow = 흐름 선, grid-ink = 히어로 기호 색 */
-/* 미드나잇 민트: 깊은 남색 + 민트. 하이테크, 흐름 선도 민트 */
+/* 민트: 흰 바탕 + 민트 블록(블록 위 글자는 검정). 글자로 쓰는 포인트는 진한 청록 */
 :root[data-theme="mint"]{
- --bg:#0B1530;--panel:#121E3F;--panel-2:#142247;--panel-3:#101B3A;
- --line:#22305A;--line-2:#2A3967;--line-3:#34447A;--line-4:#43548C;
- --ink:#F2F4FA;--ink-3:#E6E9F2;--ink-4:#D5DAE8;--ink-5:#C2C8DA;--ink-6:#B7BED3;
- --mute:#9AA4C0;--mute-2:#8590AD;--mute-3:#76809C;--faint:#6E7894;--slate:#1E2C55;
- --ink-a08:rgba(242,244,250,0.08);--ink-a09:rgba(242,244,250,0.10);--ink-a12:rgba(0,0,0,0.35);--ink-a18:rgba(242,244,250,0.2);
- --ink-a55:rgba(2,6,18,0.7);--ink-a72:rgba(2,6,18,0.8);--ink-a75:rgba(2,6,18,0.8);
- --inv:#060D22;--inv-2:#101A38;--inv-line:#24325C;--on-inv:#F2F4FA;--on-inv-2:#8792B0;--on-inv-3:#4A5680;--white-a85:rgba(255,255,255,0.12);
- --warn:#FF8A65;--warn-dark:#FF9C7A;--warn-dark-2:#FFB199;--warn-light:#FF8A65;--warn-soft:#3A2220;--warn-soft-2:#33201F;
- --acc:#2DD4BF;--acc-dark:#5EEAD4;--acc-deep:#99F6E4;--acc-night:#CCFBF1;--acc-light:#1F8F83;--acc-light-2:#176B63;
- --acc-soft-2:#124E4A;--acc-soft-3:#10433F;--acc-soft-4:#0E3A37;--acc-soft:#0D3330;
- --block-soft:#0F2A3A;--block-soft-2:#0D2236;--on-acc:#0B0D10;--on-acc-2:rgba(11,13,16,0.68);--on-acc-fill:rgba(11,13,16,0.12);
- --flow:#2DD4BF;--grid-ink:#2DD4BF
+ --acc:#2DD4BF;--acc-text:#0F766E;--acc-dark:#22B8A5;--acc-deep:#0F766E;--acc-night:#134E4A;--acc-light:#8DE6DA;--acc-light-2:#C2F2EB;
+ --acc-soft-2:#D5F6F1;--acc-soft-3:#E0F8F4;--acc-soft-4:#E8FAF7;--acc-soft:#EEFBF8;
+ --block-soft:#DDF6F1;--block-soft-2:#EEFBF8;--on-acc:#0B0D10;--on-acc-2:rgba(11,13,16,0.68);--on-acc-fill:rgba(11,13,16,0.12);
+ --inv:#0B2A2A;--inv-2:#123B3A;--inv-line:#1F5452;
+ --flow:linear-gradient(90deg,#0F766E,#2DD4BF);--grid-ink:#0F766E
 }
-/* 그래파이트 앰버: 거의 검정 + 앰버 주황. 고급 오디오·카메라 같은 정밀한 느낌 */
+/* 앰버: 흰 바탕 + 앰버 주황 블록. 진한 바탕은 따뜻한 차콜 */
 :root[data-theme="amber"]{
- --bg:#0E0F12;--panel:#17191E;--panel-2:#1B1D23;--panel-3:#15171B;
- --line:#24272E;--line-2:#2C3038;--line-3:#353A43;--line-4:#454B56;
- --ink:#EDEEF0;--ink-3:#E2E3E6;--ink-4:#D1D3D8;--ink-5:#BFC2C8;--ink-6:#B0B3BA;
- --mute:#8B8F98;--mute-2:#787C85;--mute-3:#6A6E77;--faint:#62666F;--slate:#23262D;
- --ink-a08:rgba(237,238,240,0.08);--ink-a09:rgba(237,238,240,0.10);--ink-a12:rgba(0,0,0,0.4);--ink-a18:rgba(237,238,240,0.2);
- --ink-a55:rgba(0,0,0,0.7);--ink-a72:rgba(0,0,0,0.8);--ink-a75:rgba(0,0,0,0.8);
- --inv:#08090B;--inv-2:#131418;--inv-line:#2A2D34;--on-inv:#EDEEF0;--on-inv-2:#7D818A;--on-inv-3:#4A4E57;--white-a85:rgba(255,255,255,0.08);
- --acc:#FF8A1F;--acc-dark:#FFA552;--acc-deep:#FFC48A;--acc-night:#FFE3C7;--acc-light:#9A5418;--acc-light-2:#6B3B12;
- --acc-soft-2:#4A2A0E;--acc-soft-3:#3D230C;--acc-soft-4:#331E0B;--acc-soft:#2B1A0A;
- --block-soft:#201B16;--block-soft-2:#1A1714;--on-acc:#0B0D10;--on-acc-2:rgba(11,13,16,0.68);--on-acc-fill:rgba(11,13,16,0.12);
- --warn:#FF5C5C;--warn-dark:#FF7A7A;--warn-dark-2:#FF9999;--warn-light:#FF5C5C;--warn-soft:#3A1C1C;--warn-soft-2:#331A1A;
- --flow:var(--acc);--grid-ink:#8B8F98
+ --acc:#FF8A1F;--acc-text:#C2560A;--acc-dark:#F07A10;--acc-deep:#B45309;--acc-night:#7C2D12;--acc-light:#FFC28A;--acc-light-2:#FFE0C2;
+ --acc-soft-2:#FFEBD6;--acc-soft-3:#FFF1E3;--acc-soft-4:#FFF5EB;--acc-soft:#FFF8F1;
+ --block-soft:#FFEEDD;--block-soft-2:#FFF7EE;--on-acc:#0B0D10;--on-acc-2:rgba(11,13,16,0.68);--on-acc-fill:rgba(11,13,16,0.12);
+ --warn:#C81E1E;--warn-dark:#B91C1C;--warn-dark-2:#991B1B;--warn-light:#F59E9E;--warn-soft:#FDECEC;--warn-soft-2:#FEF2F2;
+ --inv:#1F1A14;--inv-2:#2B241C;--inv-line:#40362A;
+ --flow:var(--acc);--grid-ink:#C2560A
 }
-/* 카본 라임: 검정 + 형광 라임. 가장 하이테크, 포인트는 아주 아껴서 */
+/* 라임: 흰 바탕 + 라임 블록. 글자 포인트는 진한 올리브, 진한 바탕은 올리브 블랙 */
 :root[data-theme="lime"]{
- --bg:#0E0F12;--panel:#17191E;--panel-2:#1B1D23;--panel-3:#15171B;
- --line:#24272E;--line-2:#2C3038;--line-3:#353A43;--line-4:#454B56;
- --ink:#EDEEF0;--ink-3:#E2E3E6;--ink-4:#D1D3D8;--ink-5:#BFC2C8;--ink-6:#B0B3BA;
- --mute:#8B8F98;--mute-2:#787C85;--mute-3:#6A6E77;--faint:#62666F;--slate:#23262D;
- --ink-a08:rgba(237,238,240,0.08);--ink-a09:rgba(237,238,240,0.10);--ink-a12:rgba(0,0,0,0.4);--ink-a18:rgba(237,238,240,0.2);
- --ink-a55:rgba(0,0,0,0.7);--ink-a72:rgba(0,0,0,0.8);--ink-a75:rgba(0,0,0,0.8);
- --inv:#08090B;--inv-2:#131418;--inv-line:#2A2D34;--on-inv:#EDEEF0;--on-inv-2:#7D818A;--on-inv-3:#4A4E57;--white-a85:rgba(255,255,255,0.08);
- --bg:#0A0A0A;--panel:#141414;--panel-2:#171717;--panel-3:#121212;--line:#222222;--line-2:#2A2A2A;--line-3:#333333;--line-4:#444444;
- --acc:#C6F432;--acc-dark:#D4F76A;--acc-deep:#E2FA9C;--acc-night:#F0FDCE;--acc-light:#6E8A1B;--acc-light-2:#4A5D13;
- --acc-soft-2:#2E3A0C;--acc-soft-3:#26300B;--acc-soft-4:#20280A;--acc-soft:#1B2209;
- --block-soft:#171A11;--block-soft-2:#13150F;--on-acc:#0B0D10;--on-acc-2:rgba(11,13,16,0.68);--on-acc-fill:rgba(11,13,16,0.12);
- --flow:var(--acc);--grid-ink:#C6F432
+ --acc:#C6F432;--acc-text:#4D7C0F;--acc-dark:#B5E31F;--acc-deep:#4D7C0F;--acc-night:#365314;--acc-light:#DDF88A;--acc-light-2:#EEFBC2;
+ --acc-soft-2:#F2FCD3;--acc-soft-3:#F5FDDF;--acc-soft-4:#F8FEE9;--acc-soft:#FAFEF0;
+ --block-soft:#EFFAC9;--block-soft-2:#F7FDE4;--on-acc:#0B0D10;--on-acc-2:rgba(11,13,16,0.68);--on-acc-fill:rgba(11,13,16,0.12);
+ --inv:#161B0B;--inv-2:#222A12;--inv-line:#36421D;
+ --flow:var(--acc);--grid-ink:#4D7C0F
 }
 /* 에메랄드: 밝은 종이 + 깊은 초록. 차분하고 고급스러움, 흐름 선은 초록→민트 */
 :root[data-theme="emerald"]{
@@ -364,21 +345,15 @@ body:has(.jo-quick){padding-bottom:64px}
  --inv:#2A0F18;--inv-2:#3A1623;--inv-line:#562437;
  --flow:var(--acc);--grid-ink:#7A1F3D
 }
-/* 바이올렛: 히어로가 보라 그라데이션, 나머지는 흰 바탕. 흐름 선도 같은 그라데이션 */
+/* 바이올렛: 흰 바탕 + 보라. 히어로는 아주 옅은 보라 그라데이션, 흐름 선은 보라→분홍 */
 :root[data-theme="violet"]{
  --acc:#7C3AED;--acc-dark:#6D28D9;--acc-deep:#5B21B6;--acc-night:#3B0F7A;--acc-light:#B9A1F5;--acc-light-2:#DDD0FB;
  --acc-soft-2:#E9E0FD;--acc-soft-3:#EEE7FE;--acc-soft-4:#F2EDFE;--acc-soft:#F5F1FF;
  --block-soft:#EFE8FE;--block-soft-2:#F5F1FF;
  --inv:#1E1240;--inv-2:#2A1A58;--inv-line:#3E2A78;
  --flow:linear-gradient(90deg,#4C1D95,#8B5CF6 60%,#EC4899);
- --hero-bg:linear-gradient(120deg,#1E1240 0%,#4C1D95 55%,#8B5CF6 100%);--grid-ink:#FFFFFF
+ --hero-bg:linear-gradient(120deg,#FFFFFF 0%,#F3EDFF 55%,#E6DBFD 100%);--grid-ink:#7C3AED
 }
-:root[data-theme="violet"] .jo-hero{color:#FFFFFF}
-:root[data-theme="violet"] .jo-hero [style*="color: var(--mute)"]{color:rgba(255,255,255,0.78)!important}
-:root[data-theme="violet"] .jo-hero a[href="schedule.html"]{color:#FFFFFF!important}
-:root[data-theme="violet"] .jo-hero a[href="apply.html"]{background:#FFFFFF!important;color:var(--acc)!important}
-:root[data-theme="violet"] .jo-swap>span:last-child{color:#F0ABFC}
-:root[data-theme="violet"] .jo-hero::after{opacity:.5}
 /* 색 블록 링크: 마우스를 올리면 조금 진해집니다 (움직임 없음) */
 .blk-link{transition:filter .15s}
 .blk-link:hover{filter:brightness(0.92);color:var(--on-block)}
