@@ -194,3 +194,10 @@ html:has(> body.p-index),body.p-index{overflow-x:clip}
 .jo-quick a span:last-child{margin-left:auto;color:var(--mute)}
 .jo-quick a:hover{background:var(--acc-soft);color:var(--ink)}
 .jo-quick a:focus-visible{outline:2px solid var(--bg)!important;outline-offset:2px!important}
+
+/* 히어로 '조망하다' → 마우스를 올리면 파란 '조경래'. 두 글자를 한 칸에 겹쳐 두어 크기와 줄 간격이 바뀌지 않습니다. */
+.jo-swap{display:inline-grid;vertical-align:top}
+.jo-swap>span{grid-area:1/1;transition:opacity .2s ease}
+.jo-swap>span:last-child{color:var(--acc);opacity:0}
+.jo-swap:hover>span:first-child{opacity:0}
+.jo-swap:hover>span:last-child{opacity:1}
