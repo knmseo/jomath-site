@@ -206,3 +206,6 @@ html:has(> body.p-index),body.p-index{overflow-x:clip}
 .jo-name{display:block;padding:10px 16px;border-radius:inherit;color:var(--bg)!important;font-size:16px;font-weight:800;outline:none!important;transition:background-color .15s}
 .jo-name:hover{background:var(--ink-4)}
 .jo-name:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px!important}
+
+/* 홈 히어로: 넓은 화면에서는 사진·수강생 바로가기가 왼쪽, 문구가 오른쪽. 휴대폰은 문구가 먼저. */
+@media (min-width: 960px){ .jo-hero>div:last-child{order:-1} }
