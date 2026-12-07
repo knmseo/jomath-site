@@ -237,3 +237,24 @@ body:has(.jo-quick){padding-bottom:64px}
 .jo-notice-date{flex:none;color:var(--mute-2);font-size:13px}
 .jo-notice-more{flex:none;margin-left:auto;color:var(--mute);font-size:13px}
 @media (max-width: 900px){ .jo-notice-in{padding:10px 16px} .jo-notice-date{display:none} }
+
+/* 커리큘럼: 교재 Potential. 표지는 색 블록 + 위로 쌓이는 계단(잠재력이 올라가는 모양) */
+.pt-intro{flex:1 1 300px;display:flex;flex-direction:column;gap:12px}
+.pt-wrap{flex:2 1 560px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.pt-book{position:relative;flex:none;width:200px;aspect-ratio:3/4;background:var(--acc);border-radius:var(--r-sm) var(--r-md) var(--r-md) var(--r-sm);color:var(--bg);overflow:hidden;display:flex;flex-direction:column;padding:20px 18px 0 30px;box-sizing:border-box}
+.pt-spine{position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--acc-deep)}
+.pt-brand{font-size:11px;font-weight:700;letter-spacing:.02em;opacity:.8}
+.pt-title{margin-top:10px;font-size:30px;font-weight:800;letter-spacing:-0.04em;line-height:1}
+.pt-steps{position:absolute;left:30px;right:18px;bottom:0;height:46%;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;align-items:end}
+.pt-steps i{display:block;background:var(--bg);border-radius:2px 2px 0 0;animation:growy .6s cubic-bezier(.2,.7,.2,1) backwards;transform-origin:bottom}
+.pt-steps i:nth-child(1){height:18%;opacity:.35}
+.pt-steps i:nth-child(2){height:34%;opacity:.5;animation-delay:.08s}
+.pt-steps i:nth-child(3){height:52%;opacity:.65;animation-delay:.16s}
+.pt-steps i:nth-child(4){height:72%;opacity:.82;animation-delay:.24s}
+.pt-steps i:nth-child(5){height:96%;animation-delay:.32s}
+.pt-rows{flex:1 1 260px;display:flex;flex-direction:column}
+.pt-row{display:flex;flex-direction:column;gap:4px;padding:18px 0;border-top:1px solid var(--line)}
+.pt-row:last-child{border-bottom:1px solid var(--line)}
+.pt-name{font-size:18px;font-weight:700}
+.pt-meta{font-size:15px;color:var(--mute)}
+@media (max-width: 900px){ .pt-book{width:150px} .pt-title{font-size:23px} }
