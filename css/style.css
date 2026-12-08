@@ -141,14 +141,19 @@ img{display:block;max-width:100%}
 .statement span{color:var(--faint)}
 .statement em{font-style:normal;color:var(--red)}
 
-/* ===== 홈: 바로가기 (2 × 2 카드, 호버 효과 없음) ===== */
+/* ===== 홈: 바로가기 (2 × 2 카드, 올리면 테두리·화살표가 바뀝니다. 위치는 그대로) ===== */
 .links4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .links4 a{border-radius:var(--r-card);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:28px;display:flex;flex-direction:column;gap:12px;min-height:240px;border-top:3px solid var(--red)}
 .links4 .n{font-family:var(--f-mono);font-size:13px;color:var(--red)}
 .links4 .t{font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em}
 .links4 .b{font-size:16px;color:var(--mute);max-width:440px}
 .links4 .go{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
-.links4 .go i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-style:normal}
+.links4 .go i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;transition:transform .3s var(--ease)}
+.links4 a{transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
+.links4 a:hover,.links4 a:focus-visible{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.links4 a:hover .go i,.links4 a:focus-visible .go i{transform:rotate(45deg)}
+.links4 a:hover .go,.links4 a:focus-visible .go{color:var(--red)}
+@media (prefers-reduced-motion: reduce){.links4 a,.links4 .go i{transition:none}}
 @media (max-width: 960px){.links4{grid-template-columns:1fr}.links4 a{min-height:0;padding:22px}}
 
 /* ===== 카드 목록 (공지 등) ===== */
