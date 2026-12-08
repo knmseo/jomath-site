@@ -49,7 +49,7 @@ img{display:block;max-width:100%}
 .nav-links a{padding:8px 12px;border-radius:var(--r-pill);color:var(--ink-3);transition:background-color .15s,color .15s}
 .nav-links a:hover{background:var(--paper-2);color:var(--ink)}
 .nav-links a[aria-current]{color:var(--ink);font-weight:700}
-.nav-links a[aria-current]::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:middle}
+
 .nav-right{display:flex;align-items:center;gap:8px}
 .nav-user{font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
 .nav-user b{font-weight:700;color:var(--ink)}
@@ -95,6 +95,12 @@ img{display:block;max-width:100%}
 .hero-photo .name::after{content:"↗";color:var(--red)}
 .hero-photo a{display:block;height:100%}
 .hero-lead{font-size:clamp(18px,1.6vw,22px);line-height:1.65;color:var(--ink-3)}
+.hero-notice{display:flex;align-items:center;gap:12px;font-size:14px;padding-top:20px;border-top:1px solid var(--line);max-width:520px}
+.hero-notice .tag{font-size:12px;font-weight:600;color:#fff;background:var(--red);padding:3px 9px;border-radius:var(--r-pill);flex:none}
+.hero-notice b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-notice .date,.hero-notice .more{font-family:var(--f-mono);font-size:12px;color:var(--faint);white-space:nowrap}
+.hero-notice .more{margin-left:auto}
+.hero-notice:hover b{text-decoration:underline;text-underline-offset:3px}
 .hero-act .btn-line .dot{background:var(--paper-2);color:var(--mute)}
 .hero-act{display:flex;flex-wrap:wrap;gap:8px}
 .hero-act{flex-wrap:nowrap}
@@ -133,27 +139,17 @@ img{display:block;max-width:100%}
 /* ===== 홈: 큰 문장 ===== */
 .statement{font-size:clamp(32px,4.6vw,68px);font-weight:700;letter-spacing:-0.045em;line-height:1.14;max-width:1100px}
 .statement span{color:var(--faint)}
+.statement em{font-style:normal;color:var(--red)}
 
-/* ===== 홈: 바로가기 (가로로 펼쳐지는 카드) ===== */
-.fold{display:flex;gap:10px;height:440px}
-.fold a{position:relative;flex:1;min-width:0;border-radius:var(--r-card);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:flex-grow .5s var(--ease),background-color .3s;display:flex;flex-direction:column;justify-content:space-between;padding:24px}
-.fold a.open{flex:3.2;background:var(--ink);color:var(--on-ink);box-shadow:none}
-.fold .n{font-family:var(--f-mono);font-size:12px;color:var(--faint)}
-.fold a.open .n{color:var(--red)}
-.fold .t{font-size:22px;font-weight:800;letter-spacing:0;writing-mode:vertical-rl;text-orientation:upright;align-self:flex-start;white-space:nowrap;transition:opacity .2s}
-.fold a.open .t{writing-mode:horizontal-tb;letter-spacing:-0.03em;font-size:clamp(28px,3vw,40px)}
-.fold .b{font-size:16px;color:var(--on-ink-2);max-width:360px;opacity:0;transition:opacity .3s .15s;display:none}
-.fold a.open .b{display:block;opacity:1}
-.fold .go{display:none;align-items:center;gap:10px;font-size:14px;font-weight:600}
-.fold .go i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-style:normal}
-.fold a.open .go{display:inline-flex}
-@media (max-width: 960px){
-  .fold{flex-direction:column;height:auto}
-  .fold a{flex:none!important;background:var(--card)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)!important;padding:20px;gap:8px}
-  .fold .t{writing-mode:horizontal-tb;letter-spacing:-0.03em;font-size:22px}
-  .fold .b{display:block;opacity:1;color:var(--mute)}
-  .fold .go{display:inline-flex}
-}
+/* ===== 홈: 바로가기 (2 × 2 카드, 호버 효과 없음) ===== */
+.links4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.links4 a{border-radius:var(--r-card);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:28px;display:flex;flex-direction:column;gap:12px;min-height:240px;border-top:3px solid var(--red)}
+.links4 .n{font-family:var(--f-mono);font-size:13px;color:var(--red)}
+.links4 .t{font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em}
+.links4 .b{font-size:16px;color:var(--mute);max-width:440px}
+.links4 .go{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.links4 .go i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-style:normal}
+@media (max-width: 960px){.links4{grid-template-columns:1fr}.links4 a{min-height:0;padding:22px}}
 
 /* ===== 카드 목록 (공지 등) ===== */
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -185,7 +181,7 @@ img{display:block;max-width:100%}
 .quick .mono{color:var(--on-ink-2)}
 .quick a{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--r-pill);font-size:14px;font-weight:600;background:var(--ink-2);transition:background-color .15s}
 .quick a:hover{background:var(--red)}
-.quick a i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.quick a i{display:none}
 .quick a:hover i{background:#fff}
 @media (max-width: 960px){.quick{left:12px;right:12px;bottom:12px;justify-content:space-between}.quick a{flex:1;justify-content:center}body{padding-bottom:76px}}
 
@@ -202,12 +198,12 @@ img{display:block;max-width:100%}
 .tabs button{min-height:40px;padding:0 18px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--mute);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background-color .15s,color .15s}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--on-ink)}
-.tabs button[aria-selected="true"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+
 
 /* ===== 커리큘럼: 로드맵 ===== */
 .road{background:var(--card);border-radius:var(--r-card);box-shadow:inset 0 0 0 1px var(--line);padding:28px}
 .road-line{position:relative;height:3px;background:var(--ink);border-radius:2px;margin:18px 0 10px;transform-origin:left;animation:draw .8s var(--ease) .1s backwards}
-.road-line::after{content:"";position:absolute;right:-2px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--red);transform:translateY(-50%)}
+
 @keyframes draw{from{transform:scaleX(0)}}
 .road-seg{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:8px;margin-bottom:22px}
 .road-seg i{height:8px;border-radius:4px;background:var(--paper-3);transform-origin:left;animation:draw .5s var(--ease) backwards}

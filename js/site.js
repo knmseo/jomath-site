@@ -52,14 +52,6 @@
   });
   Auth.on(paintAuth); paintAuth(Auth.user());
 
-  // ----- 홈: 메뉴 아래 최신 공지 한 줄 -----
-  if (body.dataset.page === 'home' && window.NOTICES) {
-    const n = NOTICES[0];
-    const strip = document.createElement('div');
-    strip.className = 'strip';
-    strip.innerHTML = `<a href="notice.html"><span class="tag">공지사항</span><b>${esc(n[1])}</b><span class="date">${esc(n[2])}</span><span class="more">전체 보기 →</span></a>`;
-    menu.after(strip);
-  }
 
   // ----- 왼쪽 눈금자 (64px마다 숫자) -----
   const ruler = document.createElement('div');
