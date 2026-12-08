@@ -29,7 +29,7 @@
   const links = PAGES.map(([h, t]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   const nav = document.createElement('header');
   nav.className = 'nav';
-  nav.innerHTML = `<div class="nav-in"><a class="logo" href="index.html">${esc(SITE.name)}<i></i></a><nav class="nav-links" aria-label="주 메뉴">${links}</nav>
+  nav.innerHTML = `<div class="nav-in"><a class="logo" href="index.html">${esc(SITE.name)}</a><nav class="nav-links" aria-label="주 메뉴">${links}</nav>
     <div class="nav-right"><span class="nav-auth"></span><a class="btn btn-ink btn-sm" href="apply.html">수강 신청<span class="dot">↗</span></a>
     <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14M5 15h14"/></svg></button></div></div>`;
   body.prepend(nav);
@@ -79,7 +79,7 @@
   // ----- 푸터 -----
   const foot = document.createElement('footer');
   foot.className = 'foot';
-  foot.innerHTML = `<div class="foot-in"><div style="display:flex;flex-direction:column;gap:8px"><span class="logo">${esc(SITE.name)}<i></i></span><span>${esc(SITE.address)}</span><a href="tel:${SITE.contact.replace(/[^0-9]/g, '')}">${esc(SITE.contact)}</a></div>
+  foot.innerHTML = `<div class="foot-in"><div style="display:flex;flex-direction:column;gap:8px"><span class="logo">${esc(SITE.name)}</span><span>${esc(SITE.address)}</span><a href="tel:${SITE.contact.replace(/[^0-9]/g, '')}">${esc(SITE.contact)}</a></div>
     <nav aria-label="하단 메뉴">${PAGES.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="apply.html">수강 신청</a></nav>
     <div class="mono"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>고등수학 · 내신 · 수능</span></div></div>`;
   body.append(foot);
