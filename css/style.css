@@ -103,10 +103,10 @@ img{display:block;max-width:100%}
 .hero-notice:hover b{text-decoration:underline;text-underline-offset:3px}
 .hero-act .btn-line .dot{background:var(--paper-2);color:var(--mute)}
 .hero-act{display:flex;flex-wrap:wrap;gap:8px}
-.hero-act{flex-wrap:nowrap}
+.hero-act{flex-wrap:nowrap;justify-content:flex-end}
 .hero-act .btn{min-height:46px;font-size:15px;padding-left:18px;gap:10px}
 .hero-act .btn .dot{width:34px;height:34px}
-@media (max-width: 960px){.hero{padding-bottom:40px}.hero-act{flex-wrap:wrap}}
+@media (max-width: 960px){.hero{padding-bottom:40px}.hero-act{flex-wrap:wrap;justify-content:flex-start}}
 .hero-title{font-size:clamp(54px,5.9vw,104px);font-weight:800;letter-spacing:-0.06em;line-height:.98}
 .swap{display:inline-grid;vertical-align:top}
 .swap>span{grid-area:1/1;transition:opacity .6s cubic-bezier(.4,0,.2,1),filter .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1)}
