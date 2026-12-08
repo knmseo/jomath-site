@@ -125,79 +125,9 @@ img{display:block;max-width:100%}
 .sec-title .r{color:var(--red)}
 @media (max-width: 960px){.sec{padding-block:80px}.sec-head{margin-bottom:32px}}
 
-/* ===== 홈: 수업 한 번의 흐름 (스크롤하면 단계가 진행됩니다) ===== */
-.story{position:relative;height:420vh}
-.story-pin{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));display:grid;grid-template-columns:minmax(260px,360px) 1fr;grid-template-rows:auto 1fr auto;gap:24px 48px;padding-top:28px;padding-bottom:32px}
-.story-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start;color:var(--mute)}
-.story-pct{font-family:var(--f-mono);font-size:clamp(40px,5vw,72px);font-weight:500;letter-spacing:-0.04em;color:var(--line-3);line-height:1}
-.story-pct span{font-size:.35em}
-.story-pct b{font-weight:500;color:var(--ink)}
-.story-text{grid-column:1;grid-row:3;display:grid}
-.story-step{grid-area:1/1;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(12px);transition:opacity .4s var(--ease),transform .4s var(--ease);pointer-events:none}
-.story-step.on{opacity:1;transform:none;pointer-events:auto}
-.story-step .count{color:var(--faint)}
-.story-step .count b{color:var(--red);font-weight:500}
-.story-step h3{font-size:clamp(30px,3.2vw,44px);font-weight:800}
-.story-step p{font-size:17px;color:var(--ink-3)}
-.story-skip{font-family:var(--f-mono);font-size:12px;color:var(--mute);align-self:end}
-.story-skip:hover{color:var(--ink)}
-.story-stage{grid-column:2;grid-row:2/4;position:relative;border-radius:var(--r-card);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
-.story-bar{position:absolute;left:0;right:0;top:0;height:3px;background:var(--paper-3)}
-.story-bar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--red)}
-.layer{position:absolute;inset:0;display:grid;place-items:center;padding:40px;opacity:0;transition:opacity .45s var(--ease)}
-.layer.on{opacity:1}
-/* 01 개념: 축과 곡선이 그려집니다 */
-.l1 svg{width:min(560px,90%);height:auto;overflow:visible}
-.l1 .axis{stroke:var(--ink);stroke-width:1.5}
-.l1 .curve{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--s,0));transition:stroke-dashoffset .1s linear}
-.l1 .asym{stroke:var(--ink-3);stroke-width:1.2;stroke-dasharray:6 6;opacity:calc(var(--s,0)*2 - .6)}
-.l1 text{font-family:var(--f-mono);font-size:13px;fill:var(--mute)}
-.l1 .lbl{fill:var(--red);opacity:calc(var(--s,0)*2 - 1)}
-/* 02 문제 풀이: 기본 → 고난도 카드가 차례로 쌓입니다 */
-.l2 .probs{display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:12px}
-.prob{background:#fff;border-radius:12px;box-shadow:0 1px 0 var(--line),inset 0 0 0 1px var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;min-height:110px;opacity:.12;transform:translateY(8px);transition:opacity .35s,transform .35s var(--ease)}
-.prob.on{opacity:1;transform:none}
-.prob .mono{color:var(--faint)}
-.prob i{display:block;height:6px;border-radius:3px;background:var(--paper-3)}
-.prob i:nth-of-type(2){width:70%}
-.prob .lv{margin-top:auto;font-family:var(--f-mono);font-size:11px;display:flex;gap:3px}
-.prob .lv b{width:14px;height:6px;border-radius:2px;background:var(--paper-3)}
-.prob .lv b.f{background:var(--ink)}
-.prob.hard .lv b.f{background:var(--red)}
-/* 03 단원 시험: 20문항 채점 칸이 채워집니다 */
-.l3 .sheet{background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);padding:24px;width:min(520px,100%);display:flex;flex-direction:column;gap:16px}
-.l3 .sheet-top{display:flex;justify-content:space-between;color:var(--mute)}
-.l3 .score{font-size:56px;font-weight:800;letter-spacing:-0.04em;line-height:1}
-.l3 .score small{font-size:15px;color:var(--mute);font-weight:500;letter-spacing:0;margin-left:8px}
-.marks{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
-.mark{height:36px;border-radius:8px;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;background:var(--paper-2);color:var(--faint);transition:background-color .2s,color .2s}
-.mark.ok{background:var(--ink);color:var(--on-ink)}
-.mark.no{background:var(--red);color:#fff}
-/* 04 리포트: 학부모님께 가는 메시지 */
-.l4 .msg{width:min(380px,100%);background:#fff;border-radius:22px;box-shadow:0 30px 60px -30px var(--ink-a16),inset 0 0 0 1px var(--line);padding:18px;display:flex;flex-direction:column;gap:12px;transform:translateY(calc((1 - var(--s,0)) * 40px));opacity:calc(var(--s,0)*1.6)}
-.l4 .from{display:flex;align-items:center;gap:10px;color:var(--mute)}
-.l4 .from b{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:12px}
-.l4 .bubble{background:var(--paper);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:15px}
-.l4 .bubble .big{font-size:28px;font-weight:800;letter-spacing:-0.03em}
-.l4 .chips{display:flex;flex-wrap:wrap;gap:6px}
+/* 칩 (커리큘럼 등) */
 .chip{font-size:13px;padding:5px 10px;border-radius:var(--r-pill);background:var(--paper-2);color:var(--ink-3)}
 .chip.red{background:var(--red-tint);color:var(--red-2)}
-@media (max-width: 960px){
-  .story{height:auto}
-  .story-pin{position:static;height:auto;grid-template-columns:1fr;display:flex;flex-direction:column}
-  .story-top .story-pct,.story-skip,.story-bar{display:none}
-  .story-text{display:none}
-  .story-stage{display:flex;flex-direction:column;gap:12px;background:none;box-shadow:none;overflow:visible}
-  .layer{position:relative;opacity:1;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:14px;--s:1}
-  .layer::before{content:attr(data-step);font-family:var(--f-mono);font-size:12px;color:var(--red)}
-  .layer::after{content:attr(data-title);order:-1;font-size:24px;font-weight:800;letter-spacing:-0.03em}
-  .layer>*{background:var(--card);border-radius:var(--r-card);box-shadow:inset 0 0 0 1px var(--line);padding:20px}
-  .l2 .probs{grid-template-columns:repeat(2,1fr)}
-  .prob{opacity:1;transform:none}
-  .l4 .msg{transform:none;opacity:1}
-  .mark{height:28px;font-size:10px}
-}
 
 /* ===== 홈: 큰 문장 ===== */
 .statement{font-size:clamp(32px,4.6vw,68px);font-weight:700;letter-spacing:-0.045em;line-height:1.14;max-width:1100px}
