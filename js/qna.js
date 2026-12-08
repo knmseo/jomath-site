@@ -14,11 +14,13 @@
     drawTabs();
     const list = all().filter((x) => (tab === 'all' || (tab === 'done' ? !!x.answer : !x.answer)) && (!q || (x.title + x.body).includes(q)));
     $('q-list').innerHTML = list.length ? list.map((x, i) => `<div class="item${open === i ? ' open' : ''}"><button type="button" aria-expanded="${open === i}" data-i="${i}"><span class="tag ${x.answer ? 'ink' : 'red'}">${x.answer ? '답변 완료' : '답변 대기'}</span><span class="ttl">${esc(x.title)}<small>${esc(x.cls)} · ${esc(x.date)} · ${esc(x.who)}</small></span><span class="meta"></span><span class="chev" aria-hidden="true">+</span></button>
-      <div class="body">${esc(x.body)}${x.answer ? `<div class="answer"><i>조</i><div><b>조경래 선생님</b>${esc(x.answer)}</div></div>` : '<div class="answer wait">선생님 답변을 기다리고 있어요. 답변이 달리면 문자로 알려드려요.</div>'}</div></div>`).join('') : '<p class="empty">조건에 맞는 질문이 없어요.</p>';
+      <div class="body"><div><div class="in">${esc(x.body)}${x.answer ? `<div class="answer"><i>조</i><div><b>조경래 선생님</b>${esc(x.answer)}</div></div>` : '<div class="answer wait">선생님 답변을 기다리고 있어요. 답변이 달리면 문자로 알려드려요.</div>'}</div></div></div></div>`).join('') : '<p class="empty">조건에 맞는 질문이 없어요.</p>';
   }
   $('q-tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; open = -1; draw(); } });
   $('q-search').addEventListener('input', (e) => { q = e.target.value.trim(); open = -1; draw(); });
-  $('q-list').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) { const i = +b.dataset.i; open = open === i ? -1 : i; draw(); } });
+  // 펼치기/접기: 다시 그리지 않고 클래스만 바꿔서 부드럽게 열리고 닫힙니다
+  $('q-list').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; const i = +b.dataset.i; open = open === i ? -1 : i;
+    $('q-list').querySelectorAll('.item').forEach((it, j) => { it.classList.toggle('open', j === open); it.firstElementChild.setAttribute('aria-expanded', j === open); }); });
   // 질문 쓰기
   const box = $('q-compose');
   function drawCls() { $('q-cls').innerHTML = CLS.map((c) => `<button type="button" aria-pressed="${c === cls}" data-c="${c}">${c}</button>`).join(''); }
