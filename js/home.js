@@ -13,7 +13,7 @@
     fold.addEventListener('focusin', (e) => { const a = e.target.closest('a'); if (a) pick(a); });
   }
 
-  // 수업 흐름: 스크롤 위치(0~1)에 따라 4단계를 보여 줍니다
+  // 수업 흐름: 스크롤 위치(0~1)에 따라 4단계를 보여 줍니다 (시험 → 개념 → 풀이 → 리포트)
   const story = document.getElementById('story');
   if (!story) return;
   const steps = story.querySelectorAll('.story-step');
@@ -23,6 +23,7 @@
   const marks = story.querySelector('.marks');
   const sc = story.querySelector('.sc');
   const probs = story.querySelectorAll('.prob');
+  const graph = story.querySelector('.l1'), report = story.querySelector('.l4');
   const WRONG = [4, 9, 17];
   marks.innerHTML = Array.from({ length: 20 }, (_, i) => `<span class="mark">${i + 1}</span>`).join('');
   const cells = marks.querySelectorAll('.mark');
@@ -33,14 +34,14 @@
   function paint(step, s) {
     steps.forEach((el, i) => el.classList.toggle('on', i === step));
     layers.forEach((el, i) => { el.classList.toggle('on', i === step); });
-    layers[0].style.setProperty('--s', step > 0 ? 1 : Math.min(1, s * 1.4).toFixed(3));
-    const nP = step > 1 ? 6 : step === 1 ? Math.ceil(s * 6.5) : 0;
+    graph.style.setProperty('--s', step > 1 ? 1 : step === 1 ? Math.min(1, s * 1.4).toFixed(3) : 0);
+    const nP = step > 2 ? 6 : step === 2 ? Math.ceil(s * 6.5) : 0;
     probs.forEach((p, i) => p.classList.toggle('on', i < nP));
-    const nM = step > 2 ? 20 : step === 2 ? Math.min(20, Math.floor(s * 24)) : 0;
+    const nM = step > 0 ? 20 : Math.min(20, Math.floor(s * 24));
     let ok = 0;
     cells.forEach((c, i) => { const n = i + 1, show = i < nM, bad = WRONG.includes(n); c.className = 'mark' + (show ? (bad ? ' no' : ' ok') : ''); if (show && !bad) ok++; });
     sc.textContent = ok;
-    layers[3].style.setProperty('--s', step === 3 ? Math.min(1, s * 1.6).toFixed(3) : 0);
+    report.style.setProperty('--s', step === 3 ? Math.min(1, s * 1.6).toFixed(3) : 0);
   }
   function update() {
     if (mobile.matches || still.matches) { if (last !== 99) { last = 99; steps.forEach((e) => e.classList.add('on')); paint(3, 1); layers.forEach((l) => { l.classList.add('on'); l.style.setProperty('--s', 1); }); probs.forEach((p) => p.classList.add('on')); } return; }

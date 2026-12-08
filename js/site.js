@@ -79,7 +79,7 @@
   // ----- 푸터 -----
   const foot = document.createElement('footer');
   foot.className = 'foot';
-  foot.innerHTML = `<div class="foot-in"><div style="display:flex;flex-direction:column;gap:8px"><span class="logo">${esc(SITE.name)}<i></i></span><span>${esc(SITE.address)}</span><span>${esc(SITE.contact)}</span></div>
+  foot.innerHTML = `<div class="foot-in"><div style="display:flex;flex-direction:column;gap:8px"><span class="logo">${esc(SITE.name)}<i></i></span><span>${esc(SITE.address)}</span><a href="tel:${SITE.contact.replace(/[^0-9]/g, '')}">${esc(SITE.contact)}</a></div>
     <nav aria-label="하단 메뉴">${PAGES.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="apply.html">수강 신청</a></nav>
     <div class="mono"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>고등수학 · 내신 · 수능</span></div></div>`;
   body.append(foot);

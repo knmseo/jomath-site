@@ -2,7 +2,7 @@
 (function () {
   const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
   const F = [['all', '전체']].concat(GRADES);
-  const H0 = 10, H1 = 22, PX = 60;
+  const H0 = 9, H1 = 22, PX = 60;
   const toH = (t) => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
   const tabs = document.getElementById('sch-tabs'), week = document.getElementById('week'), tbody = document.getElementById('cls');
   let f = 'all';
