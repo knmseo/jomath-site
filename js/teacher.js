@@ -1,4 +1,4 @@
-// 선생님 화면: 수강 신청 확인 → 반 배정·가입 코드 발급, 질문 답변, 학생 반 변경, 반별 재생목록 연결.
+// 선생님 화면: 수강 신청 확인 → 반 배정·가입 코드 발급(학생이 가입하면 신청은 목록에서 빠짐), 질문 답변, 학생 반 변경·삭제, 반별 재생목록 연결.
 // 권한은 서버(DB 규칙)가 확인합니다. 이 화면은 선생님 계정이 아니면 아무 데이터도 받지 못합니다.
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -83,7 +83,7 @@
     if (!data.length) return fail('아직 가입한 학생이 없어요. 가입 코드를 발급해 주세요.');
     body().innerHTML = `<div class="t-list">${data.map((p) => `<div class="t-row" data-id="${p.id}">
       <div class="t-main"><b>${esc(p.name)}</b><span class="mono">아이디 ${esc(p.login_id || '')} · ${d8(p.created_at)} 가입</span></div>
-      <select class="input t-sel" data-move aria-label="반">${clsOpts(p.cls)}</select><span class="mono t-ok" hidden>저장됨</span></div>`).join('')}</div>`;
+      <select class="input t-sel" data-move aria-label="반">${clsOpts(p.cls)}</select><span class="mono t-ok" hidden>저장됨</span><button class="btn-plain" type="button" data-delstu>학생 삭제</button></div>`).join('')}</div>`;
   }
 
   // ----- 재생목록 -----
@@ -121,6 +121,14 @@
       const { error } = await sb.from('questions').update({ answer: a || null }).eq('id', +row.dataset.id);
       if (error) return alert('저장하지 못했어요.');
       flash(row); const tag = row.querySelector('.tag'); tag.className = 'tag ' + (a ? 'ink' : 'red'); tag.textContent = a ? '답변 완료' : '답변 대기'; t.firstChild.textContent = a ? '답변 수정' : '답변 등록';
+    }
+    if (t.matches('[data-delstu]')) {
+      const nm = row.querySelector('.t-main b').textContent;
+      if (!confirm(`${nm} 학생 계정을 삭제할까요?\n로그인할 수 없게 되고, 이 학생이 남긴 질문도 함께 지워집니다. 되돌릴 수 없습니다.`)) return;
+      t.disabled = true;
+      const { error } = await sb.rpc('delete_student', { p_id: row.dataset.id });
+      if (error) { t.disabled = false; return alert('삭제하지 못했어요.'); }
+      row.remove();
     }
     if (t.matches('[data-delq]')) { if (confirm('이 질문을 삭제할까요?')) { await sb.from('questions').delete().eq('id', +row.dataset.id); qna(); } }
     if (t.matches('[data-savepl]')) {
