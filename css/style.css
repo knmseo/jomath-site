@@ -182,13 +182,18 @@ img{display:block;max-width:100%}
 @media (max-width: 960px){.foot-in{grid-template-columns:1fr}}
 
 /* ===== 수강생 바로가기 (오른쪽 아래 고정) ===== */
-.quick{position:fixed;z-index:35;right:20px;bottom:20px;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:var(--r-pill);background:var(--ink);color:var(--on-ink);box-shadow:0 14px 40px -12px var(--ink-a16)}
-.quick .mono{color:var(--on-ink-2)}
-.quick a{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--r-pill);font-size:14px;font-weight:600;background:var(--ink-2);transition:background-color .15s}
+.quick{position:fixed;z-index:35;right:24px;bottom:24px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;border-radius:var(--r-pill);background:var(--ink);color:var(--on-ink);box-shadow:0 14px 40px -12px var(--ink-a16)}
+.quick .mono{color:var(--on-ink-2);font-size:13px}
+.quick a{display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:var(--r-pill);font-size:16px;font-weight:600;background:var(--ink-2);transition:background-color .15s}
+/* 홈 첫 화면: 사진 아래 자리 (자리 높이를 미리 잡아 두어 옮겨 갈 때 화면이 밀리지 않습니다) */
+.quick-slot{min-height:72px}
+.quick.docked{position:static;width:100%;padding:8px 8px 8px 24px;gap:8px;box-shadow:none}
+.quick.docked .mono{font-size:14px;margin-right:auto}
+.quick.docked a{flex:1;justify-content:center;padding:15px 22px;font-size:17px}
 .quick a:hover{background:var(--red)}
 .quick a i{display:none}
 .quick a:hover i{background:#fff}
-@media (max-width: 960px){.quick{left:12px;right:12px;bottom:12px;justify-content:space-between}.quick a{flex:1;justify-content:center}body{padding-bottom:76px}}
+@media (max-width: 960px){.quick{left:12px;right:12px;bottom:12px;justify-content:space-between;padding:6px 6px 6px 16px}.quick a{flex:1;justify-content:center;padding:12px 14px;font-size:15px}body{padding-bottom:80px}.quick.docked .mono{margin-right:0}}
 
 /* ===== 안쪽 페이지 머리 ===== */
 .page-head{padding-block:56px 64px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
