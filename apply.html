@@ -9,10 +9,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=16">
-<script defer src="js/data.js?v=16"></script>
-<script defer src="js/site.js?v=16"></script>
-<script defer src="js/apply.js?v=16"></script>
+<link rel="stylesheet" href="css/style.css?v=18">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script defer src="js/data.js?v=18"></script>
+<script defer src="js/site.js?v=18"></script>
+<script defer src="js/apply.js?v=18"></script>
 </head>
 <body data-page="apply">
 <main>
@@ -33,6 +34,7 @@
 <div class="field"><label for="a-name">학생 이름</label><input class="input" id="a-name" autocomplete="name"><span class="err-t" id="a-name-err" hidden>학생 이름을 입력해 주세요.</span></div>
 <div class="field"><label>2027년 학년</label><div class="tabs" role="radiogroup" aria-label="학년" id="a-grade"></div></div>
 <div class="field"><label for="a-phone">학부모님 연락처</label><input class="input" id="a-phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"><span class="err-t" id="a-phone-err" hidden></span></div>
+<div class="field"><label class="consent"><input type="checkbox" id="a-ok"> <span><b>개인정보 수집·이용에 동의합니다 (필수)</b><br>수집 항목: 학생 이름, 학년, 학부모님 연락처 · 목적: 상담 연락과 반 배정 · 보유 기간: 신청일로부터 1년 (수강 등록 시 수강 기간 동안)</span></label><span class="err-t" id="a-ok-err" hidden>개인정보 수집·이용에 동의해 주세요.</span></div>
 <button class="btn btn-ink" type="submit" id="a-send" style="justify-content:space-between;background:var(--red)"><span id="a-label">특강 신청하기</span><span class="dot" style="background:#fff;color:var(--red)">↗</span></button>
 </form>
 <div class="done" id="a-done" aria-live="polite"><span class="mono" style="color:var(--red)">접수 완료</span><h3 id="a-done-t"></h3><p id="a-done-b"></p><div><button class="btn-plain" type="button" id="a-again" style="color:var(--on-ink);box-shadow:inset 0 0 0 1px var(--ink-line)">다른 학생 신청하기</button></div></div>

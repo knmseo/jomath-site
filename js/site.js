@@ -14,20 +14,39 @@
   addEventListener('pagehide', () => { try { sessionStorage.setItem(skey, String(scrollY)); } catch (e) {} });
   addEventListener('load', () => { let y = 0; if (navType === 'back_forward') { try { y = +sessionStorage.getItem(skey) || 0; } catch (e) {} } requestAnimationFrame(() => scrollTo(0, y)); });
 
-  // ----- 로그인 (체험용: student / 1234) -----
-  const AKEY = 'jomath_demo_user';
+  // ----- 로그인 (Supabase) -----
+  // Auth.user(): 로그인한 수강생·선생님 { id, name, cls, role } 또는 null. 바뀌면 Auth.on(fn)으로 알려 줍니다.
+  const SB = SITE.supabase || {};
+  const sb = window.supabase && SB.url ? window.supabase.createClient(SB.url, SB.key) : null;
+  window.sb = sb;
+  const MKEY = 'jomath_me';
+  let me = null; try { me = JSON.parse(localStorage.getItem(MKEY) || 'null'); } catch (e) {}
   const Auth = {
-    user() {
-      let u = null; try { u = JSON.parse(localStorage.getItem(AKEY) || 'null'); } catch (e) {}
-      if (u && window.CLASSES && !CLASSES.some((c) => c.name === u.cls)) u.cls = '고2 대수'; // 예전 반 이름으로 저장된 체험 계정
-      return u;
-    },
+    user() { return me; },
     subs: [],
     on(fn) { this.subs.push(fn); },
-    set(u) { try { u ? localStorage.setItem(AKEY, JSON.stringify(u)) : localStorage.removeItem(AKEY); } catch (e) {} this.subs.forEach((f) => f(u)); },
-    open(reason) { openLogin(reason); }
+    set(u) {
+      const same = JSON.stringify(u) === JSON.stringify(me);
+      me = u; try { u ? localStorage.setItem(MKEY, JSON.stringify(u)) : localStorage.removeItem(MKEY); } catch (e) {}
+      if (!same) this.subs.forEach((f) => f(u));
+    },
+    open(reason) { openLogin(reason); },
+    // 학생은 아이디만, 선생님은 이메일로 로그인
+    email(id) { id = id.trim().toLowerCase(); return id.includes('@') ? id : id + '@' + SITE.studentDomain; },
+    async load() {
+      if (!sb) return Auth.set(null);
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return Auth.set(null);
+      const { data: p } = await sb.from('profiles').select('id,name,cls,role').eq('id', session.user.id).maybeSingle();
+      Auth.set(p && p.role !== 'pending' ? { id: p.id, name: p.name, cls: p.cls, role: p.role } : null);
+    },
+    async logout() { if (sb) await sb.auth.signOut(); Auth.set(null); }
   };
   window.Auth = Auth;
+  if (sb) {
+    Auth.ready = Auth.load().catch(() => {});
+    sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'USER_UPDATED') setTimeout(() => Auth.load(), 0); });
+  } else { Auth.ready = Promise.resolve(); Auth.set(null); }
 
   // ----- 상단 메뉴 -----
   const links = PAGES.map(([h, t]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ''}>${t}</a>`).join('');
@@ -47,12 +66,12 @@
 
   function paintAuth(u) {
     $('.nav-auth', nav).innerHTML = u
-      ? `<span class="nav-user"><b>${esc(u.name)}</b><button class="btn-plain" type="button" data-logout>로그아웃</button></span>`
+      ? `<span class="nav-user">${u.role === 'teacher' ? '<a class="btn-plain" href="teacher.html">선생님 화면</a>' : `<b>${esc(u.name)}</b>`}<button class="btn-plain" type="button" data-logout>로그아웃</button></span>`
       : `<button class="btn-plain" type="button" data-login>로그인</button>`;
   }
   nav.addEventListener('click', (e) => {
     if (e.target.closest('[data-login]')) openLogin();
-    if (e.target.closest('[data-logout]')) Auth.set(null);
+    if (e.target.closest('[data-logout]')) Auth.logout();
   });
   Auth.on(paintAuth); paintAuth(Auth.user());
 
@@ -109,12 +128,12 @@
   const modal = document.createElement('div');
   modal.className = 'modal';
   modal.innerHTML = `<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="lg-t">
-    <div class="dialog-head"><div><span class="mono lg-reason">수강생 전용</span><h2 id="lg-t">수강생 로그인</h2></div><button class="x" type="button" aria-label="닫기">×</button></div>
-    <div class="field"><label for="lg-id">아이디</label><input class="input" id="lg-id" autocomplete="username"></div>
+    <div class="dialog-head"><div><span class="mono lg-reason">수강생 전용</span><h2 id="lg-t">로그인</h2></div><button class="x" type="button" aria-label="닫기">×</button></div>
+    <div class="field"><label for="lg-id">아이디</label><input class="input" id="lg-id" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
     <div class="field"><label for="lg-pw">비밀번호</label><input class="input" id="lg-pw" type="password" autocomplete="current-password"></div>
     <span class="err-t lg-err" hidden></span>
-    <button class="btn btn-ink" type="button" style="justify-content:space-between" data-go>로그인<span class="dot">↗</span></button>
-    <p class="hint">체험용입니다. 아이디 <code>student</code>, 비밀번호 <code>1234</code> 로 로그인해 보세요. 실제 계정 정보는 넣지 마세요.</p></div>`;
+    <button class="btn btn-ink" type="button" style="justify-content:space-between" data-go><span class="lg-label">로그인</span><span class="dot">↗</span></button>
+    <p class="hint">처음이면 수강 등록 때 받은 가입 코드로 먼저 <a href="join.html" style="text-decoration:underline;text-underline-offset:3px">가입</a>해 주세요.</p></div>`;
   body.append(modal);
   const lgErr = $('.lg-err', modal);
   function openLogin(reason) {
@@ -125,10 +144,19 @@
   const closeLogin = () => modal.classList.remove('open');
   modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('.x')) closeLogin(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLogin(); });
-  const submit = () => {
+  let busy = false;
+  const submit = async () => {
     const id = $('#lg-id', modal).value.trim(), pw = $('#lg-pw', modal).value;
-    if (id === 'student' && pw === '1234') { Auth.set({ name: '박지호', cls: '고2 대수' }); closeLogin(); $('#lg-pw', modal).value = ''; }
-    else { lgErr.textContent = '아이디 또는 비밀번호가 맞지 않아요.'; lgErr.hidden = false; }
+    const fail = (t) => { lgErr.textContent = t; lgErr.hidden = false; };
+    if (!id || !pw) return fail('아이디와 비밀번호를 입력해 주세요.');
+    if (!sb) return fail('지금은 로그인할 수 없어요. 잠시 후 다시 시도해 주세요.');
+    if (busy) return; busy = true; $('.lg-label', modal).textContent = '확인 중…';
+    const { error } = await sb.auth.signInWithPassword({ email: Auth.email(id), password: pw });
+    if (!error) await Auth.load();
+    busy = false; $('.lg-label', modal).textContent = '로그인';
+    if (error) return fail(/invalid/i.test(error.message) ? '아이디 또는 비밀번호가 맞지 않아요.' : '로그인하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    if (!Auth.user()) { await sb.auth.signOut(); return fail('아직 수강생으로 등록되지 않은 계정이에요. 선생님께 문의해 주세요.'); }
+    closeLogin(); $('#lg-pw', modal).value = ''; lgErr.hidden = true;
   };
   $('[data-go]', modal).addEventListener('click', submit);
   modal.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) submit(); });

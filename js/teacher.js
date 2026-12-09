@@ -1,0 +1,137 @@
+// 선생님 화면: 수강 신청 확인 → 반 배정·가입 코드 발급, 질문 답변, 학생 반 변경, 반별 재생목록 연결.
+// 권한은 서버(DB 규칙)가 확인합니다. 이 화면은 선생님 계정이 아니면 아무 데이터도 받지 못합니다.
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const CLS = CLASSES.map((c) => c.name);
+  const GR = Object.fromEntries(GRADES);
+  const STATUS = [['new', '새 신청'], ['contacted', '상담 중'], ['enrolled', '등록'], ['closed', '종료']];
+  const TABS = [['apps', '수강 신청'], ['codes', '가입 코드'], ['qna', '질문 답변'], ['students', '학생'], ['pl', '재생목록']];
+  let tab = 'apps';
+  const d8 = (t) => { const d = new Date(t); return `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`; };
+  const clsOpts = (sel, g) => CLS.filter((c) => !g || CLASSES.find((x) => x.name === c).g === g || CLASSES.find((x) => x.name === c).g === 'gx')
+    .map((c) => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
+  const body = () => $('t-body');
+  const fail = (msg) => { body().innerHTML = `<p class="empty">${msg || '불러오지 못했어요. 새로고침해 주세요.'}</p>`; };
+  const msgFor = (c) => `[조경래 수학] ${c.student_name} 학생 가입 코드: ${c.code}\n${location.origin}/join.html 에서 가입해 주세요. (${d8(c.expires_at)}까지)`;
+
+  function gate() {
+    const u = Auth.user();
+    const ok = u && u.role === 'teacher';
+    $('t-app').hidden = !ok;
+    $('t-gate').innerHTML = ok ? '' : `<div class="v-note"><span class="mono">선생님 전용</span><h3>선생님 계정으로 로그인해 주세요.</h3><div class="v-note-act"><button class="btn btn-ink" type="button" data-login>로그인<span class="dot">↗</span></button></div></div>`;
+    if (ok) { drawTabs(); show(); }
+  }
+  function drawTabs() { $('t-tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-k="${k}">${t}</button>`).join(''); }
+  $('t-tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; drawTabs(); show(); } });
+  $('t-gate').addEventListener('click', (e) => { if (e.target.closest('[data-login]')) Auth.open('선생님 전용'); });
+
+  function show() { body().innerHTML = '<p class="empty mono">불러오는 중…</p>'; ({ apps, codes, qna, students, pl })[tab](); }
+
+  // ----- 수강 신청 -----
+  async function apps() {
+    const { data, error } = await sb.from('applications').select('*').order('created_at', { ascending: false }).limit(300);
+    if (error) return fail();
+    if (!data.length) return fail('아직 신청이 없어요.');
+    body().innerHTML = `<div class="t-list">${data.map((a) => `<div class="t-row" data-id="${a.id}">
+      <div class="t-main"><b>${esc(a.student_name)}</b><span class="mono">${GR[a.grade] || ''} · ${d8(a.created_at)} 신청</span><a href="tel:${a.phone.replace(/\D/g, '')}">${esc(a.phone)}</a></div>
+      <select class="input t-sel" data-status aria-label="상태">${STATUS.map(([k, t]) => `<option value="${k}"${k === a.status ? ' selected' : ''}>${t}</option>`).join('')}</select>
+      <div class="t-issue"><select class="input t-sel" data-cls aria-label="배정할 반">${clsOpts('', a.grade)}</select><button class="btn btn-ink btn-sm" type="button" data-issue>코드 발급<span class="dot">↗</span></button></div>
+      <div class="t-out" hidden></div></div>`).join('')}</div>`;
+  }
+
+  // ----- 가입 코드 -----
+  async function codes() {
+    const { data, error } = await sb.from('invite_codes').select('*').order('created_at', { ascending: false }).limit(300);
+    if (error) return fail();
+    body().innerHTML = `<div class="t-new"><b>신청 없이 바로 발급</b><input class="input" id="t-nm" placeholder="학생 이름" maxlength="30"><select class="input t-sel" id="t-nc">${clsOpts('')}</select><button class="btn btn-ink btn-sm" type="button" data-issue-direct>코드 발급<span class="dot">↗</span></button><div class="t-out" hidden></div></div>
+      <div class="t-list">${data.length ? data.map((c) => `<div class="t-row" data-code="${esc(c.code)}">
+        <div class="t-main"><b class="t-code">${esc(c.code)}</b><span>${esc(c.student_name)} · ${esc(c.cls)}</span>
+        <span class="mono">${c.used_by ? d8(c.used_at) + ' 가입 완료' : new Date(c.expires_at) < new Date() ? '만료' : d8(c.expires_at) + '까지 사용 가능'}</span></div>
+        ${c.used_by ? '' : `<button class="btn-plain" type="button" data-copy>안내 문구 복사</button><button class="btn-plain" type="button" data-delcode>삭제</button>`}</div>`).join('') : '<p class="empty">발급한 코드가 없어요.</p>'}</div>`;
+    body()._codes = data;
+  }
+
+  async function issue(name, cls, appId, out) {
+    const { data, error } = await sb.from('invite_codes').insert({ student_name: name, cls, application_id: appId || null }).select().single();
+    if (error) { out.hidden = false; out.textContent = '발급하지 못했어요. 다시 시도해 주세요.'; return; }
+    if (appId) await sb.from('applications').update({ status: 'enrolled' }).eq('id', appId);
+    out.hidden = false;
+    out.innerHTML = `<span class="mono">가입 코드</span><b class="t-code big">${esc(data.code)}</b><pre class="t-msg">${esc(msgFor(data))}</pre><button class="btn btn-line btn-sm" type="button" data-copytext>안내 문구 복사<span class="dot">↗</span></button>`;
+    out.dataset.text = msgFor(data);
+  }
+
+  // ----- 질문 답변 -----
+  async function qna() {
+    const { data, error } = await sb.from('questions').select('*').order('created_at', { ascending: false }).limit(300);
+    if (error) return fail();
+    if (!data.length) return fail('아직 질문이 없어요.');
+    const ids = [...new Set(data.map((q) => q.author))];
+    const { data: ps } = await sb.from('profiles').select('id,name').in('id', ids);
+    const nm = Object.fromEntries((ps || []).map((p) => [p.id, p.name]));
+    data.sort((a, b) => (!!a.answer - !!b.answer) || b.created_at.localeCompare(a.created_at));
+    body().innerHTML = `<div class="t-list">${data.map((q) => `<div class="t-row t-q" data-id="${q.id}">
+      <div class="t-main"><span class="tag ${q.answer ? 'ink' : 'red'}">${q.answer ? '답변 완료' : '답변 대기'}</span><b>${esc(q.title)}</b><span class="mono">${esc(q.cls)} · ${esc(nm[q.author] || q.author_name)} · ${d8(q.created_at)}</span></div>
+      <p class="t-qbody">${esc(q.body)}</p>
+      <textarea class="input" data-ans maxlength="2000" placeholder="답변을 적어 주세요">${esc(q.answer || '')}</textarea>
+      <div class="t-act"><button class="btn btn-ink btn-sm" type="button" data-save>${q.answer ? '답변 수정' : '답변 등록'}<span class="dot">↗</span></button><button class="btn-plain" type="button" data-delq>질문 삭제</button><span class="mono t-ok" hidden>저장됨</span></div></div>`).join('')}</div>`;
+  }
+
+  // ----- 학생 -----
+  async function students() {
+    const { data, error } = await sb.from('profiles').select('id,name,login_id,cls,role,created_at').eq('role', 'student').order('cls').order('name');
+    if (error) return fail();
+    if (!data.length) return fail('아직 가입한 학생이 없어요. 가입 코드를 발급해 주세요.');
+    body().innerHTML = `<div class="t-list">${data.map((p) => `<div class="t-row" data-id="${p.id}">
+      <div class="t-main"><b>${esc(p.name)}</b><span class="mono">아이디 ${esc(p.login_id || '')} · ${d8(p.created_at)} 가입</span></div>
+      <select class="input t-sel" data-move aria-label="반">${clsOpts(p.cls)}</select><span class="mono t-ok" hidden>저장됨</span></div>`).join('')}</div>`;
+  }
+
+  // ----- 재생목록 -----
+  const plId = (v) => { v = v.trim(); const m = /[?&]list=([A-Za-z0-9_-]+)/.exec(v); return m ? m[1] : v; };
+  async function pl() {
+    const { data, error } = await sb.from('playlists').select('*');
+    if (error) return fail();
+    const by = Object.fromEntries(data.map((p) => [p.cls, p.playlist_id]));
+    body().innerHTML = `<p class="t-help">유튜브에서 반별 재생목록을 만들고, 재생목록 링크를 붙여 넣으세요. 영상을 그 재생목록에 넣으면 그 반 학생에게 자동으로 보입니다. (재생목록은 '일부 공개'로 두면 됩니다)</p>
+      <div class="t-list">${CLS.map((c) => `<div class="t-row" data-cls="${esc(c)}"><div class="t-main"><b>${esc(c)}</b></div>
+      <input class="input t-pl" value="${esc(by[c] || '')}" placeholder="https://www.youtube.com/playlist?list=…"><button class="btn btn-ink btn-sm" type="button" data-savepl>저장<span class="dot">↗</span></button><span class="mono t-ok" hidden>저장됨</span></div>`).join('')}</div>`;
+  }
+
+  const flash = (row) => { const o = row.querySelector('.t-ok'); if (o) { o.hidden = false; setTimeout(() => { o.hidden = true; }, 1600); } };
+  const copy = async (t, btn) => { try { await navigator.clipboard.writeText(t); const n = btn.firstChild, o = n.textContent; n.textContent = '복사됨'; setTimeout(() => { n.textContent = o; }, 1400); } catch (e) { prompt('복사해 주세요', t); } };
+
+  body().addEventListener('change', async (e) => {
+    const row = e.target.closest('.t-row'); if (!row) return;
+    if (e.target.matches('[data-status]')) { await sb.from('applications').update({ status: e.target.value }).eq('id', +row.dataset.id); }
+    if (e.target.matches('[data-move]')) { const { error } = await sb.from('profiles').update({ cls: e.target.value }).eq('id', row.dataset.id); if (!error) flash(row); else alert('바꾸지 못했어요.'); }
+  });
+  body().addEventListener('click', async (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    const row = t.closest('.t-row');
+    if (t.matches('[data-issue]')) { t.disabled = true; await issue(row.querySelector('.t-main b').textContent, row.querySelector('[data-cls]').value, +row.dataset.id, row.querySelector('.t-out')); t.disabled = false; row.querySelector('[data-status]').value = 'enrolled'; }
+    if (t.matches('[data-issue-direct]')) {
+      const nm = $('t-nm').value.trim(); if (!nm) { $('t-nm').classList.add('err'); $('t-nm').focus(); return; }
+      $('t-nm').classList.remove('err'); t.disabled = true; await issue(nm, $('t-nc').value, null, t.parentElement.querySelector('.t-out')); t.disabled = false; $('t-nm').value = '';
+    }
+    if (t.matches('[data-copytext]')) copy(t.closest('.t-out').dataset.text, t);
+    if (t.matches('[data-copy]')) { const c = (body()._codes || []).find((x) => x.code === row.dataset.code); if (c) copy(msgFor(c), t); }
+    if (t.matches('[data-delcode]')) { if (confirm('이 코드를 삭제할까요? 이 코드로는 가입할 수 없게 됩니다.')) { await sb.from('invite_codes').delete().eq('code', row.dataset.code); codes(); } }
+    if (t.matches('[data-save]')) {
+      const a = row.querySelector('[data-ans]').value.trim();
+      const { error } = await sb.from('questions').update({ answer: a || null }).eq('id', +row.dataset.id);
+      if (error) return alert('저장하지 못했어요.');
+      flash(row); const tag = row.querySelector('.tag'); tag.className = 'tag ' + (a ? 'ink' : 'red'); tag.textContent = a ? '답변 완료' : '답변 대기'; t.firstChild.textContent = a ? '답변 수정' : '답변 등록';
+    }
+    if (t.matches('[data-delq]')) { if (confirm('이 질문을 삭제할까요?')) { await sb.from('questions').delete().eq('id', +row.dataset.id); qna(); } }
+    if (t.matches('[data-savepl]')) {
+      const v = plId(row.querySelector('.t-pl').value), cls = row.dataset.cls;
+      const { error } = v ? await sb.from('playlists').upsert({ academy_id: 'jomath', cls, playlist_id: v, updated_at: new Date().toISOString() })
+        : await sb.from('playlists').delete().eq('cls', cls);
+      if (error) return alert('재생목록 링크를 확인해 주세요.');
+      row.querySelector('.t-pl').value = v; flash(row);
+      try { Object.keys(sessionStorage).filter((k) => k.startsWith('yt:')).forEach((k) => sessionStorage.removeItem(k)); } catch (err) {}
+    }
+  });
+
+  Auth.on(gate); gate();
+})();
