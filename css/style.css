@@ -469,3 +469,5 @@ textarea.input{min-height:140px;resize:vertical;line-height:1.6}
 [hidden]{display:none!important}
 .t-ok[hidden]{display:inline!important;visibility:hidden}
 .nav-user{white-space:nowrap}
+.t-bulk{align-items:flex-start}.t-bulk .t-help{flex-basis:100%;margin:0}.t-bulk textarea{flex-basis:100%;min-height:140px;font-size:14px}
+.t-h{font-size:20px;font-weight:800;margin:32px 0 10px;display:flex;gap:10px;align-items:baseline}.t-h:first-child{margin-top:0}.t-h .mono{font-size:13px;color:var(--mute);font-weight:400}

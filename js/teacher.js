@@ -44,11 +44,26 @@
     const { data, error } = await sb.from('invite_codes').select('*').order('created_at', { ascending: false }).limit(300);
     if (error) return fail();
     body().innerHTML = `<div class="t-new"><b>신청 없이 바로 발급</b><input class="input" id="t-nm" placeholder="학생 이름" maxlength="30"><select class="input t-sel" id="t-nc">${clsOpts('')}</select><button class="btn btn-ink btn-sm" type="button" data-issue-direct>코드 발급<span class="dot">↗</span></button><div class="t-out" hidden></div></div>
+      <div class="t-new t-bulk"><b>여러 명 한 번에 발급</b><p class="t-help">명단을 한 줄에 한 명씩 붙여 넣으세요. "(고1)", "[12/02]" 같은 표시는 자동으로 빠지고, 이미 코드가 있는 이름은 건너뜁니다.</p>
+        <textarea class="input" id="t-bulk" rows="6" placeholder="김도현3 (고1)&#10;박민준 (고1)"></textarea><select class="input t-sel" id="t-bc">${clsOpts('')}</select><button class="btn btn-ink btn-sm" type="button" data-bulk>한 번에 발급<span class="dot">↗</span></button><div class="t-out" id="t-bout" hidden></div></div>
       <div class="t-list">${data.length ? data.map((c) => `<div class="t-row" data-code="${esc(c.code)}">
         <div class="t-main"><b class="t-code">${esc(c.code)}</b><span>${esc(c.student_name)} · ${esc(c.cls)}</span>
         <span class="mono">${c.used_by ? d8(c.used_at) + ' 가입 완료' : new Date(c.expires_at) < new Date() ? '만료' : d8(c.expires_at) + '까지 사용 가능'}</span></div>
         ${c.used_by ? '' : `<button class="btn-plain" type="button" data-copy>안내 문구 복사</button><button class="btn-plain" type="button" data-delcode>삭제</button>`}</div>`).join('') : '<p class="empty">발급한 코드가 없어요.</p>'}</div>`;
     body()._codes = data;
+  }
+
+  // 명단 한 줄 → 이름 ("[12/02] 이사랑 (중3)" → "이사랑")
+  const cleanName = (l) => l.replace(/\[[^\]]*\]/g, '').replace(/\([^)]*\)/g, '').replace(/\s+/g, '').slice(0, 30);
+  async function bulkIssue(names, cls) {
+    const [{ data: cs }, { data: ps }] = await Promise.all([sb.from('invite_codes').select('student_name'), sb.from('profiles').select('name').eq('role', 'student')]);
+    const have = new Set([...(cs || []).map((c) => c.student_name), ...(ps || []).map((p) => p.name)]);
+    const todo = names.filter((n) => !have.has(n)), skipped = names.filter((n) => have.has(n));
+    if (!todo.length) return { made: [], skipped };
+    const { data, error } = await sb.from('invite_codes').insert(todo.map((n) => ({ student_name: n, cls, expires_at: new Date(Date.now() + 90 * 864e5).toISOString() }))).select();
+    if (error) return { error };
+    const order = new Map(todo.map((n, i) => [n, i]));
+    return { made: data.sort((a, b) => order.get(a.student_name) - order.get(b.student_name)), skipped };
   }
 
   async function issue(name, cls, appId, out) {
@@ -78,12 +93,19 @@
 
   // ----- 학생 -----
   async function students() {
-    const { data, error } = await sb.from('profiles').select('id,name,login_id,cls,role,created_at').eq('role', 'student').order('cls').order('name');
+    const [{ data, error }, { data: wait }] = await Promise.all([
+      sb.from('profiles').select('id,name,login_id,cls,role,created_at').eq('role', 'student').order('cls').order('name'),
+      sb.from('invite_codes').select('*').is('used_by', null).order('cls').order('student_name')]);
     if (error) return fail();
-    if (!data.length) return fail('아직 가입한 학생이 없어요. 가입 코드를 발급해 주세요.');
-    body().innerHTML = `<div class="t-list">${data.map((p) => `<div class="t-row" data-id="${p.id}">
+    body()._codes = wait || [];
+    const pend = (wait || []).filter((c) => new Date(c.expires_at) > new Date());
+    body().innerHTML = `<h3 class="t-h">가입한 학생 <span class="mono">${data.length}</span></h3>
+      ${data.length ? '' : '<p class="empty">아직 가입한 학생이 없어요.</p>'}<div class="t-list">${data.map((p) => `<div class="t-row" data-id="${p.id}">
       <div class="t-main"><b>${esc(p.name)}</b><span class="mono">아이디 ${esc(p.login_id || '')} · ${d8(p.created_at)} 가입</span></div>
-      <select class="input t-sel" data-move aria-label="반">${clsOpts(p.cls)}</select><span class="mono t-ok" hidden>저장됨</span><button class="btn-plain" type="button" data-delstu>학생 삭제</button></div>`).join('')}</div>`;
+      <select class="input t-sel" data-move aria-label="반">${clsOpts(p.cls)}</select><span class="mono t-ok" hidden>저장됨</span><button class="btn-plain" type="button" data-delstu>학생 삭제</button></div>`).join('')}</div>
+      <h3 class="t-h">가입 대기 <span class="mono">${pend.length}</span></h3><p class="t-help">코드를 받았지만 아직 가입하지 않은 학생입니다. 가입하면 위 목록으로 옮겨집니다.</p>
+      <div class="t-list">${pend.map((c) => `<div class="t-row" data-code="${esc(c.code)}"><div class="t-main"><b>${esc(c.student_name)}</b><span>${esc(c.cls)}</span><span class="mono">코드 ${esc(c.code)} · ${d8(c.expires_at)}까지</span></div>
+        <button class="btn-plain" type="button" data-copy>안내 문구 복사</button><button class="btn-plain" type="button" data-delcode>삭제</button></div>`).join('') || '<p class="empty">없음</p>'}</div>`;
   }
 
   // ----- 재생목록 -----
@@ -113,9 +135,21 @@
       const nm = $('t-nm').value.trim(); if (!nm) { $('t-nm').classList.add('err'); $('t-nm').focus(); return; }
       $('t-nm').classList.remove('err'); t.disabled = true; await issue(nm, $('t-nc').value, null, t.parentElement.querySelector('.t-out')); t.disabled = false; $('t-nm').value = '';
     }
+    if (t.matches('[data-bulk]')) {
+      const names = [...new Set($('t-bulk').value.split(/\n/).map(cleanName).filter(Boolean))];
+      const out = $('t-bout'); if (!names.length) { $('t-bulk').focus(); return; }
+      t.disabled = true;
+      const res = await bulkIssue(names, $('t-bc').value);
+      t.disabled = false; out.hidden = false;
+      if (res.error) { out.textContent = '발급하지 못했어요. 다시 시도해 주세요.'; return; }
+      out.dataset.text = res.made.map((c) => `${c.student_name}\t${c.code}`).join('\n');
+      out.innerHTML = `<span class="mono">${res.made.length}명 발급${res.skipped.length ? ` · 건너뜀 ${res.skipped.length}명 (${esc(res.skipped.join(', '))})` : ''}</span>
+        <pre class="t-msg">${esc(out.dataset.text)}</pre>${res.made.length ? '<button class="btn btn-line btn-sm" type="button" data-copytext>이름·코드 전체 복사<span class="dot">↗</span></button>' : ''}`;
+      $('t-bulk').value = '';
+    }
     if (t.matches('[data-copytext]')) copy(t.closest('.t-out').dataset.text, t);
     if (t.matches('[data-copy]')) { const c = (body()._codes || []).find((x) => x.code === row.dataset.code); if (c) copy(msgFor(c), t); }
-    if (t.matches('[data-delcode]')) { if (confirm('이 코드를 삭제할까요? 이 코드로는 가입할 수 없게 됩니다.')) { await sb.from('invite_codes').delete().eq('code', row.dataset.code); codes(); } }
+    if (t.matches('[data-delcode]')) { if (confirm('이 코드를 삭제할까요? 이 코드로는 가입할 수 없게 됩니다.')) { await sb.from('invite_codes').delete().eq('code', row.dataset.code); show(); } }
     if (t.matches('[data-save]')) {
       const a = row.querySelector('[data-ans]').value.trim();
       const { error } = await sb.from('questions').update({ answer: a || null }).eq('id', +row.dataset.id);
