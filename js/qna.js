@@ -2,9 +2,9 @@
 (function () {
   const KEY = 'jomath_demo_qna';
   const $ = (id) => document.getElementById(id);
-  const CLS = ['고1 A반', '고1 B반', '고2 A반', '고2 B반', '고3 수능반'];
+  const CLS = CLASSES.map((c) => c.name);
   let mine = []; try { mine = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
-  let tab = 'all', q = '', open = 0, cls = '고2 A반';
+  let tab = 'all', q = '', open = 0, cls = (Auth.user() || {}).cls || CLS[0];
   const all = () => mine.concat(QNA);
   function drawTabs() {
     const a = all(), w = a.filter((x) => !x.answer).length;

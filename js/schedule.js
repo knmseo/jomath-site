@@ -15,7 +15,8 @@
       return `<div class="blk ${c.g}${f !== 'all' && f !== c.g ? ' dim' : ''}" style="top:${(a - H0) * PX + 3}px;height:${(b - a) * PX - 6}px"><b>${esc(c.name)}</b><span class="mono">${esc(c.time)}</span><span>${esc(c.subject)}</span></div>`;
     }).join('')}</div>`).join('');
     week.innerHTML = h;
-    tbody.innerHTML = CLASSES.map((c) => `<tr class="${f !== 'all' && f !== c.g ? 'dim' : ''}"><td>${esc(c.name)}</td><td>${c.days.map((d) => DAYS[d]).join(' · ')}</td><td class="num">${esc(c.time)}</td><td>${esc(c.subject)}</td></tr>`).join('');
+    // 목록: 학년을 고르면 그 학년 반만 보여 줍니다 (학년 무관 반은 '전체'에서만)
+    tbody.innerHTML = CLASSES.filter((c) => f === 'all' || f === c.g).map((c) => `<tr><td>${esc(c.name)}</td><td>${c.days.map((d) => DAYS[d]).join(' · ')}</td><td class="num">${esc(c.time)}</td><td>${esc(c.subject)}</td></tr>`).join('');
   }
   tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { f = b.dataset.k; draw(); } });
   draw();

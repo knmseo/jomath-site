@@ -17,7 +17,11 @@
   // ----- 로그인 (체험용: student / 1234) -----
   const AKEY = 'jomath_demo_user';
   const Auth = {
-    user() { try { return JSON.parse(localStorage.getItem(AKEY) || 'null'); } catch (e) { return null; } },
+    user() {
+      let u = null; try { u = JSON.parse(localStorage.getItem(AKEY) || 'null'); } catch (e) {}
+      if (u && window.CLASSES && !CLASSES.some((c) => c.name === u.cls)) u.cls = '고2 대수'; // 예전 반 이름으로 저장된 체험 계정
+      return u;
+    },
     subs: [],
     on(fn) { this.subs.push(fn); },
     set(u) { try { u ? localStorage.setItem(AKEY, JSON.stringify(u)) : localStorage.removeItem(AKEY); } catch (e) {} this.subs.forEach((f) => f(u)); },
@@ -118,7 +122,7 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLogin(); });
   const submit = () => {
     const id = $('#lg-id', modal).value.trim(), pw = $('#lg-pw', modal).value;
-    if (id === 'student' && pw === '1234') { Auth.set({ name: '박지호', cls: '고2 A반' }); closeLogin(); $('#lg-pw', modal).value = ''; }
+    if (id === 'student' && pw === '1234') { Auth.set({ name: '박지호', cls: '고2 대수' }); closeLogin(); $('#lg-pw', modal).value = ''; }
     else { lgErr.textContent = '아이디 또는 비밀번호가 맞지 않아요.'; lgErr.hidden = false; }
   };
   $('[data-go]', modal).addEventListener('click', submit);
