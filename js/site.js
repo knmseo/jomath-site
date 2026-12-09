@@ -88,7 +88,12 @@
           { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' });
       };
       let first = true;
-      new IntersectionObserver(([e]) => { place(e.isIntersecting, !first); first = false; }).observe(slot);
+      // 휴대폰에서는 붙지 않고 늘 오른쪽에 떠 있습니다
+      const wide = matchMedia('(min-width: 961px)');
+      let seen = false;
+      const update = (animate) => place(seen && wide.matches, animate);
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; update(!first); first = false; }).observe(slot);
+      wide.addEventListener('change', () => update(false));
     }
   }
 

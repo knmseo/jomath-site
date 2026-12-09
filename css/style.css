@@ -199,7 +199,13 @@ img{display:block;max-width:100%}
 .quick a:hover{background:var(--red)}
 .quick a i{display:none}
 .quick a:hover i{background:#fff}
-@media (max-width: 960px){.quick{left:12px;right:12px;bottom:12px;justify-content:space-between;padding:6px 6px 6px 16px}.quick a{flex:1;justify-content:center;padding:12px 14px;font-size:15px}body{padding-bottom:80px}.quick.docked .mono{margin-right:0}}
+/* 휴대폰: 늘 오른쪽 아래쪽(엄지 닿는 곳)에 세로로 */
+@media (max-width: 960px){
+  .quick{right:10px;bottom:calc(96px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:5px;padding:10px 5px 5px;border-radius:20px;width:86px}
+  .quick .mono{text-align:center;font-size:11px}
+  .quick a{justify-content:center;padding:12px 4px;font-size:14px}
+  .quick-slot{display:none}
+}
 
 /* ===== 안쪽 페이지 머리 ===== */
 .page-head{padding-block:56px 64px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
