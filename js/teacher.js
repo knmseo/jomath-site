@@ -16,7 +16,7 @@
   const fail = (msg) => { body().innerHTML = `<p class="empty">${msg || '불러오지 못했어요. 새로고침해 주세요.'}</p>`; };
   const msgFor = (c) => `[조경래 수학] ${c.student_name} 학생 가입 코드: ${c.code}\n${location.origin}/join.html 에서 가입해 주세요. (${d8(c.expires_at)}까지)`;
 
-  function gate() {
+  let gate = function () {
     const u = Auth.user();
     const ok = u && u.role === 'teacher';
     $('t-app').hidden = !ok;
@@ -185,5 +185,57 @@
     }
   });
 
+  // ----- 알림 (웹 푸시): 새 수강 신청이 오면 이 기기로 알림 -----
+  const pushBox = $('t-push');
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const keyBytes = (b64) => { const p = '='.repeat((4 - b64.length % 4) % 4); const r = atob((b64 + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, (c) => c.charCodeAt(0)); };
+  const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  async function currentSub() { const r = await navigator.serviceWorker.getRegistration('/'); return r && r.pushManager.getSubscription(); }
+  async function drawPush(msg) {
+    let h;
+    if (!canPush) {
+      h = isIOS && !standalone
+        ? `<b>휴대폰으로 새 수강 신청 알림 받기</b><p>아이폰은 이 화면을 홈 화면에 추가한 뒤, 그 아이콘으로 열어야 알림을 받을 수 있어요. Safari 아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 눌러 주세요.</p>`
+        : `<b>이 브라우저는 알림을 지원하지 않아요.</b><p>휴대폰 Chrome이나 Safari(홈 화면에 추가)에서 열어 주세요.</p>`;
+    } else if (Notification.permission === 'denied') {
+      h = `<b>알림이 차단돼 있어요.</b><p>휴대폰(또는 브라우저) 설정에서 이 사이트의 알림을 허용한 뒤 다시 열어 주세요.</p>`;
+    } else {
+      const sub = await currentSub();
+      h = sub
+        ? `<b>이 기기에서 새 수강 신청 알림을 받고 있어요.</b><div class="t-act"><button class="btn btn-line btn-sm" type="button" data-push-test>테스트 알림 보내기<span class="dot">↗</span></button><button class="btn-plain" type="button" data-push-off>이 기기 알림 끄기</button></div>`
+        : `<b>새 수강 신청이 오면 이 기기로 알림을 받을 수 있어요.</b><div class="t-act"><button class="btn btn-ink btn-sm" type="button" data-push-on>알림 켜기<span class="dot">↗</span></button></div>`;
+    }
+    pushBox.innerHTML = h + (msg ? `<p class="t-ok-msg">${esc(msg)}</p>` : '');
+  }
+  pushBox.addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    b.disabled = true;
+    try {
+      if (b.matches('[data-push-on]')) {
+        const reg = await navigator.serviceWorker.register('/sw.js');
+        if ((await Notification.requestPermission()) !== 'granted') return drawPush();
+        await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(SITE.vapidPublic) });
+        const j = sub.toJSON();
+        const { error } = await sb.from('push_subs').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_id: Auth.user().id }, { onConflict: 'endpoint' });
+        if (error) { await sub.unsubscribe(); return drawPush('알림을 켜지 못했어요. 다시 시도해 주세요.'); }
+        return drawPush('알림을 켰어요. 테스트 알림으로 확인해 보세요.');
+      }
+      if (b.matches('[data-push-test]')) {
+        const { data, error } = await sb.functions.invoke('notify', { body: { test: true } });
+        return drawPush(error ? '테스트 알림을 보내지 못했어요. 서버 설정을 확인해 주세요.' : data && data.sent ? '테스트 알림을 보냈어요. 몇 초 안에 도착합니다.' : '보낼 기기를 찾지 못했어요. 알림을 껐다가 다시 켜 주세요.');
+      }
+      if (b.matches('[data-push-off]')) {
+        const sub = await currentSub();
+        if (sub) { await sb.from('push_subs').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); }
+        return drawPush('이 기기의 알림을 껐어요.');
+      }
+    } catch (err) { drawPush('알림을 설정하지 못했어요. 다시 시도해 주세요.'); }
+    finally { b.disabled = false; }
+  });
+
+  const gate0 = gate;
+  gate = function () { gate0(); const u = Auth.user(); if (u && u.role === 'teacher') drawPush(); };
   Auth.on(gate); gate();
 })();

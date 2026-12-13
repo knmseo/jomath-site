@@ -491,3 +491,8 @@ textarea.input{min-height:140px;resize:vertical;line-height:1.6}
 .nav-user{white-space:nowrap}
 .t-bulk{align-items:flex-start}.t-bulk .t-help{flex-basis:100%;margin:0}.t-bulk textarea{flex-basis:100%;min-height:140px;font-size:14px}
 .t-h{font-size:20px;font-weight:800;margin:32px 0 10px;display:flex;gap:10px;align-items:baseline}.t-h:first-child{margin-top:0}.t-h .mono{font-size:13px;color:var(--mute);font-weight:400}
+.t-push{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-bottom:28px;padding:18px 20px;border-radius:var(--r-card);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.t-push p{color:var(--mute);font-size:14px;max-width:620px}
+.t-push p b{color:var(--ink)}
+.t-push .t-ok-msg{color:var(--red);font-size:13px}
+.t-push:empty{display:none}

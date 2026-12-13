@@ -8,6 +8,7 @@ window.SITE = {
   // 서버(Supabase): 공개용 값이라 페이지에 있어도 됩니다. 데이터는 DB 규칙(backend/001_init.sql)으로 보호합니다.
   supabase: { url: 'https://sxtavlbglhspabhbbsyz.supabase.co', key: 'sb_publishable_ACA9g8v6B8UoBU3U3PjuIg_SnTEKKzy' },
   studentDomain: 'students.jomath.kr', // 학생 아이디 → 아이디@students.jomath.kr 로 로그인 (실제 메일 아님)
+  vapidPublic: 'BJ3ihEMD2jE5BaQAIuq8lA4sKAqjwF60J0R0uImV3WgeFj6KmrLSH8eLf1VVfBL0zT8zUnHaG55yXvXhYYscdEQ', // 선생님 화면 알림(웹 푸시) 공개 키
   youtubeKey: ''                  // YouTube Data API 키 (jomath.kr에서만 쓰이도록 제한한 키)
 };
 
