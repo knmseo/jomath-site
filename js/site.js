@@ -161,6 +161,22 @@
   $('[data-go]', modal).addEventListener('click', submit);
   modal.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) submit(); });
 
+  // ----- 탭: 선택 표시가 미끄러지듯 이동 (페이지가 탭을 다시 그려도 따라감) -----
+  function slideTabs(t) {
+    const place = () => {
+      const b = t.querySelector('button[aria-selected="true"]');
+      if (!b || !b.offsetWidth) return;
+      t.style.setProperty('--tx', b.offsetLeft + 'px'); t.style.setProperty('--tw', b.offsetWidth + 'px');
+      if (!t.classList.contains('ready')) requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('ready')));
+    };
+    t.classList.add('slide');
+    new MutationObserver(place).observe(t, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+    addEventListener('resize', place);
+    if (document.fonts) document.fonts.ready.then(place);
+    place();
+  }
+  document.querySelectorAll('.tabs').forEach(slideTabs);
+
   // ----- 스크롤하면 나타나기 -----
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
   document.querySelectorAll('.reveal').forEach((el) => io ? io.observe(el) : el.classList.add('in'));

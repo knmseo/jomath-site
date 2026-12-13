@@ -218,10 +218,15 @@ img{display:block;max-width:100%}
 @media (max-width: 960px){.page-head{grid-template-columns:1fr;padding-block:36px 40px}}
 
 /* ===== 탭 (알약 모양, 선택은 검정 + 빨간 점) ===== */
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--paper-2)}
-.tabs button{min-height:40px;padding:0 18px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--mute);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background-color .15s,color .15s}
+.tabs{position:relative;isolation:isolate;display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--paper-2)}
+.tabs button{position:relative;min-height:40px;padding:0 18px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--mute);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:color .35s cubic-bezier(.65,0,.35,1)}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--on-ink)}
+/* 선택 표시가 옆 칸으로 부드럽게 미끄러집니다 (site.js가 위치를 --tx/--tw로 넣어 줌) */
+.tabs.slide button[aria-selected="true"]{background:transparent}
+.tabs.slide::before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:0;width:var(--tw,0);transform:translateX(var(--tx,0));border-radius:var(--r-pill);background:var(--ink)}
+.tabs.slide.ready::before{transition:transform .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1)}
+@media (prefers-reduced-motion: reduce){.tabs.slide.ready::before{transition:none}}
 
 
 /* ===== 커리큘럼: 로드맵 ===== */
