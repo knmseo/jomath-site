@@ -155,7 +155,14 @@ img{display:block;max-width:100%}
 .links4 a:hover .go i,.links4 a:focus-visible .go i{transform:rotate(45deg)}
 .links4 a:hover .go,.links4 a:focus-visible .go{color:var(--red)}
 @media (prefers-reduced-motion: reduce){.links4 a,.links4 .go i{transition:none}}
-@media (max-width: 960px){.links4{grid-template-columns:1fr}.links4 a{min-height:0;padding:22px}}
+@media (max-width: 960px){
+  .links4{grid-template-columns:1fr 1fr;gap:8px}
+  .links4 a{min-height:0;padding:16px 14px;gap:8px}
+  .links4 .t{font-size:clamp(16px,4.6vw,20px);word-break:keep-all}
+  .links4 .b{font-size:13px;line-height:1.5;word-break:keep-all}
+  .links4 .go{font-size:13px;gap:8px;padding-top:4px}
+  .links4 .go i{width:28px;height:28px;font-size:12px}
+}
 
 /* ===== 카드 목록 (공지 등) ===== */
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
