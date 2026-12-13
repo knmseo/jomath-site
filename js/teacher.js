@@ -6,7 +6,9 @@
   const GR = Object.fromEntries(GRADES);
   const STATUS = [['new', '새 신청'], ['contacted', '상담 중'], ['enrolled', '등록'], ['closed', '종료']];
   const TABS = [['apps', '수강 신청'], ['codes', '가입 코드'], ['qna', '질문 답변'], ['students', '학생'], ['pl', '재생목록']];
-  let tab = 'apps';
+  const params = new URLSearchParams(location.search);
+  const questionId = /^[1-9]\d{0,14}$/.test(params.get('question') || '') ? params.get('question') : '';
+  let tab = (questionId || params.get('tab') === 'qna') ? 'qna' : 'apps';
   const d8 = (t) => { const d = new Date(t); return `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`; };
   const clsOpts = (sel, g) => CLS.filter((c) => !g || CLASSES.find((x) => x.name === c).g === g || CLASSES.find((x) => x.name === c).g === 'gx')
     .map((c) => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
@@ -77,15 +79,23 @@
 
   // ----- 질문 답변 -----
   async function qna() {
-    const { data, error } = await sb.from('questions').select('*').order('created_at', { ascending: false }).limit(300);
+    let query = sb.from('questions').select('*').order('created_at', { ascending: false }).limit(300);
+    if (questionId) query = query.eq('id', questionId);
+    const { data, error } = await query;
+    if (tab !== 'qna') return;
     if (error) return fail();
-    if (!data.length) return fail('아직 질문이 없어요.');
+    const allQuestions = questionId ? '<p class="t-help"><a href="?tab=qna">전체 질문 보기</a></p>' : '';
+    if (!data.length) {
+      body().innerHTML = allQuestions + '<p class="empty">해당 질문이 없어요.</p>';
+      return;
+    }
     const ids = [...new Set(data.map((q) => q.author))];
     const { data: ps } = await sb.from('profiles').select('id,name').in('id', ids);
+    if (tab !== 'qna') return;
     const nm = Object.fromEntries((ps || []).map((p) => [p.id, p.name]));
     data.sort((a, b) => (!!a.answer - !!b.answer) || b.created_at.localeCompare(a.created_at));
-    body().innerHTML = `<div class="t-list">${data.map((q) => `<div class="t-row t-q" data-id="${q.id}">
-      <div class="t-main"><span class="tag ${q.answer ? 'ink' : 'red'}">${q.answer ? '답변 완료' : '답변 대기'}</span><b>${esc(q.title)}</b><span class="mono">${esc(q.cls)} · ${esc(nm[q.author] || q.author_name)} · ${d8(q.created_at)}</span></div>
+    body().innerHTML = allQuestions + `<div class="t-list">${data.map((q) => `<div class="t-row t-q" data-id="${q.id}">
+      <div class="t-main"><span class="tag ${q.answer ? 'ink' : 'red'}">${q.answer ? '답변 완료' : '답변 대기'}</span><b>${esc(q.title)}</b><span class="mono">#${q.id} · ${esc(q.cls)} · ${esc(nm[q.author] || q.author_name)} · ${d8(q.created_at)}</span></div>
       <p class="t-qbody">${esc(q.body)}</p>
       <textarea class="input" data-ans maxlength="2000" placeholder="답변을 적어 주세요">${esc(q.answer || '')}</textarea>
       <div class="t-act"><button class="btn btn-ink btn-sm" type="button" data-save>${q.answer ? '답변 수정' : '답변 등록'}<span class="dot">↗</span></button><button class="btn-plain" type="button" data-delq>질문 삭제</button><span class="mono t-ok" hidden>저장됨</span></div></div>`).join('')}</div>`;
