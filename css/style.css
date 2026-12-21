@@ -278,7 +278,7 @@ img{display:block;max-width:100%}
 @media (max-width: 960px){.steps4{grid-template-columns:1fr 1fr}}
 @media (max-width: 520px){.steps4{grid-template-columns:1fr}}
 
-/* 교재 Potential */
+/* 교재 Beginning */
 .book-row{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start}
 .book{position:relative;aspect-ratio:3/4;border-radius:6px 14px 14px 6px;background:var(--ink);color:var(--on-ink);padding:22px 20px 0 34px;overflow:hidden;box-shadow:0 30px 50px -30px var(--ink-a16)}
 .book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--red)}
