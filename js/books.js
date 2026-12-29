@@ -7,14 +7,19 @@
   // pages: [{ w, h, items: [{ s, x, y, w, h }] }]  (y는 쪽 위에서부터, 단위 pt)
   // 돌려줌: [{ p, n, x, y, w, h }]  (같은 좌표계)
   function detect(pages) {
+    const g = detectGrid(pages), f = detectFlow(pages);
+    // 칸 방식이 더 많이(거의 비슷하게라도) 찾으면 칸 방식, 아니면 번호 흐름 방식
+    return g && g.length >= f.length * 0.9 ? g : f;
+  }
+  function detectFlow(pages) {
     const cands = [];
     pages.forEach((pg, p) => {
       pg.items.forEach((it) => {
-        const m = /^\s*(\d{1,4})\s*[.)]?\s*$/.exec(it.s);
+        const m = /^\s*(\d{1,4})\s*[.)]?\s*$/.exec(it.s || '');
         if (!m || it.y < pg.h * 0.04 || it.y > pg.h * 0.93) return; // 머리글·쪽 번호 자리 제외
         // 줄의 맨 앞이어야 함 (같은 줄, 같은 단에서 왼쪽에 다른 글자가 없음)
         const lineStart = !pg.items.some((o) => o !== it && Math.abs(o.y - it.y) < it.h * 0.6 && o.x + o.w <= it.x + 1 && it.x - (o.x + o.w) < it.h * 1.5);
-        const rightText = pg.items.some((o) => o !== it && o.x >= it.x + it.w - 1 && o.y < it.y + it.h * 2.5 && o.y + o.h > it.y - it.h * 0.5 && o.x - (it.x + it.w) < pg.w * 0.15);
+        const rightText = pg.items.some((o) => o !== it && o.y < it.y + it.h * 3 && o.y + o.h > it.y - it.h * 0.5 && o.x + o.w > it.x + it.w && o.x - (it.x + it.w) < pg.w * 0.15);
         if (lineStart && rightText) cands.push({ p, s: m[1], v: +m[1], x: it.x, y: it.y, w: it.w, h: it.h });
       });
     });
@@ -63,6 +68,59 @@
     return out;
   }
 
+  // 교재가 쪽마다 같은 칸(예: 2×2)에 문제를 놓는 경우: 번호가 여러 쪽에서 같은 자리에 반복되는 것을 찾아 칸을 정합니다.
+  // 칸이 보이면 그 칸 전체를 한 문제로 잡고(번호 아래 수식·그림 포함), 번호가 없는 칸(표지·빈 칸)은 건너뜁니다.
+  function detectGrid(pages) {
+    const num = (it) => /^\s*(\d{1,4})\s*[.)]?\s*$/.exec(it.s || '');
+    const spots = [];
+    pages.forEach((pg, p) => pg.items.forEach((it) => {
+      const m = num(it);
+      if (m && it.y > pg.h * 0.04 && it.y < pg.h * 0.93) spots.push({ p, s: m[1], x: it.x, y: it.y, h: it.h, side: p % 2 });
+    }));
+    // 같은 자리(가로 ±5pt, 세로 ±16pt)에 번호가 여러 쪽 반복되면 칸 (홀짝 쪽은 여백이 달라 따로)
+    const slots = [];
+    spots.forEach((c) => {
+      let g = slots.find((k) => k.side === c.side && Math.abs(k.x - c.x) < 5 && Math.abs(k.y - c.y) < 16);
+      if (!g) slots.push(g = { side: c.side, x: c.x, y: c.y, pages: new Set() });
+      g.pages.add(c.p);
+    });
+    const need = Math.max(3, Math.floor(pages.length * 0.04));
+    const good = slots.filter((k) => k.pages.size >= need);
+    if (good.length < 2) return null;
+    const out = [];
+    [0, 1].forEach((side) => {
+      const ks = good.filter((k) => k.side === side);
+      if (!ks.length) return;
+      const sidePages = pages.map((pg, p) => ({ pg, p })).filter((o) => o.p % 2 === side);
+      // 번호보다 왼쪽으로 내어 쓴 본문 폭(예: 번호 96pt, 본문 85pt) → 칸의 왼쪽 끝
+      const offs = [];
+      sidePages.forEach(({ pg, p }) => spots.filter((c) => c.p === p).forEach((c) => {
+        const inCol = pg.items.filter((o) => o.x >= c.x - 40 && o.x < c.x + 150 && o.y > c.y && o.y < c.y + 60);
+        if (inCol.length > 2) offs.push(c.x - Math.min(...inCol.map((o) => o.x)));
+      }));
+      offs.sort((a, b) => a - b);
+      const off = Math.max(0, Math.min(40, offs.length ? offs[Math.floor(offs.length / 2)] : 0));
+      sidePages.forEach(({ pg, p }) => {
+        const here = spots.filter((c) => c.p === p && ks.some((k) => Math.abs(k.x - c.x) < 6 && Math.abs(k.y - c.y) < 16));
+        const rightMax = Math.max(...pg.items.filter((o) => o.y > pg.h * 0.04 && o.y < pg.h * 0.93).map((o) => o.x + o.w), 0);
+        here.forEach((c) => {
+          // 오른쪽 칸: 이 번호보다 40pt 이상 오른쪽에 있는 가장 가까운 칸 / 아래 칸: 같은 세로줄에서 가장 가까운 아래 칸
+          const nx = ks.filter((k) => k.x > c.x + 40).map((k) => k.x);
+          const ny = ks.filter((k) => Math.abs(k.x - c.x) < 40 && k.y > c.y + 40).map((k) => k.y - 16);
+          const left = Math.max(2, c.x - off - 5);
+          const right = nx.length ? Math.min(...nx) - off - 6 : Math.min(pg.w - 6, Math.max(rightMax, c.x + 120) + 6);
+          const top = c.y - 4;
+          const limit = ny.length ? Math.min(...ny) - 8 : pg.h * 0.93;
+          const inCell = pg.items.filter((o) => o.x >= left - 2 && o.x < right && o.y >= top && o.y + o.h <= limit + 2);
+          const textBottom = Math.max(c.y + c.h, ...inCell.map((o) => o.y + o.h)) + 6;
+          out.push({ p, n: c.s, x: left, y: top, w: right - left, h: textBottom - top, limit: limit - top, grid: true });
+        });
+      });
+    });
+    out.sort((a, b) => a.p - b.p || a.x - b.x || a.y - b.y);
+    return out.length ? out : null;
+  }
+
   // 글자 없는 그림까지 포함하도록, 그려진 쪽 그림에서 상자 아래쪽 빈 줄을 잘라 냄
   // img: ImageData(쪽 전체), s: 그림 배율(px/pt). 아래 한계(limit)까지 보고 마지막 잉크 줄 + 여유
   function trimByInk(box, img, s) {
@@ -85,7 +143,7 @@
     return { ...box, h: Math.max(16, h), w: Math.max(40, w) };
   }
 
-  if (typeof module !== 'undefined') { module.exports = { detect, trimByInk }; return; }
+  if (typeof module !== 'undefined') { module.exports = { detect, detectGrid, detectFlow, trimByInk }; return; }
 
   // ===== 2. PDF 읽기 (pdf.js) =====
   const PDFJS = window.PDFJS_BASE || 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
@@ -100,10 +158,10 @@
     const tc = await page.getTextContent();
     return {
       w: vp.width, h: vp.height, vp,
-      items: tc.items.filter((it) => it.str && it.str.trim()).map((it) => {
+      items: tc.items.filter((it) => (it.str && it.str.trim()) || it.width > 0.5).map((it) => {
         const t = it.transform, h = Math.hypot(t[2], t[3]) || it.height || 10;
         const [x, y] = vp.convertToViewportPoint(t[4], t[5]);
-        return { s: it.str, x, y: y - h, w: it.width, h };
+        return { s: it.str.trim() ? it.str : '', x, y: y - h, w: it.width, h };
       }),
     };
   }
@@ -144,7 +202,7 @@
       boxes = boxes.map((b) => (b.p === p ? trimByInk(b, img, S) : b));
       if (onProgress && k % 5 === 0) onProgress(`여백 정리 중… ${k + 1}/${pagesWith.length}쪽`);
     }
-    return { boxes: boxes.map(({ limit, ...b }) => b), texts };
+    return { boxes: boxes.map(({ limit, grid, ...b }) => b), texts };
   }
 
   // ===== 3. 상자 편집기 =====

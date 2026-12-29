@@ -1,5 +1,5 @@
 // Supabase Edge Function "wrongnote": 수강생이 보낸 틀린 문제 번호 → 그 문제만 잘라 모은 오답노트 PDF → 선생님 이메일.
-// - 교재 PDF(저장소 books)에서 선생님이 정해 둔 문제 위치만 잘라, 교재와 같은 쪽 크기·같은 크기로 단을 나눠 배치합니다.
+// - 교재 PDF(저장소 books)에서 선생님이 정해 둔 문제 위치만 잘라, 교재와 같은 쪽 크기에 한 쪽 4문제(2×2)로 배치합니다.
 //   잘라 붙인 부분은 그림이 아니라 원본 그대로(벡터)라 인쇄해도 선명합니다.
 // - 만든 PDF는 저장소 notes에 남기고(선생님 화면 > 오답노트에서 다시 받기), 선생님 이메일로 첨부해 보냅니다.
 // 필요한 Secrets: RESEND_API_KEY, NOTE_FROM (예: 조경래 수학 <note@jomath.kr>, Resend에서 인증한 도메인)
@@ -45,34 +45,29 @@ export async function buildNote(bookBytes: Uint8Array, picks: Prob[]): Promise<U
   const pages = src.getPages();
   const first = pages[picks[0].p] || pages[0];
   const { width: PW, height: PH } = first.getSize();
-  const box0 = first.getMediaBox();
 
-  // 교재와 같은 여백·단 수: 문제 상자의 가장 왼쪽 위치를 여백으로, 가장 넓은 상자로 단 수를 정합니다
-  const M = Math.min(72, Math.max(24, Math.min(...picks.map((q) => q.x - box0.x))));
-  const GAP = 18, VGAP = 16, top = PH - M, bottom = M + 14;
-  const usable = PW - 2 * M;
-  const maxW = Math.max(...picks.map((q) => q.w));
-  const cols = Math.max(1, Math.min(3, Math.floor((usable + GAP) / (maxW + GAP))));
-  const colW = (usable - GAP * (cols - 1)) / cols;
+  // 한 쪽에 4문제 (2×2 칸). 쪽 크기·여백은 교재와 같게, 문제는 원래 크기 그대로(칸보다 크면 줄여서)
+  const M = 32;
+  const GAP = 18, VGAP = 18, top = PH - M, bottom = M + 14;
+  const cellW = (PW - 2 * M - GAP) / 2, cellH = (top - bottom - VGAP) / 2;
+  const cols = 2;
+  // 모든 문제를 같은 비율로 (글자 크기가 문제마다 달라지지 않게)
+  const s0 = Math.min(1, cellW / Math.max(...picks.map((q) => q.w)));
 
   const embedded = await Promise.all(picks.map((q) => out.embedPage(pages[q.p], { left: q.x, bottom: q.y, right: q.x + q.w, top: q.y + q.h })));
-  let page = out.addPage([PW, PH]), col = 0, y = top;
+  let page = out.addPage([PW, PH]);
   const font = await out.embedFont(StandardFonts.Helvetica);
   picks.forEach((q, i) => {
-    let s = Math.min(1, colW / q.w);
-    if (q.h * s > top - bottom) s = (top - bottom) / q.h; // 한 쪽보다 긴 문제는 줄여서
-    const w = q.w * s, h = q.h * s;
-    if (y - h < bottom && y < top) { // 이 단에 안 들어가면 다음 단, 다음 쪽
-      col++; y = top;
-      if (col >= cols) { page = out.addPage([PW, PH]); col = 0; }
-    }
-    const x = M + col * (colW + GAP);
-    page.drawPage(embedded[i], { x, y: y - h, width: w, height: h });
-    y -= h + VGAP;
+    const k = i % 4;
+    if (i && k === 0) page = out.addPage([PW, PH]);
+    const col = Math.floor(k / 2), row = k % 2; // 교재처럼 왼쪽 위 → 왼쪽 아래 → 오른쪽 위 → 오른쪽 아래
+    const s = Math.min(s0, cellH / q.h);
+    const x = M + col * (cellW + GAP), yTop = top - row * (cellH + VGAP);
+    page.drawPage(embedded[i], { x, y: yTop - q.h * s, width: q.w * s, height: q.h * s });
   });
   const n = out.getPageCount();
   out.getPages().forEach((pg, i) => {
-    if (cols > 1) for (let c = 1; c < cols; c++) { const lx = M + c * (colW + GAP) - GAP / 2; pg.drawLine({ start: { x: lx, y: top }, end: { x: lx, y: bottom }, thickness: 0.4, color: rgb(0.75, 0.75, 0.75) }); }
+    if (cols > 1) for (let c = 1; c < cols; c++) { const lx = M + c * (cellW + GAP) - GAP / 2; pg.drawLine({ start: { x: lx, y: top }, end: { x: lx, y: bottom }, thickness: 0.4, color: rgb(0.75, 0.75, 0.75) }); }
     const t = `${i + 1} / ${n}`;
     pg.drawText(t, { x: PW / 2 - font.widthOfTextAtSize(t, 8) / 2, y: M / 2, size: 8, font, color: rgb(0.45, 0.45, 0.45) });
   });
