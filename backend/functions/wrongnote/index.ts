@@ -103,7 +103,7 @@ async function sendMail(to: string[], subject: string, html: string, filename: s
   return r.ok;
 }
 
-if (import.meta.main) Deno.serve(async (req) => {
+Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
     const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
