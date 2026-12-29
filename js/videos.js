@@ -70,7 +70,7 @@
     if (!u || !window.sb) return drawLocked();
     const { data, error } = await sb.from('playlists').select('cls,playlist_id');
     if (error) return note('<h3>영상 목록을 불러오지 못했어요.</h3><p>잠시 후 다시 시도해 주세요.</p>');
-    const order = CLASSES.map((c) => c.name);
+    const order = (window.ALL_CLASSES || CLASSES).map((c) => c.name);
     lists = (data || []).sort((a, b) => order.indexOf(a.cls) - order.indexOf(b.cls));
     if (u.role === 'teacher') {
       if (!pick || !lists.some((l) => l.cls === pick.cls)) pick = lists[0] || null;

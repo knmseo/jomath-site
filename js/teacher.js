@@ -2,16 +2,19 @@
 // 권한은 서버(DB 규칙)가 확인합니다. 이 화면은 선생님 계정이 아니면 아무 데이터도 받지 못합니다.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const CLS = CLASSES.map((c) => c.name);
   const GR = Object.fromEntries(GRADES);
   const STATUS = [['new', '새 신청'], ['contacted', '상담 중'], ['enrolled', '등록'], ['closed', '종료']];
-  const TABS = [['apps', '수강 신청'], ['codes', '가입 코드'], ['qna', '질문 답변'], ['notes', '오답노트'], ['students', '학생'], ['books', '교재'], ['pl', '재생목록']];
+  const TABS = [['apps', '수강 신청'], ['codes', '가입 코드'], ['qna', '질문 답변'], ['notes', '오답노트'], ['students', '학생'], ['classes', '반'], ['books', '교재'], ['pl', '재생목록']];
   const params = new URLSearchParams(location.search);
   const questionId = /^[1-9]\d{0,14}$/.test(params.get('question') || '') ? params.get('question') : '';
   let tab = questionId ? 'qna' : (TABS.some(([k]) => k === params.get('tab')) ? params.get('tab') : 'apps');
   const d8 = (t) => { const d = new Date(t); return `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`; };
-  const clsOpts = (sel, g) => CLS.filter((c) => !g || CLASSES.find((x) => x.name === c).g === g || CLASSES.find((x) => x.name === c).g === 'gx')
-    .map((c) => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
+  // 반 고르기: 열린 반만 (학생의 지금 반이 닫혔으면 그 반도 보여 줌)
+  const clsOpts = (sel, g) => {
+    const list = CLASSES.filter((c) => !g || c.g === g || c.g === 'gx').map((c) => c.name);
+    if (sel && !list.includes(sel)) list.unshift(sel);
+    return list.map((c) => `<option${c === sel ? ' selected' : ''}>${esc(c)}${c === sel && !CLASSES.some((x) => x.name === c) ? ' (닫힘)' : ''}</option>`).join('');
+  };
   const body = () => $('t-body');
   const fail = (msg) => { body().innerHTML = `<p class="empty">${msg || '불러오지 못했어요. 새로고침해 주세요.'}</p>`; };
   const msgFor = (c) => `[조경래 수학] ${c.student_name} 학생 가입 코드: ${c.code}\n${location.origin}/join.html 에서 가입해 주세요. (${d8(c.expires_at)}까지)`;
@@ -21,13 +24,13 @@
     const ok = u && u.role === 'teacher';
     $('t-app').hidden = !ok;
     $('t-gate').innerHTML = ok ? '' : `<div class="v-note"><span class="mono">선생님 전용</span><h3>선생님 계정으로 로그인해 주세요.</h3><div class="v-note-act"><button class="btn btn-ink" type="button" data-login>로그인<span class="dot">↗</span></button></div></div>`;
-    if (ok) { drawTabs(); show(); }
+    if (ok) { drawTabs(); (window.ClassesReady || Promise.resolve()).then(show); }
   }
   function drawTabs() { $('t-tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-k="${k}">${t}</button>`).join(''); }
   $('t-tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; drawTabs(); show(); } });
   $('t-gate').addEventListener('click', (e) => { if (e.target.closest('[data-login]')) Auth.open('선생님 전용'); });
 
-  function show() { body().innerHTML = '<p class="empty mono">불러오는 중…</p>'; ({ apps, codes, qna, students, pl, books, notes })[tab](); }
+  function show() { body().innerHTML = '<p class="empty mono">불러오는 중…</p>'; ({ apps, codes, qna, students, pl, books, notes, classes })[tab](); }
 
   // ----- 수강 신청 -----
   async function apps() {
@@ -125,8 +128,95 @@
     if (error) return fail();
     const by = Object.fromEntries(data.map((p) => [p.cls, p.playlist_id]));
     body().innerHTML = `<p class="t-help">유튜브에서 반별 재생목록을 만들고, 재생목록 링크를 붙여 넣으세요. 영상을 그 재생목록에 넣으면 그 반 학생에게 자동으로 보입니다. (재생목록은 '일부 공개'로 두면 됩니다)</p>
-      <div class="t-list">${CLS.map((c) => `<div class="t-row" data-cls="${esc(c)}"><div class="t-main"><b>${esc(c)}</b></div>
+      <div class="t-list">${CLASSES.map((c) => c.name).map((c) => `<div class="t-row" data-cls="${esc(c)}"><div class="t-main"><b>${esc(c)}</b></div>
       <input class="input t-pl" value="${esc(by[c] || '')}" placeholder="https://www.youtube.com/playlist?list=…"><button class="btn btn-ink btn-sm" type="button" data-savepl>저장<span class="dot">↗</span></button><span class="mono t-ok" hidden>저장됨</span></div>`).join('')}</div>`;
+  }
+
+  // ----- 반: 새 반 열기, 닫기, 요일·시간·과목 바꾸기 -----
+  const DAYN = ['월', '화', '수', '목', '금', '토', '일'];
+  const GOPT = [['g1', '고1'], ['g2', '고2'], ['g3', '고3'], ['gx', '학년 무관']];
+  const TONES = [['', '학년 색'], ['pink', '분홍'], ['blue', '파랑'], ['green', '초록'], ['gray', '회색']];
+  const opt = (list, v) => list.map(([k, t]) => `<option value="${k}"${k === (v || '') ? ' selected' : ''}>${t}</option>`).join('');
+  const clsForm = (c) => `
+    <div class="c-f"><label>이름<input class="input" data-f="name" maxlength="30" value="${esc(c.name || '')}" placeholder="예: 고2 미적분"></label>
+      <label>학년<select class="input" data-f="g">${opt(GOPT, c.g || 'g1')}</select></label>
+      <label>과목<input class="input" data-f="subject" maxlength="40" value="${esc(c.subject || '')}" placeholder="예: 미적분Ⅰ"></label></div>
+    <div class="c-f"><span class="c-lab">요일</span><span class="c-days">${DAYN.map((d, i) => `<label class="c-day"><input type="checkbox" data-day="${i}"${(c.days || []).includes(i) ? ' checked' : ''}><span>${d}</span></label>`).join('')}</span>
+      <label>시작<input class="input" type="time" step="600" data-f="start" value="${esc(c.start || '13:00')}"></label>
+      <label>끝<input class="input" type="time" step="600" data-f="end" value="${esc(c.end || '17:00')}"></label>
+      <label>색<select class="input" data-f="tone">${opt(TONES, c.tone)}</select></label></div>`;
+  const readForm = (row) => {
+    const v = (f) => row.querySelector(`[data-f="${f}"]`).value.trim();
+    return { name: v('name'), g: v('g'), subject: v('subject'), start_time: v('start'), end_time: v('end'), tone: v('tone') || null,
+      days: [...row.querySelectorAll('[data-day]:checked')].map((x) => +x.dataset.day) };
+  };
+  const checkForm = (d) => !d.name ? '반 이름을 적어 주세요.' : !d.days.length ? '요일을 하나 이상 골라 주세요.' : !/^\d\d:\d\d$/.test(d.start_time) || !/^\d\d:\d\d$/.test(d.end_time) ? '시간을 확인해 주세요.' : d.end_time <= d.start_time ? '끝 시간이 시작 시간보다 늦어야 해요.' : '';
+  async function classes() {
+    await loadClasses();
+    if (tab !== 'classes') return;
+    const { data: ps } = await sb.from('profiles').select('cls').eq('role', 'student');
+    const cnt = {}; (ps || []).forEach((p) => { cnt[p.cls] = (cnt[p.cls] || 0) + 1; });
+    const row = (c) => `<div class="t-row c-row${c.open ? '' : ' c-closed'}" data-cid="${c.id}">
+      <div class="t-main"><b>${esc(c.name)}</b><span class="tag ${c.open ? 'ink' : ''}">${c.open ? '열림' : '닫힘'}</span><span class="mono">${c.days.map((d) => DAYN[d]).join('·')} ${esc(c.time)} · 학생 ${cnt[c.name] || 0}명</span></div>
+      <button class="btn-plain" type="button" data-cup aria-label="위로">↑</button><button class="btn-plain" type="button" data-cdown aria-label="아래로">↓</button>
+      <button class="btn btn-line btn-sm" type="button" data-cedit>수정</button>
+      <button class="btn-plain" type="button" data-copen>${c.open ? '반 닫기' : '다시 열기'}</button>
+      ${cnt[c.name] ? '' : '<button class="btn-plain" type="button" data-cdel>삭제</button>'}
+      <div class="c-edit" hidden>${clsForm(c)}<div class="t-act"><button class="btn btn-ink btn-sm" type="button" data-csave>저장<span class="dot">↗</span></button><span class="mono t-ok" hidden>저장됨</span><span class="c-err"></span></div></div></div>`;
+    const open = ALL_CLASSES.filter((c) => c.open), closed = ALL_CLASSES.filter((c) => !c.open);
+    body().innerHTML = `<p class="t-help">여기서 바꾸면 시간표, 수강 신청, 가입 코드, 교재 반 선택에 바로 반영돼요. <b>반 닫기</b>를 하면 시간표와 선택 목록에서 빠지지만 학생과 기록은 그대로 남고, 언제든 다시 열 수 있어요. 반 이름을 바꾸면 그 반 학생·재생목록·교재 설정도 새 이름으로 같이 바뀌어요.</p>
+      <div class="t-new c-new"><b>새 반 열기</b>${clsForm({})}<div class="t-act"><button class="btn btn-ink btn-sm" type="button" data-cnew>반 열기<span class="dot">↗</span></button><span class="c-err"></span></div></div>
+      <h3 class="t-h">열린 반 <span class="mono">${open.length}</span></h3><div class="t-list">${open.map(row).join('') || '<p class="empty">열린 반이 없어요.</p>'}</div>
+      <h3 class="t-h">닫힌 반 <span class="mono">${closed.length}</span></h3><div class="t-list">${closed.map(row).join('') || '<p class="empty">없음</p>'}</div>`;
+  }
+  async function clsAction(t, row) {
+    const err = (m) => { const e = (row || t.closest('.t-new')).querySelector('.c-err'); if (e) e.textContent = m || ''; };
+    if (t.matches('[data-cnew]')) {
+      const box = t.closest('.t-new'), d = readForm(box), bad = checkForm(d);
+      if (bad) return err(bad);
+      if (ALL_CLASSES.some((c) => c.name === d.name)) return err('같은 이름의 반이 이미 있어요.');
+      t.disabled = true;
+      const { error } = await sb.from('classes').insert({ ...d, sort: Math.max(0, ...ALL_CLASSES.map((c) => c.sort || 0)) + 10 });
+      t.disabled = false;
+      if (error) return err('열지 못했어요. 다시 시도해 주세요.');
+      return classes();
+    }
+    if (!row || !row.dataset.cid) return;
+    const c = ALL_CLASSES.find((x) => String(x.id) === row.dataset.cid);
+    if (!c || !c.id) return alert('반 표가 아직 없어요. backend/007_classes.sql을 먼저 실행해 주세요.');
+    if (t.matches('[data-cedit]')) { const e = row.querySelector('.c-edit'); e.hidden = !e.hidden; return; }
+    if (t.matches('[data-csave]')) {
+      const d = readForm(row), bad = checkForm(d);
+      if (bad) return err(bad);
+      if (d.name !== c.name && ALL_CLASSES.some((x) => x.name === d.name)) return err('같은 이름의 반이 이미 있어요.');
+      t.disabled = true;
+      if (d.name !== c.name) {
+        const { error } = await sb.rpc('rename_class', { p_id: c.id, p_name: d.name });
+        if (error) { t.disabled = false; return err('이름을 바꾸지 못했어요.'); }
+      }
+      const { name, ...rest } = d;
+      const { error } = await sb.from('classes').update(rest).eq('id', c.id);
+      t.disabled = false;
+      if (error) return err('저장하지 못했어요.');
+      return classes();
+    }
+    if (t.matches('[data-copen]')) {
+      if (c.open && !confirm(`'${c.name}' 반을 닫을까요?\n시간표와 선택 목록에서 빠져요. 학생과 기록은 남고 언제든 다시 열 수 있어요.`)) return;
+      await sb.from('classes').update({ open: !c.open }).eq('id', c.id);
+      return classes();
+    }
+    if (t.matches('[data-cdel]')) {
+      if (!confirm(`'${c.name}' 반을 삭제할까요? 학생이 없는 반만 삭제할 수 있어요.`)) return;
+      await sb.from('classes').delete().eq('id', c.id);
+      return classes();
+    }
+    if (t.matches('[data-cup], [data-cdown]')) {
+      const list = ALL_CLASSES.filter((x) => x.open === c.open), i = list.indexOf(c), j = i + (t.matches('[data-cup]') ? -1 : 1);
+      if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]];
+      await Promise.all(list.map((x, k) => sb.from('classes').update({ sort: (k + 1) * 10 }).eq('id', x.id)));
+      return classes();
+    }
   }
 
   // ----- 교재 (오답노트용 PDF와 문제 위치) -----
@@ -208,6 +298,7 @@
       row.remove();
     }
     if (t.matches('[data-delq]')) { if (confirm('이 질문을 삭제할까요?')) { await sb.from('questions').delete().eq('id', +row.dataset.id); qna(); } }
+    if (t.matches('[data-cnew], [data-cedit], [data-csave], [data-copen], [data-cdel], [data-cup], [data-cdown]')) return clsAction(t, row);
     if (t.matches('[data-bup]')) {
       const f = $('b-file').files[0], title = $('b-title').value.trim(), out = $('b-out');
       if (!title) { $('b-title').classList.add('err'); $('b-title').focus(); return; }

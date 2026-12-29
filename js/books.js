@@ -226,7 +226,7 @@
         <button class="btn btn-ink btn-sm" type="button" data-besave>저장<span class="dot">↗</span></button>
         <button class="btn-plain" type="button" data-close>목록으로</button>
       </div>
-      <div class="be-cls"><b>쓰는 반</b>${(window.CLASSES || []).map((c) => `<label class="be-check"><input type="checkbox" data-cls value="${esc(c.name)}" ${(book.classes || []).includes(c.name) ? 'checked' : ''}> ${esc(c.name)}</label>`).join('')}<span class="mono be-cls-note">체크한 반 학생에게만 이 교재가 보여요. 하나도 안 고르면 모든 반에 보여요.</span></div>
+      <div class="be-cls"><b>쓰는 반</b>${(window.ALL_CLASSES || window.CLASSES || []).filter((c) => c.open !== false || (book.classes || []).includes(c.name)).map((c) => `<label class="be-check"><input type="checkbox" data-cls value="${esc(c.name)}" ${(book.classes || []).includes(c.name) ? 'checked' : ''}> ${esc(c.name)}</label>`).join('')}<span class="mono be-cls-note">체크한 반 학생에게만 이 교재가 보여요. 하나도 안 고르면 모든 반에 보여요.</span></div>
       <p class="t-help be-help">빨간 상자가 한 문제입니다. 상자를 끌어 옮기고, 오른쪽 아래 모서리로 크기를 바꿔요. 상자 위 번호를 누르면 번호를 고칠 수 있어요. 빠진 문제는 <b>상자 추가</b>를 누르고 문제 둘레를 끌어 그리면 됩니다.</p>
       <div class="be-bar">
         <button class="btn-plain" type="button" data-prev aria-label="이전 쪽">←</button>

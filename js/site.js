@@ -19,6 +19,19 @@
   const SB = SITE.supabase || {};
   const sb = window.supabase && SB.url ? window.supabase.createClient(SB.url, SB.key) : null;
   window.sb = sb;
+
+  // ----- 반 목록 (선생님 화면 > 반에서 관리) -----
+  // CLASSES: 열린 반만 (시간표·수강 신청·코드 발급), ALL_CLASSES: 닫힌 반 포함. 표를 못 읽으면 data.js의 예비 목록을 씀.
+  window.ALL_CLASSES = CLASSES.map((c, i) => ({ ...c, open: true, sort: i }));
+  const toClass = (r) => ({ id: r.id, g: r.g, name: r.name, days: r.days || [], time: `${r.start_time}–${r.end_time}`, start: r.start_time, end: r.end_time, subject: r.subject, tone: r.tone, open: r.open, sort: r.sort });
+  window.loadClasses = async function () {
+    if (!sb) return;
+    const { data, error } = await sb.from('classes').select('*').order('sort').order('id');
+    if (error || !data || !data.length) return;
+    ALL_CLASSES.length = 0; data.map(toClass).forEach((c) => ALL_CLASSES.push(c));
+    CLASSES.length = 0; ALL_CLASSES.filter((c) => c.open).forEach((c) => CLASSES.push(c));
+  };
+  window.ClassesReady = Promise.race([window.loadClasses().catch(() => {}), new Promise((r) => setTimeout(r, 4000))]);
   const MKEY = 'jomath_me';
   let me = null; try { me = JSON.parse(localStorage.getItem(MKEY) || 'null'); } catch (e) {}
   const Auth = {
