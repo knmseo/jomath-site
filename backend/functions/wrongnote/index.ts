@@ -115,7 +115,7 @@ Deno.serve(async (req) => {
 
     const { book_id, nums } = await req.json();
     const { data: book } = await sb.from('books').select('*').eq('id', book_id).eq('academy_id', me.academy_id).maybeSingle();
-    if (!book || (!book.active && !isTeacher)) return json({ error: 'no_book' }, 404);
+    if (!book || (!isTeacher && (!book.active || ((book.classes || []).length && !book.classes.includes(me.cls))))) return json({ error: 'no_book' }, 404);
     const probs: Prob[] = book.problems || [];
     const labels = new Set(probs.map((q) => q.n));
     const want = parseNums(Array.isArray(nums) ? nums.join(',') : String(nums || ''), labels);

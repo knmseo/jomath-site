@@ -132,14 +132,14 @@
   // ----- 교재 (오답노트용 PDF와 문제 위치) -----
   const dt = (t) => { const d = new Date(t); return `${d8(t)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
   async function books() {
-    const { data, error } = await sb.from('books').select('id,title,page_count,problems,active,file_path,created_at').order('created_at', { ascending: false });
+    const { data, error } = await sb.from('books').select('id,title,page_count,problems,active,classes,file_path,created_at').order('created_at', { ascending: false });
     if (tab !== 'books') return;
     if (error) return fail('교재 목록을 불러오지 못했어요. backend/005_wrongnote.sql을 실행했는지 확인해 주세요.');
     body()._books = data;
     body().innerHTML = `<p class="t-help">교재 PDF를 올리면 문제 번호를 자동으로 찾아 문제마다 상자를 칩니다. 상자를 한 번 확인하고 저장하면, 수강생이 <b>오답노트</b> 화면에서 틀린 번호를 보내고 그 문제만 모은 PDF가 선생님 이메일로 갑니다. 교재 파일은 수강생에게 보이지 않아요.</p>
       <div class="t-new"><b>교재 올리기</b><input class="input" id="b-title" placeholder="교재 이름 (예: Beginning 공통수학1 Part 1)" maxlength="60" style="flex:1;min-width:240px"><input class="input" id="b-file" type="file" accept="application/pdf,.pdf"><button class="btn btn-ink btn-sm" type="button" data-bup>올리고 문제 찾기<span class="dot">↗</span></button><div class="t-out" id="b-out" hidden></div></div>
       <div class="t-list">${data.length ? data.map((b) => `<div class="t-row" data-id="${b.id}">
-        <div class="t-main"><b>${esc(b.title)}</b><span class="mono">${b.page_count}쪽 · 문제 ${(b.problems || []).length}개${b.active ? '' : ' · 수강생에게 숨김'}</span></div>
+        <div class="t-main"><b>${esc(b.title)}</b><span class="mono">${b.page_count}쪽 · 문제 ${(b.problems || []).length}개 · ${(b.classes || []).length ? esc(b.classes.join(', ')) : '모든 반'}${b.active ? '' : ' · 수강생에게 숨김'}</span></div>
         <button class="btn btn-line btn-sm" type="button" data-bedit>문제 위치 확인·수정<span class="dot">↗</span></button>
         <span class="b-try"><input class="input t-sel" data-bnums placeholder="미리보기 번호 (예: 1, 5-8)"><button class="btn-plain" type="button" data-bprev>미리보기</button></span>
         <button class="btn-plain" type="button" data-bdel>삭제</button><div class="t-out" hidden></div></div>`).join('') : '<p class="empty">올린 교재가 없어요.</p>'}</div>`;

@@ -168,6 +168,7 @@
         <button class="btn btn-ink btn-sm" type="button" data-besave>저장<span class="dot">↗</span></button>
         <button class="btn-plain" type="button" data-close>목록으로</button>
       </div>
+      <div class="be-cls"><b>쓰는 반</b>${(window.CLASSES || []).map((c) => `<label class="be-check"><input type="checkbox" data-cls value="${esc(c.name)}" ${(book.classes || []).includes(c.name) ? 'checked' : ''}> ${esc(c.name)}</label>`).join('')}<span class="mono be-cls-note">체크한 반 학생에게만 이 교재가 보여요. 하나도 안 고르면 모든 반에 보여요.</span></div>
       <p class="t-help be-help">빨간 상자가 한 문제입니다. 상자를 끌어 옮기고, 오른쪽 아래 모서리로 크기를 바꿔요. 상자 위 번호를 누르면 번호를 고칠 수 있어요. 빠진 문제는 <b>상자 추가</b>를 누르고 문제 둘레를 끌어 그리면 됩니다.</p>
       <div class="be-bar">
         <button class="btn-plain" type="button" data-prev aria-label="이전 쪽">←</button>
@@ -300,10 +301,11 @@
         if (!title) { $('.be-title').classList.add('err'); $('.be-title').focus(); return; }
         b.disabled = true;
         const problems = boxes.slice().sort(sortKey).map((x) => toPdf(vps[x.p], x));
-        const { error } = await sb.from('books').update({ title, active: $('[data-active]').checked, problems, page_count: doc.numPages, updated_at: new Date().toISOString() }).eq('id', book.id);
+        const classes = [...root.querySelectorAll('[data-cls]:checked')].map((x) => x.value);
+        const { error } = await sb.from('books').update({ title, active: $('[data-active]').checked, classes, problems, page_count: doc.numPages, updated_at: new Date().toISOString() }).eq('id', book.id);
         b.disabled = false;
         if (error) return msg('저장하지 못했어요. 다시 시도해 주세요.');
-        dirty = false; book.title = title; book.problems = problems;
+        dirty = false; book.title = title; book.problems = problems; book.classes = classes;
         msg(`저장했어요. 문제 ${problems.length}개`);
         onSaved && onSaved(book);
       }
@@ -311,6 +313,7 @@
     $('.be-go').addEventListener('change', (e) => { const v = +e.target.value; if (v) go(v - 1); e.target.value = ''; });
     $('.be-title').addEventListener('input', touch);
     $('[data-active]').addEventListener('change', touch);
+    root.querySelectorAll('[data-cls]').forEach((x) => x.addEventListener('change', touch));
     let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => root.isConnected && drawPage(), 200); });
 
     await drawPage();

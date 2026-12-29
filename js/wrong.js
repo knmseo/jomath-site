@@ -29,7 +29,7 @@
     if (!books.length) { app.innerHTML = '<div class="v-note"><h3>아직 오답노트를 보낼 수 있는 교재가 없어요.</h3><p>선생님이 교재를 올리면 여기에서 고를 수 있어요.</p></div>'; return drawMine(); }
     app.innerHTML = `<div class="w-form">
       <label class="w-lab" for="w-book">교재</label>
-      <select class="input" id="w-book">${books.map((b) => `<option value="${b.id}"${book && b.id === book.id ? ' selected' : ''}>${esc(b.title)}</option>`).join('')}</select>
+      ${books.length > 1 ? `<select class="input" id="w-book">${books.map((b) => `<option value="${b.id}"${book && b.id === book.id ? ' selected' : ''}>${esc(b.title)}</option>`).join('')}</select>` : `<p class="w-book" id="w-book">${esc(books[0].title)}</p>`}
       <label class="w-lab" for="w-nums">틀린 문제 번호</label>
       <textarea class="input" id="w-nums" rows="3" placeholder="예: 3, 7, 12-15" inputmode="numeric" autocomplete="off"></textarea>
       <p class="w-hint">쉼표나 띄어쓰기로 나눠 적고, 이어진 번호는 12-15처럼 적어도 돼요.</p>
@@ -69,10 +69,12 @@
     const u = Auth.user();
     if (!u || !window.sb) return locked();
     app.innerHTML = '<p class="empty mono">불러오는 중…</p>';
-    const q = sb.from('books').select('id,title,problems').order('created_at', { ascending: true });
+    const q = sb.from('books').select('id,title,problems,classes').order('created_at', { ascending: true });
     const { data, error } = u.role === 'teacher' ? await q.eq('active', true) : await q;
     if (error) { app.innerHTML = '<p class="empty">불러오지 못했어요. 새로고침해 주세요.</p>'; return; }
     books = (data || []).filter((b) => (b.problems || []).length);
+    // 선생님 계정은 모든 교재, 수강생은 서버가 자기 반 교재만 돌려줌. 자기 반 교재가 앞에 오도록.
+    if (u.cls) books.sort((a, b) => ((b.classes || []).includes(u.cls) - (a.classes || []).includes(u.cls)));
     book = books.find((b) => book && b.id === book.id) || books[0] || null;
     form();
   }
