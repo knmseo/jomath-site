@@ -84,10 +84,10 @@
   paintRuler(); addEventListener('resize', paintRuler);
 
   // ----- 수강생 바로가기 -----
-  if (body.dataset.page !== 'apply') {
+  if (body.dataset.page !== 'apply' && body.dataset.page !== 'teacher') {
     const q = document.createElement('nav');
     q.className = 'quick'; q.setAttribute('aria-label', '수강생 바로가기');
-    q.innerHTML = '<span class="mono">수강생</span><a href="videos.html"><i></i>강의 영상</a><a href="qna.html"><i></i>질의응답</a>';
+    q.innerHTML = '<span class="mono">수강생</span><a href="videos.html"><i></i>강의 영상</a><a href="qna.html"><i></i>질의응답</a><a href="wrong.html"><i></i>오답노트</a>';
     body.append(q);
 
     // 홈: 첫 화면에서는 사진 아래 자리에 붙어 있다가, 스크롤하면 오른쪽 아래로 옮겨 갑니다 (다시 올라오면 돌아옵니다)

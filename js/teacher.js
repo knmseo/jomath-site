@@ -1,14 +1,14 @@
-// 선생님 화면: 수강 신청 확인 → 반 배정·가입 코드 발급(학생이 가입하면 신청은 목록에서 빠짐), 질문 답변, 학생 반 변경·삭제, 반별 재생목록 연결.
+// 선생님 화면: 수강 신청 확인 → 반 배정·가입 코드 발급(학생이 가입하면 신청은 목록에서 빠짐), 질문 답변, 오답노트, 학생 반 변경·삭제, 교재(오답노트용), 반별 재생목록 연결.
 // 권한은 서버(DB 규칙)가 확인합니다. 이 화면은 선생님 계정이 아니면 아무 데이터도 받지 못합니다.
 (function () {
   const $ = (id) => document.getElementById(id);
   const CLS = CLASSES.map((c) => c.name);
   const GR = Object.fromEntries(GRADES);
   const STATUS = [['new', '새 신청'], ['contacted', '상담 중'], ['enrolled', '등록'], ['closed', '종료']];
-  const TABS = [['apps', '수강 신청'], ['codes', '가입 코드'], ['qna', '질문 답변'], ['students', '학생'], ['pl', '재생목록']];
+  const TABS = [['apps', '수강 신청'], ['codes', '가입 코드'], ['qna', '질문 답변'], ['notes', '오답노트'], ['students', '학생'], ['books', '교재'], ['pl', '재생목록']];
   const params = new URLSearchParams(location.search);
   const questionId = /^[1-9]\d{0,14}$/.test(params.get('question') || '') ? params.get('question') : '';
-  let tab = (questionId || params.get('tab') === 'qna') ? 'qna' : 'apps';
+  let tab = questionId ? 'qna' : (TABS.some(([k]) => k === params.get('tab')) ? params.get('tab') : 'apps');
   const d8 = (t) => { const d = new Date(t); return `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`; };
   const clsOpts = (sel, g) => CLS.filter((c) => !g || CLASSES.find((x) => x.name === c).g === g || CLASSES.find((x) => x.name === c).g === 'gx')
     .map((c) => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
@@ -27,7 +27,7 @@
   $('t-tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; drawTabs(); show(); } });
   $('t-gate').addEventListener('click', (e) => { if (e.target.closest('[data-login]')) Auth.open('선생님 전용'); });
 
-  function show() { body().innerHTML = '<p class="empty mono">불러오는 중…</p>'; ({ apps, codes, qna, students, pl })[tab](); }
+  function show() { body().innerHTML = '<p class="empty mono">불러오는 중…</p>'; ({ apps, codes, qna, students, pl, books, notes })[tab](); }
 
   // ----- 수강 신청 -----
   async function apps() {
@@ -129,6 +129,39 @@
       <input class="input t-pl" value="${esc(by[c] || '')}" placeholder="https://www.youtube.com/playlist?list=…"><button class="btn btn-ink btn-sm" type="button" data-savepl>저장<span class="dot">↗</span></button><span class="mono t-ok" hidden>저장됨</span></div>`).join('')}</div>`;
   }
 
+  // ----- 교재 (오답노트용 PDF와 문제 위치) -----
+  const dt = (t) => { const d = new Date(t); return `${d8(t)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  async function books() {
+    const { data, error } = await sb.from('books').select('id,title,page_count,problems,active,file_path,created_at').order('created_at', { ascending: false });
+    if (tab !== 'books') return;
+    if (error) return fail('교재 목록을 불러오지 못했어요. backend/005_wrongnote.sql을 실행했는지 확인해 주세요.');
+    body()._books = data;
+    body().innerHTML = `<p class="t-help">교재 PDF를 올리면 문제 번호를 자동으로 찾아 문제마다 상자를 칩니다. 상자를 한 번 확인하고 저장하면, 수강생이 <b>오답노트</b> 화면에서 틀린 번호를 보내고 그 문제만 모은 PDF가 선생님 이메일로 갑니다. 교재 파일은 수강생에게 보이지 않아요.</p>
+      <div class="t-new"><b>교재 올리기</b><input class="input" id="b-title" placeholder="교재 이름 (예: Beginning 공통수학1 Part 1)" maxlength="60" style="flex:1;min-width:240px"><input class="input" id="b-file" type="file" accept="application/pdf,.pdf"><button class="btn btn-ink btn-sm" type="button" data-bup>올리고 문제 찾기<span class="dot">↗</span></button><div class="t-out" id="b-out" hidden></div></div>
+      <div class="t-list">${data.length ? data.map((b) => `<div class="t-row" data-id="${b.id}">
+        <div class="t-main"><b>${esc(b.title)}</b><span class="mono">${b.page_count}쪽 · 문제 ${(b.problems || []).length}개${b.active ? '' : ' · 수강생에게 숨김'}</span></div>
+        <button class="btn btn-line btn-sm" type="button" data-bedit>문제 위치 확인·수정<span class="dot">↗</span></button>
+        <span class="b-try"><input class="input t-sel" data-bnums placeholder="미리보기 번호 (예: 1, 5-8)"><button class="btn-plain" type="button" data-bprev>미리보기</button></span>
+        <button class="btn-plain" type="button" data-bdel>삭제</button><div class="t-out" hidden></div></div>`).join('') : '<p class="empty">올린 교재가 없어요.</p>'}</div>`;
+  }
+  async function editBook(book, bytes) {
+    body().innerHTML = '<div id="b-ed"></div>';
+    await Books.openEditor(document.getElementById('b-ed'), { book, bytes, onClose: () => { tab = 'books'; show(); } });
+  }
+
+  // ----- 오답노트 (수강생이 보낸 것) -----
+  async function notes() {
+    const { data, error } = await sb.from('wrong_notes').select('*').order('created_at', { ascending: false }).limit(300);
+    if (tab !== 'notes') return;
+    if (error) return fail('오답노트를 불러오지 못했어요. backend/005_wrongnote.sql을 실행했는지 확인해 주세요.');
+    if (!data.length) return fail('아직 받은 오답노트가 없어요.');
+    body().innerHTML = `<p class="t-help">수강생이 보낸 오답노트입니다. 이메일로도 같은 PDF가 갑니다.</p><div class="t-list">${data.map((n) => `<div class="t-row" data-id="${n.id}">
+      <div class="t-main"><b>${esc(n.student_name)}</b><span>${esc(n.cls)}</span><span>${esc(n.book_title)} · ${n.nums.length}문제</span><span class="mono">${dt(n.created_at)}${n.emailed ? ' · 이메일 보냄' : n.student_name === '미리보기' ? '' : ' · 이메일 못 보냄'}</span>
+      <span class="t-nums mono">${esc(n.nums.join(', '))}</span></div>
+      ${n.file_path ? '<button class="btn btn-line btn-sm" type="button" data-nget>PDF 받기<span class="dot">↗</span></button>' : ''}<button class="btn-plain" type="button" data-ndel>삭제</button></div>`).join('')}</div>`;
+    body()._notes = data;
+  }
+
   const flash = (row) => { const o = row.querySelector('.t-ok'); if (o) { o.hidden = false; setTimeout(() => { o.hidden = true; }, 1600); } };
   const copy = async (t, btn) => { try { await navigator.clipboard.writeText(t); const n = btn.firstChild, o = n.textContent; n.textContent = '복사됨'; setTimeout(() => { n.textContent = o; }, 1400); } catch (e) { prompt('복사해 주세요', t); } };
 
@@ -175,6 +208,48 @@
       row.remove();
     }
     if (t.matches('[data-delq]')) { if (confirm('이 질문을 삭제할까요?')) { await sb.from('questions').delete().eq('id', +row.dataset.id); qna(); } }
+    if (t.matches('[data-bup]')) {
+      const f = $('b-file').files[0], title = $('b-title').value.trim(), out = $('b-out');
+      if (!title) { $('b-title').classList.add('err'); $('b-title').focus(); return; }
+      if (!f) { $('b-file').focus(); return; }
+      t.disabled = true; out.hidden = false; out.textContent = '올리는 중… (큰 파일은 1~2분 걸릴 수 있어요)';
+      try { const r = await Books.upload(f, title); await editBook(r.book, r.bytes); }
+      catch (err) { t.disabled = false; out.textContent = err && err.message === 'too_big' ? '50MB보다 큰 파일은 올릴 수 없어요. PDF를 나눠서 올려 주세요.' : '올리지 못했어요. 다시 시도해 주세요.'; }
+    }
+    if (t.matches('[data-bedit]')) {
+      const b = (body()._books || []).find((x) => x.id === +row.dataset.id); if (!b) return;
+      t.disabled = true; t.firstChild.textContent = '여는 중…';
+      try { await editBook(b, await Books.download(b)); } catch (err) { t.disabled = false; t.firstChild.textContent = '문제 위치 확인·수정'; alert('교재 파일을 열지 못했어요.'); }
+    }
+    if (t.matches('[data-bprev]')) {
+      const out = row.querySelector('.t-out'), nums = row.querySelector('[data-bnums]').value.trim();
+      if (!nums) { row.querySelector('[data-bnums]').focus(); return; }
+      t.disabled = true; out.hidden = false; out.textContent = '만드는 중…';
+      const { data, error } = await sb.functions.invoke('wrongnote', { body: { book_id: +row.dataset.id, nums } });
+      t.disabled = false;
+      const ctx = error && error.context && error.context.json ? await error.context.json().catch(() => ({})) : {};
+      if (error) { out.textContent = ctx.error === 'unknown' ? `없는 번호: ${ctx.missing.join(', ')}` : '만들지 못했어요. 서버 설정(Edge Function wrongnote)을 확인해 주세요.'; return; }
+      out.innerHTML = `<span class="mono">${data.count}문제</span><a class="btn btn-ink btn-sm" href="${esc(data.url)}" target="_blank" rel="noopener">미리보기 PDF 열기<span class="dot">↗</span></a>`;
+    }
+    if (t.matches('[data-bdel]')) {
+      const b = (body()._books || []).find((x) => x.id === +row.dataset.id); if (!b) return;
+      if (!confirm(`'${b.title}' 교재를 삭제할까요? 수강생이 이 교재로 오답노트를 보낼 수 없게 됩니다. (이미 보낸 오답노트는 남아요)`)) return;
+      await sb.storage.from('books').remove([b.file_path]);
+      const { error } = await sb.from('books').delete().eq('id', b.id);
+      if (error) return alert('삭제하지 못했어요.');
+      books();
+    }
+    if (t.matches('[data-nget]')) {
+      const n = (body()._notes || []).find((x) => x.id === +row.dataset.id); if (!n) return;
+      const { data, error } = await sb.storage.from('notes').createSignedUrl(n.file_path, 300, { download: `오답노트_${n.student_name}_${n.book_title}_${n.id}.pdf` });
+      if (error) return alert('파일을 찾지 못했어요.');
+      location.href = data.signedUrl;
+    }
+    if (t.matches('[data-ndel]')) {
+      const n = (body()._notes || []).find((x) => x.id === +row.dataset.id); if (!n || !confirm('이 오답노트를 삭제할까요?')) return;
+      if (n.file_path) await sb.storage.from('notes').remove([n.file_path]);
+      await sb.from('wrong_notes').delete().eq('id', n.id); notes();
+    }
     if (t.matches('[data-savepl]')) {
       const v = plId(row.querySelector('.t-pl').value), cls = row.dataset.cls;
       const { error } = v ? await sb.from('playlists').upsert({ academy_id: 'jomath', cls, playlist_id: v, updated_at: new Date().toISOString() })
