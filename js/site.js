@@ -15,7 +15,7 @@
   addEventListener('load', () => { let y = 0; if (navType === 'back_forward') { try { y = +sessionStorage.getItem(skey) || 0; } catch (e) {} } requestAnimationFrame(() => scrollTo(0, y)); });
 
   // ----- 로그인 (Supabase) -----
-  // Auth.user(): 로그인한 수강생·선생님 { id, name, cls, role } 또는 null. 바뀌면 Auth.on(fn)으로 알려 줍니다.
+  // Auth.user(): 로그인한 수강생·선생님 { id, name, cls(보여 주기용 "반1 / 반2"), classes(반 목록), role } 또는 null. 바뀌면 Auth.on(fn)으로 알려 줍니다.
   const SB = SITE.supabase || {};
   const sb = window.supabase && SB.url ? window.supabase.createClient(SB.url, SB.key) : null;
   window.sb = sb;
@@ -50,8 +50,8 @@
       if (!sb) return Auth.set(null);
       const { data: { session } } = await sb.auth.getSession();
       if (!session) return Auth.set(null);
-      const { data: p } = await sb.from('profiles').select('id,name,cls,role').eq('id', session.user.id).maybeSingle();
-      Auth.set(p && p.role !== 'pending' ? { id: p.id, name: p.name, cls: p.cls, role: p.role } : null);
+      const { data: p } = await sb.from('profiles').select('id,name,cls,classes,role').eq('id', session.user.id).maybeSingle();
+      Auth.set(p && p.role !== 'pending' ? { id: p.id, name: p.name, cls: p.cls, classes: p.classes || (p.cls ? [p.cls] : []), role: p.role } : null);
     },
     async logout() { if (sb) await sb.auth.signOut(); Auth.set(null); }
   };

@@ -74,7 +74,8 @@
     if (error) { app.innerHTML = '<p class="empty">불러오지 못했어요. 새로고침해 주세요.</p>'; return; }
     books = (data || []).filter((b) => (b.problems || []).length);
     // 선생님 계정은 모든 교재, 수강생은 서버가 자기 반 교재만 돌려줌. 자기 반 교재가 앞에 오도록.
-    if (u.cls) books.sort((a, b) => ((b.classes || []).includes(u.cls) - (a.classes || []).includes(u.cls)));
+    const mine = u.classes || [];
+    if (mine.length) books.sort((a, b) => ((b.classes || []).some((c) => mine.includes(c)) - (a.classes || []).some((c) => mine.includes(c))));
     book = books.find((b) => book && b.id === book.id) || books[0] || null;
     form();
   }

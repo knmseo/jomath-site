@@ -107,15 +107,16 @@
   // ----- 학생 -----
   async function students() {
     const [{ data, error }, { data: wait }] = await Promise.all([
-      sb.from('profiles').select('id,name,login_id,cls,role,created_at').eq('role', 'student').order('cls').order('name'),
+      sb.from('profiles').select('id,name,login_id,cls,classes,role,created_at').eq('role', 'student').order('cls').order('name'),
       sb.from('invite_codes').select('*').is('used_by', null).order('cls').order('student_name')]);
     if (error) return fail();
-    body()._codes = wait || [];
+    body()._codes = wait || []; body()._stu = data;
     const pend = (wait || []).filter((c) => new Date(c.expires_at) > new Date());
     body().innerHTML = `<h3 class="t-h">가입한 학생 <span class="mono">${data.length}</span></h3>
       ${data.length ? '' : '<p class="empty">아직 가입한 학생이 없어요.</p>'}<div class="t-list">${data.map((p) => `<div class="t-row" data-id="${p.id}">
       <div class="t-main"><b>${esc(p.name)}</b><span class="mono">아이디 ${esc(p.login_id || '')} · ${d8(p.created_at)} 가입</span></div>
-      <select class="input t-sel" data-move aria-label="반">${clsOpts(p.cls)}</select><span class="mono t-ok" hidden>저장됨</span><button class="btn-plain" type="button" data-delstu>학생 삭제</button></div>`).join('')}</div>
+      <span class="s-cls">${(p.classes || []).map((c) => `<span class="s-chip${CLASSES.some((x) => x.name === c) ? '' : ' off'}">${esc(c)}<button type="button" data-rmcls="${esc(c)}" aria-label="${esc(c)} 빼기">×</button></span>`).join('') || '<span class="s-none">반 없음</span>'}
+        <select class="input t-sel s-add" data-addcls aria-label="반 추가"><option value="">+ 반 추가</option>${CLASSES.filter((c) => !(p.classes || []).includes(c.name)).map((c) => `<option>${esc(c.name)}</option>`).join('')}</select></span><span class="mono t-ok" hidden>저장됨</span><button class="btn-plain" type="button" data-delstu>학생 삭제</button></div>`).join('')}</div>
       <h3 class="t-h">가입 대기 <span class="mono">${pend.length}</span></h3><p class="t-help">코드를 받았지만 아직 가입하지 않은 학생입니다. 가입하면 위 목록으로 옮겨집니다.</p>
       <div class="t-list">${pend.map((c) => `<div class="t-row" data-code="${esc(c.code)}"><div class="t-main"><b>${esc(c.student_name)}</b><span>${esc(c.cls)}</span><span class="mono">코드 ${esc(c.code)} · ${d8(c.expires_at)}까지</span></div>
         <button class="btn-plain" type="button" data-copy>안내 문구 복사</button><button class="btn-plain" type="button" data-delcode>삭제</button></div>`).join('') || '<p class="empty">없음</p>'}</div>`;
@@ -154,8 +155,8 @@
   async function classes() {
     await loadClasses();
     if (tab !== 'classes') return;
-    const { data: ps } = await sb.from('profiles').select('cls').eq('role', 'student');
-    const cnt = {}; (ps || []).forEach((p) => { cnt[p.cls] = (cnt[p.cls] || 0) + 1; });
+    const { data: ps } = await sb.from('profiles').select('cls,classes').eq('role', 'student');
+    const cnt = {}; (ps || []).forEach((p) => (p.classes || (p.cls ? [p.cls] : [])).forEach((c) => { cnt[c] = (cnt[c] || 0) + 1; }));
     const row = (c) => `<div class="t-row c-row${c.open ? '' : ' c-closed'}" data-cid="${c.id}">
       <div class="t-main"><b>${esc(c.name)}</b><span class="tag ${c.open ? 'ink' : ''}">${c.open ? '열림' : '닫힘'}</span><span class="mono">${c.days.map((d) => DAYN[d]).join('·')} ${esc(c.time)} · 학생 ${cnt[c.name] || 0}명</span></div>
       <button class="btn-plain" type="button" data-cup aria-label="위로">↑</button><button class="btn-plain" type="button" data-cdown aria-label="아래로">↓</button>
@@ -258,11 +259,25 @@
   body().addEventListener('change', async (e) => {
     const row = e.target.closest('.t-row'); if (!row) return;
     if (e.target.matches('[data-status]')) { await sb.from('applications').update({ status: e.target.value }).eq('id', +row.dataset.id); }
-    if (e.target.matches('[data-move]')) { const { error } = await sb.from('profiles').update({ cls: e.target.value }).eq('id', row.dataset.id); if (!error) flash(row); else alert('바꾸지 못했어요.'); }
+    if (e.target.matches('[data-addcls]') && e.target.value) {
+      const p = (body()._stu || []).find((x) => x.id === row.dataset.id); if (!p) return;
+      await setClasses(p, [...(p.classes || []), e.target.value], row);
+    }
   });
+  // 학생의 반 목록 바꾸기 (한 학생이 여러 반)
+  async function setClasses(p, list, row) {
+    const { error } = await sb.from('profiles').update({ classes: [...new Set(list)] }).eq('id', p.id);
+    if (error) return alert('바꾸지 못했어요. backend/008_multi_class.sql을 실행했는지 확인해 주세요.');
+    students();
+  }
   body().addEventListener('click', async (e) => {
     const t = e.target.closest('button'); if (!t) return;
     const row = t.closest('.t-row');
+    if (t.matches('[data-rmcls]')) {
+      const p = (body()._stu || []).find((x) => x.id === row.dataset.id); if (!p) return;
+      if ((p.classes || []).length === 1 && !confirm(`${p.name} 학생의 마지막 반을 빼면 반 없음이 돼요. 뺄까요?`)) return;
+      return setClasses(p, (p.classes || []).filter((c) => c !== t.dataset.rmcls), row);
+    }
     if (t.matches('[data-issue]')) { t.disabled = true; await issue(row.querySelector('.t-main b').textContent, row.querySelector('[data-cls]').value, +row.dataset.id, row.querySelector('.t-out')); t.disabled = false; row.querySelector('[data-status]').value = 'enrolled'; }
     if (t.matches('[data-issue-direct]')) {
       const nm = $('t-nm').value.trim(); if (!nm) { $('t-nm').classList.add('err'); $('t-nm').focus(); return; }

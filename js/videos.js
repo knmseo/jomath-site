@@ -72,11 +72,13 @@
     if (error) return note('<h3>영상 목록을 불러오지 못했어요.</h3><p>잠시 후 다시 시도해 주세요.</p>');
     const order = (window.ALL_CLASSES || CLASSES).map((c) => c.name);
     lists = (data || []).sort((a, b) => order.indexOf(a.cls) - order.indexOf(b.cls));
-    if (u.role === 'teacher') {
+    // 선생님은 모든 반, 수강생은 자기 반들(서버가 자기 반 재생목록만 돌려줌). 반이 둘 이상이면 탭으로 고름.
+    if (u.role !== 'teacher') lists = lists.filter((l) => (u.classes || []).includes(l.cls));
+    if (u.role === 'teacher' || lists.length > 1) {
       if (!pick || !lists.some((l) => l.cls === pick.cls)) pick = lists[0] || null;
       tabs.hidden = !lists.length;
       tabs.innerHTML = lists.map((l) => `<button type="button" role="tab" aria-selected="${pick && l.cls === pick.cls}" data-c="${esc(l.cls)}">${esc(l.cls)}</button>`).join('');
-    } else { tabs.hidden = true; pick = lists.find((l) => l.cls === u.cls) || null; }
+    } else { tabs.hidden = true; pick = lists[0] || null; }
     showList();
   }
 
